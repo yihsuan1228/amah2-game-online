@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>阿嬤的第二人生 Online</title>
   <style>
-    body { font-family: -apple-system, sans-serif; background: #fdf6ec; color: #4a3b32; margin: 0; padding: 12px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; background: #fdf6ec; color: #4a3b32; margin: 0; padding: 12px; }
     .container { max-width: 500px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
     h1 { text-align: center; color: #d9534f; margin: 0 0 12px; font-size: 22px; }
     input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; }
@@ -28,15 +28,28 @@
     .chat-input-row input { flex: 1; }
     .chat-input-row button { width: 72px; background: #3498db; }
     .rank-item { border-bottom: 1px solid #eee; padding: 6px 0; font-size: 13px; }
+    .grandkid-counter { font-size: 12px; color: #be123c; background: #ffe4e6; padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 10px; font-weight: bold; }
+    #grandma-event-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    .event-modal-box { background: #fffdf7; border: 4px solid #d97706; border-radius: 20px; max-width: 440px; width: 100%; padding: 24px 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); text-align: center; animation: popIn 0.25s ease-out; }
+    @keyframes popIn { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .event-badge { display: inline-block; background: #fef3c7; color: #b45309; font-weight: bold; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid #f59e0b; margin-bottom: 10px; }
+    .event-badge.grandkid { background: #ffe4e6; color: #be123c; border-color: #fb7185; }
+    .event-title { font-size: 20px; font-weight: 800; color: #1f2937; margin: 6px 0 12px; }
+    .event-desc { font-size: 14px; line-height: 1.6; color: #4b5563; background: #fffbeb; padding: 12px; border-radius: 12px; margin-bottom: 16px; text-align: left; }
+    .event-choice-btn { display: block; width: 100%; text-align: left; background: #ffffff; border: 2px solid #f59e0b; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; transition: all 0.15s; }
+    .event-choice-btn:hover { background: #fef3c7; transform: translateY(-2px); }
+    .choice-main-text { display: block; font-size: 14px; font-weight: 700; color: #111827; }
+    .choice-effect-text { display: block; font-size: 12px; color: #b45309; margin-top: 4px; }
+    .event-result-box { display: none; background: #ecfdf5; border: 2px solid #10b981; border-radius: 12px; padding: 14px; margin-top: 10px; }
+    .event-confirm-btn { margin-top: 12px; background: #d97706; color: white; border: none; border-radius: 10px; padding: 10px 24px; font-size: 14px; font-weight: bold; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>👵 阿嬤的第二人生 Online</h1>
     <input type="text" id="playerName" placeholder="輸入阿嬤大名（例：林美珠）即可連線聊天" />
-    
     <div class="online-bar" id="onlineBar">🟢 連線偵測中...</div>
-
+    <div id="grandkidStatus" class="grandkid-counter">🍱 金孫投餵紀錄：0 次（滿 3 次解鎖傳奇稱號！）</div>
     <div class="stats">
       <div>🎂 <span id="age">60</span> 歲</div>
       <div>💰 $<span id="money">10000</span></div>
@@ -44,9 +57,7 @@
       <div>✨ 快樂 <span id="happy">80</span></div>
       <div>🎨 才藝 <span id="talent">10</span></div>
     </div>
-
     <div class="log-box" id="log">退休第一天，快選一個頻道跟其他阿嬤打招呼！</div>
-
     <div class="actions">
       <button onclick="act('dance')">💃 公園跳土風舞</button>
       <button onclick="act('invest')">📈 菜市場聽明牌</button>
@@ -54,8 +65,6 @@
       <button onclick="act('travel')">🚌 進香團旅遊</button>
     </div>
     <button class="btn-save" onclick="saveGame(true)">☁️ 同步進度與排行榜</button>
-
-    <!-- 多人全頻 / 區頻聊天室 -->
     <div class="chat-box">
       <div class="tabs">
         <button class="tab active" id="tab-world" onclick="switchChannel('world')">📢 全頻廣播</button>
@@ -69,14 +78,97 @@
         <button onclick="sendChat()">發送</button>
       </div>
     </div>
-
     <h3 style="margin: 0 0 8px; font-size: 16px;">🏆 傳奇阿嬤排行榜</h3>
     <div id="rankList">載入中...</div>
   </div>
-
-  <script>
+  <div id="grandma-event-overlay">
+    <div class="event-modal-box">
+      <div id="ev-badge" class="event-badge">✨ 奇幻突發事件！</div>
+      <div id="ev-icon" style="font-size: 42px; margin: 4px 0;">📞</div>
+      <div id="ev-title" class="event-title">事件標題</div>
+      <div id="ev-desc" class="event-desc">事件內容描述...</div>
+      <div id="ev-choices"></div>
+      <div id="ev-result-box" class="event-result-box">
+        <div id="ev-result-text" style="font-size:14px; font-weight:bold; color:#065f46; line-height:1.5;"></div>
+        <button class="event-confirm-btn" onclick="closeGrandmaEvent()">繼續退休生活 👉</button>
+      </div>
+    </div>
+  </div>
+    <script>
     let state = { age: 60, money: 10000, health: 80, happy: 80, talent: 10, log: "退休第一天，決定好好享受人生！" };
     let currentChannel = "world";
+    window.grandkidFeedCount = 0;
+    window.usedEventIndices = [];
+
+    const RAW_EVENTS = [
+      ["☎️","假檢察官詐騙電話打來了！","電話那頭操著奇怪口音說：「你健保卡被盜用，要把私房錢領出來交給法院保管！」","👵 假裝重聽跟對方聊三小時","快樂 +15｜健康 -3",{happy:15,health:-3},"詐騙集團被你問到精神崩潰自己掛電話，整個里都在傳頌你的英勇事蹟！","🧹 掛斷並找里長廣播防詐騙","快樂 +12｜金錢 +500",{happy:12,money:500},"里長大讚你警覺性高，特別送你兩瓶高級壺底油與買菜禮券！"],
+      ["🤖","收到「AI 變臉乖孫」視訊求救！","螢幕裡的孫子哭喊：「阿嬤我被綁架了，快匯十萬塊！」但你發現他背景居然在海底撈。","🍲 反問他昨天滷肉飯有沒有加香菜","快樂 +20｜才藝 +5",{happy:20,talent:5},"對方答不出來秒掛電話，你得意地去公園跟老友炫耀智商！","🚔 假裝匯款暗中報警抓車手","快樂 +25｜金錢 +2000",{happy:25,money:2000},"成功協助警方逮捕車手，獲頒「社區防詐榮譽大使」大紅包！"],
+      ["🚌","里民進香團遊覽車工商時間","車上主持人熱情推銷：「這罐祖傳深海魚油，吃了爬玉山像走平路！」","💃 買一罐順便在車上高歌一曲","金錢 -1000｜健康 +10｜快樂 +15",{money:-1000,health:10,happy:15},"心情大好唱了三首台語金曲，整車掌聲不斷！","🌿 拿自種左手香跟鄰居換暈車藥","快樂 +12｜健康 +8",{happy:12,health:8},"一毛錢沒花還交到兩個新朋友，完美全身而退！"],
+      ["📻","地下電台賣「天山雪蓮神藥」","收音機主持人激動大喊：「打通任督二脈、專治腰痠背痛，最後五組買五送二！」","📞 打電話訂一組回來試試","金錢 -1500｜快樂 +12",{money:-1500,happy:12},"雖然吃起來像仙楂餅，但心裡覺得筋骨都舒暢了！","🧘 關掉收音機去公園多做甩手功","健康 +15｜金錢 +300",{health:15,money:300},"省下買藥錢還練出一身好體力，神清氣爽！"],
+      ["🪦","西裝業務員上門推銷「生前契約」","年輕業務員嘴甜喊你大姐：「現在買風水寶地，未來子孫賺大錢！」","🍵 請他喝苦茶反過來幫他算命","才藝 +8｜快樂 +18",{talent:8,happy:18},"業務員被你開導到懷疑人生，決定辭職回家陪爸媽！","🐕 放出看門土狗「小黑」迎接","健康 +5｜快樂 +15",{health:5,happy:15},"業務員跑得比奧運短跑選手還快，一秒清空門口！"],
+      ["🛏️","免費講座送雞蛋推銷十萬床墊","聽完講座領了一盒雞蛋，工作人員把門關起來開始推銷「遠紅外線磁石床」。","🥚 拿了雞蛋喊「瓦斯沒關」撤退","才藝 +6｜金錢 +300",{talent:6,money:300},"回家用免費雞蛋煎了一盤香噴噴的菜脯蛋！","😴 直接躺在展示床上試睡兩小時","健康 +18｜快樂 +10",{health:18,happy:10},"吹免費冷氣睡飽精神百倍，工作人員無奈請你離開！"],
+      ["🏦","銀行理專推薦「高配息海外基金」","去銀行刷存摺時，理專端來咖啡說：「放定存太可惜了，這檔報酬率超高！」","💰 堅持放定存只喝免費咖啡","快樂 +10｜金錢 +200",{happy:10,money:200},"穩穩守住棺材本，還免費享受了 VIP 室冷氣與咖啡！","📈 拿一點零用錢小試身手","金錢 +1500｜快樂 +15",{money:1500,happy:15},"運氣爆棚剛好趕上漲停板，賺了一頓大餐錢！"],
+      ["🧴","百貨櫃姐攔路推銷「頂級抗皺霜」","櫃姐拉著你的手驚呼：「姐！你皮膚底子好好，擦這罐直接年輕二十歲！」","💄 被誇得心花怒放刷卡買一組","金錢 -2000｜快樂 +25",{money:-2000,happy:25},"心情好到走路都有風，鄰居都問你最近是不是去拉皮！","🧴 拿免費試用包優雅轉身離開","快樂 +15｜才藝 +4",{happy:15,talent:4},"把試用包轉送給晚輩，全家關係大升溫！"],
+      ["🚰","自稱「自來水公司」要進屋測水質","陌生男子拿著檢測儀敲門：「你們水質重金屬超標，要裝三萬塊濾水器！」","💧 拿廁所馬桶水裝杯子給他測","快樂 +22｜才藝 +5",{happy:22,talent:5},"對方測完還誇獎「這水質很純淨」，笑翻整棟大樓！","📱 拿手機錄影大喊打 165 專線","快樂 +15｜健康 +5",{happy:15,health:5},"對方立刻落荒而逃，社區警衛對你豎起大拇指！"],
+      ["💎","旅遊景點老闆推銷「開光翡翠玉鐲」","老闆壓低聲音：「我看你面相富貴，原價八萬的玉鐲算你三千結緣價就好！」","🔍 戴老花眼鏡砍價到三百塊","金錢 -300｜快樂 +18",{money:-300,happy:18},"戴起來氣勢十足，牌友都以為你戴了百萬帝王綠！","👋 轉頭去買旁邊兩支一百烤香腸","快樂 +15｜金錢 -100",{happy:15,money:-100},"還是大腸包小腸最實在，吃得滿嘴油香超滿足！"],
+      ["📢","里長伯帶著競選團隊來拜票","里長伯滿頭大汗走進客廳：「拜託支持一下！有什麼需要服務的儘管說！」","🍵 泡好茶請他喝順便反應路燈壞了","快樂 +18｜才藝 +4",{happy:18,talent:4},"隔天路燈馬上修好，鄰居都說多虧有你出面！","🍜 喊兩聲凍蒜順便拿三包競選麵線","才藝 +8｜金錢 +400",{talent:8,money:400},"回家煮了一鍋麻油雞麵線，省下一筆買菜錢！"],
+      ["🏮","土地公廟拜拜香爐突然「發爐」了！","你剛插上三炷香，香爐瞬間竄起旺火，廟公和旁邊阿伯全都圍過來看！","🙏 虔誠求籤並添五百元香油錢","金錢 -500｜快樂 +25",{money:-500,happy:25},"抽到「上上大吉籤」，全廟的人都跑來摸你的手沾喜氣！","🔢 記下香爐編號去買一張大樂透","金錢 +2000｜快樂 +18",{money:2000,happy:18},"真的中了獎！立刻買紅龜粿回來還願！"],
+      ["🛵","家門口紅線又被陌生人停了機車！","一大早要出門買菜，發現一台機車直接橫停在你家鐵捲門正前方。","🪴 搬兩盆發財樹把它前後包夾","健康 -3｜快樂 +20",{health:-3,happy:20},"車主回來鞠躬道歉了十次，從此這條巷子沒人敢亂停！","📣 用丹田之力在巷口大喊移車","健康 +10｜快樂 +12",{health:10,happy:12},"中氣十足震懾全巷，車主三秒內衝出來移車！"],
+      ["🚛","遠方傳來《少女的祈禱》垃圾車音樂！","你還在客廳看八點檔，突然聽到垃圾車已經轉進巷口了！","🏃 拎起兩大袋垃圾發動百米衝刺","健康 +15｜快樂 +10",{health:15,happy:10},"在最後一秒精準投入車斗，獲得清潔隊員讚賞的眼神！","🤝 請門口鄰居順手幫忙丟垃圾","快樂 +18｜才藝 +4",{happy:18,talent:4},"遠親不如近鄰，順便約好明天一起泡茶聊天！"],
+      ["🏢","社區管委會開會吵成一團","樓上樓下因為「頂樓能不能曬棉被與種菜」吵得不可開交，請你講公道話。","⚖️ 提出單雙號分區曬被完美方案","才藝 +10｜快樂 +18",{talent:10,happy:18},"全場鼓掌通過，大家一致推舉你當下一屆榮譽主委！","🍉 端出一大盤冰鎮西瓜請大家吃","快樂 +20｜金錢 -200",{happy:20,money:-200},"吃完西瓜火氣全消，兩家人握手言和！"],
+      ["⛈️","颱風警報發布！氣象局說今晚風雨最強","新聞跑馬燈不停閃爍，街坊鄰居都在搶購防颱物資。","🪟 拿膠帶貼出超專業米字防風陣","健康 -3｜快樂 +15",{health:-3,happy:15},"玻璃穩如泰山，還在窗邊泡茶欣賞風雨，超有安全感！","🍲 提前燉好一大鍋咖哩與滷肉","才藝 +12｜金錢 -300",{talent:12,money:-300},"香味飄到隔壁，鄰居還端著白飯來跟你搭伙！"],
+      ["🐈","巷口浪貓每天準時來門口喵喵叫","一隻胖嘟嘟的橘貓坐在你家鞋櫃上，一臉理所當然地看著你。","🐟 每天幫牠水煮無鹽小魚乾加菜","快樂 +22｜金錢 -200",{happy:22,money:-200},"橘貓每天叼著樹葉來報恩，成了你的專屬保鑣！","📸 拍美照發到社區群組掀吸貓潮","快樂 +18｜才藝 +6",{happy:18,talent:6},"整條街的長輩都跑來你家門口看貓，人氣爆棚！"],
+      ["📦","隔壁年輕上班族網購包裹沒人在家","快遞員按門鈴問：「請問可以請您幫隔壁簽收一下冷凍包裹嗎？」","❄️ 熱心代收並塞進自家冷凍庫","快樂 +22｜才藝 +4",{happy:22,talent:4},"年輕人下班感動不已，隔天送來一盒排隊甜點答謝！","👵 順便關心年輕人吃飽沒交對象沒","快樂 +18｜健康 +5",{happy:18,health:5},"年輕人笑著跟你在門口聊了半小時，直呼像回到阿嬤家！"],
+      ["🧧","廟會繞境陣頭經過家門口！","鑼鼓喧天、鞭炮齊鳴，三太子跟七爺八爺正威風凜凜地走過來！","🍬 準備一箱冰涼飲料和糖果犒賞","金錢 -500｜快樂 +22",{money:-500,happy:22},"三太子特地停在你家門口跳了一段電音舞加持，全巷羨慕！","🥁 跟著隊伍一路走到大廟口看熱鬧","健康 +15｜快樂 +15",{health:15,happy:15},"走了五千步還搶到平安符，今年一定順順利利！"],
+      ["♟️","公園大樹下象棋殘局大對決","榕樹下圍了一圈長輩，大家都在看「王伯伯」連勝十局，沒人敢上陣。","🔥 坐下來三步「馬後炮」絕殺王伯伯","才藝 +15｜快樂 +25",{talent:15,happy:25},"全場轟動！你正式加冕為「公園無敵棋王」！","🍵 在旁邊當軍師指點迷津","快樂 +18｜才藝 +5",{happy:18,talent:5},"雖然沒下場但嘴上功夫一流，全場氣氛超熱絡！"],
+      ["💍","單身晚輩回家吃飯，全場氣氛微妙","看著適婚年齡的晚輩低頭扒飯，你心裡癢癢的想開口關心感情狀況。","🤐 忍住不問感情改夾三塊大雞腿","快樂 +25｜才藝 +5",{happy:25,talent:5},"晚輩感動到差點淚灑餐桌，被封為「全台灣最開明長輩」！","📸 滑出鄰居小孩照片幫忙介紹對象","快樂 +18｜健康 +5",{happy:18,health:5},"雖然晚輩滿頭大汗，但你成功展現了長輩的熱情與活力！"],
+      ["📱","家族群組有人轉傳「喝檸檬水治百病」","親戚在群組瘋狂轉發未經證實的養生偏方，年輕人正準備跳出來闢謠。","🌸 自製華麗「平安喜樂蓮花圖」壓場","才藝 +12｜快樂 +20",{talent:12,happy:20},"華麗的蓮花金字閃瞎全群組，瞬間化解尷尬氣氛！","🔍 轉傳事實查核中心官方資訊","快樂 +18｜才藝 +8",{happy:18,talent:8},"晚輩紛紛按讚大喊：「太神啦！跟上時代的智慧長輩！」"],
+      ["💸","過節結束子女硬要塞厚厚紅包給你","子女在門口推辭半天：「拿去買補品啦，不要捨不得花！」","🥋 施展太極推手把紅包塞回子女包包","快樂 +22｜健康 +5",{happy:22,health:5},"子女回家打開包包才發現，感動得打電話回來撒嬌！","🧧 大方收下說拿去買好料等你們回來","金錢 +3000｜快樂 +22",{money:3000,happy:22},"荷包瞬間充實，盤算著下次要煮哪幾道拿手大菜！"],
+      ["❄️","夏天中午室外 36 度堅持不開冷氣","子女回家看你一邊搖蒲扇一邊流汗，忍不住唸你冷氣開下去啦！","💨 打開冷氣設定 27 度配電風扇","健康 +18｜快樂 +15｜金錢 -200",{health:18,happy:15,money:-200},"涼爽又省電，吹著冷氣午睡一覺醒來精神超好！","🧊 煮一大鍋古早味綠豆薏仁湯消暑","才藝 +12｜健康 +10｜快樂 +15",{talent:12,health:10,happy:15},"全家一人一碗冰綠豆湯，暑氣全消直誇比飲料店好喝！"],
+      ["📺","八點檔連續劇演到「滴血認親」大結局！","壞女人正要被揭穿真面目，全家人卻在這時候打電話進來聊天。","📺 霸氣說九點半演完再打來","快樂 +22｜健康 +5",{happy:22,health:5},"順利看到大快人心的報應劇情，拍手叫好超舒壓！","📞 開擴音跟家人同步實況轉播劇情","快樂 +20｜才藝 +4",{happy:20,talent:4},"電話兩頭一起罵劇中反派，感情變得更緊密了！"]
+    ];
+          RAW_EVENTS.push(
+      ["🧳","子女幫你報名「北海道五日豪華遊」","出發前一天，你看著行李箱開始煩惱要帶什麼。","🌶️ 塞進十包台灣泡麵、肉鬆和豆瓣醬","才藝 +8｜快樂 +20",{talent:8,happy:20},"同團團員吃不慣生冷食物時，全靠你的肉鬆和泡麵拯救大家！","🧥 戴亮眼絲巾墨鏡準備雪地拍網美照","快樂 +25｜才藝 +8",{happy:25,talent:8},"照片發到臉書獲得三百個讚，成為朋友圈旅遊達人！"],
+      ["🧹","大掃除翻出裝滿泛黃老照片的鐵盒","鐵盒裡有你年輕時穿喇叭褲、燙大波浪捲的帥氣／美艷沙龍照。","🤳 翻拍傳給晚輩看當年校花／校草風采","快樂 +25｜才藝 +6",{happy:25,talent:6},"晚輩驚呼「根本電影明星！」，全家人圍在一起聽你講古！","📖 細心擦拭乾淨重新放進防潮箱","快樂 +18｜健康 +8",{happy:18,health:8},"回憶起打拚的黃金歲月，心裡充滿平靜與驕傲！"],
+      ["🐶","子女加班把「毛小孩柯基犬」送來顧三天","圓滾滾的柯基剛來時還有點認生，三天後要去接牠的時候……","🍖 每天水煮雞胸肉加地瓜泥餵成小海豹","快樂 +25｜金錢 -400",{happy:25,money:-400},"狗狗抱著你的大腿不肯回家，完美驗證「阿嬤養的」傳說！","🚶 早晚帶牠去公園散步兩小時社交","健康 +20｜快樂 +18",{health:20,happy:18},"體力變好還交了一群愛狗新朋友，走路都有風！"],
+      ["💊","家人帶回十幾瓶「英文標示維他命」","瓶子上全是密密麻麻的英文字，完全看不出哪瓶顧眼睛、哪瓶顧膝蓋。","🖍️ 拿粗簽字筆在瓶蓋寫大字「早上吃」","健康 +15｜快樂 +15",{health:15,happy:15},"一目了然超實用，從此再也沒有吃錯藥！","📱 打開手機拍照翻譯功能自己研究","才藝 +12｜快樂 +20",{talent:12,happy:20},"學會新科技超有成就感，還教隔壁鄰居怎麼用！"],
+      ["🎂","今天是你的農曆生日！","你一大早起床，想著要怎麼幫自己慶祝這個特別的日子。","🍜 自己煮一碗加兩顆蛋的豬腳麵線","才藝 +12｜健康 +12｜快樂 +20",{talent:12,health:12,happy:20},"熱騰騰的豬腳麵線下肚，福氣滿滿、身體更硬朗！","🍰 跟老朋友約去咖啡廳吃下午茶","快樂 +25｜金錢 -500",{happy:25,money:-500},"笑到眼淚都出來，心情年輕了十歲！"],
+      ["🥬","早市買菜遇到「大把青蔥免費送」考驗","你買了一條魚和兩把青菜，跟菜販老闆對看三秒，展開無聲的心理戰。","😊 嘴甜喊「老闆今天特別帥！蔥相送厚？」","快樂 +18｜金錢 +200",{happy:18,money:200},"老闆笑開懷直接塞了兩大把三星蔥進你的茄芷袋！","🐟 多買兩斤蛤蜊換來整袋薑絲九層塔","才藝 +12｜金錢 -200｜快樂 +15",{talent:12,money:-200,happy:15},"晚上煮了一大鍋塔香蛤蜊與鮮魚湯，全家讚不絕口！"],
+      ["🧻","超市週年慶「特價衛生紙」限量開搶！","鐵門才剛拉起一半，婆婆媽媽們已經蓄勢待發準備衝刺。","🛒 靈活走位搶到兩串特價衛生紙","健康 +12｜金錢 +500｜快樂 +18",{health:12,money:500,happy:18},"省下好幾百塊日用品開銷，戰利品滿載而歸！","🤝 把最後一串讓給行動不便的王奶奶","快樂 +25｜才藝 +5",{happy:25,talent:5},"王奶奶感動得隔天送來親手包的十顆肉粽答謝！"],
+      ["🍖","新開米其林推薦滷肉飯老闆來請益！","年輕老闆聽說你的古早味滷肉遠近馳名，帶著禮盒上門請教秘訣。","🤫 大方傳授冰糖與紅蔥頭慢火心法","才藝 +18｜快樂 +20",{talent:18,happy:20},"老闆感激涕零，宣布你以後去店裡吃飯終身免費！","🍜 親自下廚煮一碗讓他試吃指點比例","才藝 +15｜金錢 +1000｜快樂 +18",{talent:15,money:1000,happy:18},"老闆封你為「榮譽技術顧問」，包了一個大紅包給你！"],
+      ["🍪","鄰居剛學烘焙送來「黑炭級手工餅乾」","鄰居滿懷期待看著你：「這是我第一次烤的，你快吃吃看給點意見！」","👍 面不改色咬一口誇「很有焦香古早味！」","快樂 +22｜健康 -3",{happy:22,health:-3},"鄰居信心大增，三個月後真的練成烘焙高手天天送蛋糕給你！","🔥 委婉教他火候轉小一點並回贈甜湯","才藝 +12｜快樂 +18",{talent:12,happy:18},"兩家變成廚藝交流好夥伴，每天都有吃不完的點心！"],
+      ["🥮","中秋節前夕排隊蛋黃酥一盒難求","看著新聞報導排隊人潮綿延兩公里，你決定……","👩‍🍳 自己買鹹蛋黃紅豆沙烤出五十顆","才藝 +20｜健康 -5｜快樂 +20",{talent:20,health:-5,happy:20},"分送給左右鄰居與親友，大家一致公認比排隊名店還好吃！","🚶 早起運動順便幫鄰居代排兩盒","健康 +15｜金錢 +600｜快樂 +15",{health:15,money:600,happy:15},"既運動到又賺了跑腿茶水費，一舉兩得！"],
+      ["🧊","冷凍庫深處挖出「2022 年神秘冷凍肉塊」","大掃除清冰箱時，在最底層發現一包結滿厚厚冰霜的食材。","🗑️ 忍痛斷捨離丟掉並把冰箱擦乾淨","快樂 +18｜健康 +8",{happy:18,health:8},"冰箱瞬間多出一倍空間，看著整齊的冷凍庫心情超好！","🍲 解凍發現是頂級烏魚子立刻烤來吃","才藝 +12｜快樂 +22",{talent:12,happy:22},"居然還保存得很好，意外享受了一頓奢華海鮮大餐！"],
+      ["🥭","南部親戚寄來兩大箱「爆甜愛文芒果」","客廳瞬間充滿濃郁芒果香，但兩大箱根本吃不完！","🍧 自製豪華芒果牛奶雪花冰招待鄰居","才藝 +15｜快樂 +22",{talent:15,happy:22},"你家客廳瞬間變成社區最熱門的冰果室！","☀️ 切片拿去頂樓日曬做成無添加芒果乾","才藝 +16｜健康 +10",{talent:16,health:10},"天然果乾酸甜 Q 彈，晚輩帶去公司分同事被搶光！"],
+      ["🥟","週末下午突然手癢想包水餃","買了高麗菜、韭菜和溫體豬絞肉，準備大展身手。","🥟 一口氣包了三百顆元寶水餃塞滿冷凍庫","才藝 +18｜健康 -5｜快樂 +18",{talent:18,health:-5,happy:18},"看著滿滿的冷凍水餃，內心湧起無比的安全感與成就感！","👨‍👩‍👧‍👦 號召全家一起圍在餐桌旁包水餃","快樂 +25｜才藝 +8",{happy:25,talent:8},"雖然晚輩包的像小籠包，但全家笑聲不斷超溫馨！"],
+      ["🍵","老茶農朋友送來「阿里山高山比賽茶」","打開茶罐清香撲鼻，正是泡茶聊天的絕佳好茶。","🏮 搬出全套紫砂壺茶具邀老友來品茶","快樂 +25｜才藝 +6",{happy:25,talent:6},"大家邊喝好茶邊評論天下大事，度過最愜意的午後！","🍃 拿幾撮茶葉燻製「古早味茶香燻雞」","才藝 +20｜快樂 +18",{talent:20,happy:18},"金黃油亮的茶燻雞端上桌，香氣飄滿整條街！"],
+      ["🍜","深夜肚子餓，想煮碗宵夜解饞","晚上十點半，廚房裡有米粉、貢丸、青菜和肉燥。","🍲 煮一碗熱騰騰的古早味貢丸米粉湯","才藝 +10｜快樂 +18",{talent:10,happy:18},"湯頭鮮甜暖胃，吃完心滿意足地去睡個好覺！","🥛 忍住不吃澱粉改喝溫牛奶配堅果","健康 +15｜快樂 +10",{health:15,happy:10},"隔天起床身體輕盈無負擔，體檢報告一片綠字！"],
+      ["📱","半夜滑手機看到叫賣直播主","直播主喊得聲嘶力竭：「最後三組！買一送十！阿公阿嬤沒買到會後悔！」","🛒 忍不住 +1 搶了十箱衛生紙分送鄰居","金錢 -1000｜快樂 +20",{money:-1000,happy:20},"雖然荷包縮水，但整條巷子的婆婆媽媽都把你當偶像！","🍳 關掉直播明天自己開直播教滷肉","才藝 +15｜金錢 +1500",{talent:15,money:1500},"意外爆紅吸引上千人觀看，收到不少年輕人打賞！"],
+      ["🧘","公園出現白髮飄飄「神秘氣功大師」","大師在草地上單腳站立，聲稱只要跟著他呼吸就能打通任督二脈。","🌬️ 跟著一起吐納拉筋半小時","健康 +20｜快樂 +15",{health:20,happy:15},"流了一身汗後肩頸痠痛全消，感覺能多活二十年！","💃 邀請大師加入社區土風舞社團","快樂 +22｜才藝 +8",{happy:22,talent:8},"大師把氣功融入土風舞，你們社團直接拿下全區冠軍！"],
+      ["🎤","活動中心舉辦「懷舊台語金曲大賽」","獎品是一台最新型氣炸鍋，現場報名人數爆滿！","🎶 點播《愛拚才會贏》展現海豚音","才藝 +15｜快樂 +25｜金錢 +1000",{talent:15,happy:25,money:1000},"全場起立鼓掌拿下第一名，風光抱回大獎與獎金！","👏 在台下當最熱情啦啦隊拍手歡呼","快樂 +22｜才藝 +5",{happy:22,talent:5},"獲頒「最佳人氣獎」，主辦單位特別送你一盒禮盒！"],
+      ["💳","去超商買咖啡店員問「要行動支付嗎？」","後面排隊的人有點多，你決定展現銀髮族的科技實力。","📲 俐落打開手機條碼「逼」一聲結帳","快樂 +22｜才藝 +8",{happy:22,talent:8},"動作行雲流水，連後面的年輕人都露出佩服的目光！","🪙 精準掏出剛剛好的一把零錢一塊不差","快樂 +18｜金錢 +100",{happy:18,money:100},"店員感動得說「最喜歡零錢剛好的客人了」，多送你集點貼紙！"],
+      ["💃","社區廣場舞 C 位爭奪戰","原本站第一排領舞的張阿姨今天請假，大家推舉你站上中心位領舞！","✨ 戴上墨鏡站上 C 位自創超嗨轉圈","健康 +18｜快樂 +25｜才藝 +10",{health:18,happy:25,talent:10},"路人紛紛停下來拍影片，你們廣場舞團一夕爆紅！","🎵 幫忙顧音響並貼心幫大家遞水擦汗","快樂 +20｜才藝 +5",{happy:20,talent:5},"成為全團最不可或缺的靈魂人物，大家都很依賴你！"],
+      ["🚲","看到年輕人騎 YouBike 你也想試試","天氣微涼陽光正好，河濱公園的腳踏車道看起來非常舒服。","🚴 刷卡借一台電輔車沿河濱騎五公里","健康 +20｜快樂 +25",{health:20,happy:25},"迎著微風看夕陽，感覺自己又回到十八歲的青春歲月！","🚶 改用健走散步順便跟釣魚阿伯聊天","健康 +15｜快樂 +18",{health:15,happy:18},"阿伯順手送了你兩條剛釣上來的新鮮吳郭魚！"],
+      ["📚","社區大學秋季班開放報名！","簡章上有「手機攝影美學班」、「日式料理烹飪班」。","📷 報名手機攝影班當家族御用攝影師","才藝 +18｜快樂 +22｜金錢 -500",{talent:18,happy:22,money:-500},"學會構圖與修圖，幫家人拍出雜誌封面級美照！","🍣 報名日式料理班把壽司茶碗蒸學回家","才藝 +20｜快樂 +18｜金錢 -500",{talent:20,happy:18,money:-500},"手藝再進化，中西日式料理全部難不倒你！"],
+      ["🩺","一年一度免費老人健康檢查日","一早空腹去醫院抽血量血壓，護理師看著報告微笑點頭。","💪 數值比年輕人標準開心去吃牛肉麵","健康 +18｜快樂 +25｜金錢 -300",{health:18,happy:25,money:-300},"健康就是最大的財富，吃一碗熱呼呼的牛肉麵犒賞自己！","🥗 拿衛教單回家研究少油少鹽健康食譜","才藝 +15｜健康 +15",{talent:15,health:15},"研發出好吃又健康的養生餐，全家跟著一起變健康！"],
+      ["🎲","週末下午鄰居三缺一急 call 打衛生麻將","牌桌上氣氛歡樂，大家約好只玩小額娛樂局。","🀄 手氣旺到連莊五把還自摸大三元！","金錢 +1500｜快樂 +25",{money:1500,happy:25},"贏錢後大方請大家喝珍奶吃雞排，牌品人品雙滿分！","😂 專心陪打聊天把大家逗得哈哈大笑","快樂 +22｜金錢 -500",{happy:22,money:-500},"牌友們都說跟你打牌最開心，天天約你下次再來！"],
+      ["🌅","凌晨四點半醒來去山頂看日出","空氣清新微涼，雲海在腳下翻騰，第一道金色陽光正準備升起。","🙏 對著日出大喊「美好的一天開始啦！」","健康 +20｜快樂 +28",{health:20,happy:28},"滿滿的正能量灌注全身，覺得人生充滿無限希望！","📸 拍絕美雲海照做成實拍早安圖發親友","快樂 +22｜才藝 +10",{happy:22,talent:10},"純天然實拍早安圖大受好評，大家紛紛問你是哪座仙境！"]
+    );
+
+    const RANDOM_EVENTS = RAW_EVENTS.map(e => ({
+      badge: "✨ 奇幻突發事件！", icon: e[0], title: e[1], desc: e[2],
+      choices: [{ text: e[3], hint: e[4], effect: e[5], result: e[6] }, { text: e[7], hint: e[8], effect: e[9], result: e[10] }]
+    }));
+
+    const GRANDKID_EVENTS = [{
+      badge: "💕 週末金孫回家啦！", icon: "🍱", title: "乖孫放假回來，看起來好像又瘦了！",
+      desc: "金孫一進門喊了聲「我回來了」，你瞄了一眼覺得他下巴變尖，決定立刻展開投餵行動：",
+      choices: [
+        { text: "🧧 偷偷拉到房間塞兩千塊紅包給他買好吃的", hint: "金錢 -2000｜快樂 +30｜金孫投餵 +1", effect: { money: -2000, happy: 30, feedGrandkid: 1 }, result: "金孫感動得差點哭出來，你的快樂直接衝上雲霄！" },
+        { text: "🍗 連夜滷控肉、包三大袋冷凍水餃塞滿後車廂", hint: "才藝 +15｜健康 -5｜快樂 +25｜金孫投餵 +1", effect: { talent: 15, health: -5, happy: 25, feedGrandkid: 1 }, result: "「有一種餓叫阿嬤覺得你餓！」後車廂塞到差點蓋不起來！" },
+        { text: "🍚 晚餐狂夾雞腿：「多吃點！這才第 3 碗而已」", hint: "才藝 +10｜快樂 +20｜金孫投餵 +1", effect: { talent: 10, happy: 20, feedGrandkid: 1 }, result: "金孫摸著圓滾滾的肚子投降，你露出了心滿意足的微笑！" }
+      ]
+    }];
 
     function render() {
       document.getElementById("age").innerText = state.age;
@@ -85,42 +177,81 @@
       document.getElementById("happy").innerText = state.happy;
       document.getElementById("talent").innerText = state.talent;
       document.getElementById("log").innerText = state.log;
+      document.getElementById("grandkidStatus").innerText = window.grandkidFeedCount >= 3
+        ? 👑 已解鎖稱號【阿嬤餵食界・米其林三星守護神】（投餵 ${window.grandkidFeedCount} 次）
+        : `🍱 金孫投餵紀錄：${window.grandkidFeedCount} 次（滿 3 次解鎖傳奇稱號！）`;
     }
+
+    function triggerGrandmaSpecialEvent() {
+      const isGrandkid = Math.random() < 0.35;
+      let eventData;
+      if (isGrandkid) { eventData = GRANDKID_EVENTS[0]; }
+      else {
+        let available = RANDOM_EVENTS.map((_, i) => i).filter(i => !window.usedEventIndices.includes(i));
+        if (available.length === 0) { window.usedEventIndices = []; available = RANDOM_EVENTS.map((_, i) => i); }
+        const picked = available[Math.floor(Math.random() * available.length)];
+        window.usedEventIndices.push(picked);
+        eventData = RANDOM_EVENTS[picked];
+      }
+      const badgeEl = document.getElementById("ev-badge");
+      badgeEl.textContent = eventData.badge;
+      badgeEl.className = isGrandkid ? "event-badge grandkid" : "event-badge";
+      document.getElementById("ev-icon").textContent = eventData.icon;
+      document.getElementById("ev-title").textContent = eventData.title;
+      document.getElementById("ev-desc").textContent = eventData.desc;
+      const choicesEl = document.getElementById("ev-choices");
+      const resultBox = document.getElementById("ev-result-box");
+      resultBox.style.display = "none";
+      choicesEl.style.display = "block";
+      choicesEl.innerHTML = "";
+      eventData.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.className = "event-choice-btn";
+        btn.innerHTML = `<span class="choice-main-text">${choice.text}</span><span class="choice-effect-text">${choice.hint}</span>`;
+        btn.onclick = () => {
+          const ef = choice.effect;
+          if (ef.money) state.money += ef.money;
+          if (ef.health) state.health = Math.min(100, state.health + ef.health);
+          if (ef.happy) state.happy += ef.happy;
+          if (ef.talent) state.talent += ef.talent;
+          if (ef.feedGrandkid) window.grandkidFeedCount += ef.feedGrandkid;
+          state.log = `${state.age}歲奇遇：${choice.result}`;
+          render();
+          if (document.getElementById("playerName").value.trim()) saveGame(false);
+          choicesEl.style.display = "none";
+          document.getElementById("ev-result-text").textContent = choice.result;
+          resultBox.style.display = "block";
+        };
+        choicesEl.appendChild(btn);
+      });
+      document.getElementById("grandma-event-overlay").style.display = "flex";
+    }
+          }
+
+    function closeGrandmaEvent() { document.getElementById("grandma-event-overlay").style.display = "none"; }
 
     function act(type) {
       if (state.health <= 0) { alert("體力透支啦！重新開始人生。"); location.reload(); return; }
       state.age += 1;
-      if (type === "dance") {
-        state.health = Math.min(100, state.health + 8); state.happy += 5;
-        state.log = `${state.age}歲：在公園跳土風舞結交新朋友，筋骨變超軟Q！`;
-      } else if (type === "invest") {
-        const win = Math.random() > 0.45;
-        state.money += win ? 5000 : -3000; state.happy += win ? 10 : -8;
-        state.log = win ? ${state.age}歲：聽賣菜阿姨的明牌小賺 $5,000！ : `${state.age}歲：買錯股小賠 $3,000，當作做公益。`;
-      } else if (type === "class") {
-        state.money -= 1000; state.talent += 12; state.happy += 8;
-        state.log = `${state.age}歲：去社大學國畫，作品被貼在公佈欄！`;
-      } else if (type === "travel") {
-        state.money -= 2000; state.health -= 5; state.happy += 15;
-        state.log = `${state.age}歲：搭遊覽車環島進香，沿路唱歌吃美食超開心！`;
-      }
+      if (type === "dance") { state.health = Math.min(100, state.health + 8); state.happy += 5; state.log = `${state.age}歲：在公園跳土風舞結交新朋友，筋骨變超軟Q！`; }
+      else if (type === "invest") { const win = Math.random() > 0.45; state.money += win ? 5000 : -3000; state.happy += win ? 10 : -8; state.log = win ? ${state.age}歲：聽賣菜阿姨的明牌小賺 $5,000！ : `${state.age}歲：買錯股小賠 $3,000，當作做公益。`; }
+      else if (type === "class") { state.money -= 1000; state.talent += 12; state.happy += 8; state.log = `${state.age}歲：去社大學國畫，作品被貼在公佈欄！`; }
+      else if (type === "travel") { state.money -= 2000; state.health -= 5; state.happy += 15; state.log = `${state.age}歲：搭遊覽車環島進香，沿路唱歌吃美食超開心！`; }
       render();
       if (document.getElementById("playerName").value.trim()) saveGame(false);
+      triggerGrandmaSpecialEvent();
     }
 
     async function saveGame(showAlert) {
-      const name = document.getElementById("playerName").value.trim();
+      let name = document.getElementById("playerName").value.trim();
       if (!name) return showAlert && alert("請先輸入阿嬤大名！");
-      const res = await fetch("/api/save", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ player_name: name, ...state })
-      });
-      const data = await res.json();
-      if (data.success) {
-        if (showAlert) alert("已同步進度與線上狀態！");
-        loadStatus();
-      } else if (showAlert) alert("失敗：" + data.error);
+      if (window.grandkidFeedCount >= 3 && !name.includes("米其林餵食神")) name = `${name} 👑【米其林餵食神】`;
+      try {
+        const res = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ player_name: name, ...state }) });
+        const data = await res.json();
+        if (data.success) { if (showAlert) alert("已同步進度與線上狀態！"); loadStatus(); }
+        else if (showAlert) alert("失敗：" + data.error);
+      } catch (e) {}
     }
 
     function switchChannel(ch) {
@@ -137,42 +268,39 @@
       if (!name) return alert("請先在最上方輸入阿嬤的大名，才能發言喔！");
       if (!msg) return;
       input.value = "";
-      await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ channel: currentChannel, player_name: name, message: msg })
-      });
-      loadChat();
+      try {
+        await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ channel: currentChannel, player_name: name, message: msg }) });
+        loadChat();
+      } catch (e) {}
     }
 
     async function loadChat() {
-      const res = await fetch(`/api/chat?channel=${currentChannel}`);
-      const data = await res.json();
-      if (data.success) {
-        const box = document.getElementById("chatMessages");
-        const isAtBottom = box.scrollHeight - box.scrollTop <= box.clientHeight + 30;
-        const badge = currentChannel === "world" ? <span class="msg-world">[全頻]</span> : `<span class="msg-area">[區頻]</span>`;
-        box.innerHTML = data.messages.map(m =>
-          <div class="msg-line">${badge} <b>${m.player_name}</b>：<span style="color:#333">${m.message}</span> <small style="color:#999">(${m.time})</small></div>
-        ).join("") || "<div style='color:#999'>這個頻道還沒有人說話，快來搶頭香！</div>";
-        if (isAtBottom) box.scrollTop = box.scrollHeight;
-      }
+      try {
+        const res = await fetch(`/api/chat?channel=${currentChannel}`);
+        const data = await res.json();
+        if (data.success) {
+          const box = document.getElementById("chatMessages");
+          const isAtBottom = box.scrollHeight - box.scrollTop <= box.clientHeight + 30;
+          const badge = currentChannel === "world" ? <span class="msg-world">[全頻]</span> : `<span class="msg-area">[區頻]</span>`;
+          box.innerHTML = data.messages.map(m => `<div class="msg-line">${badge} <b>${m.player_name}</b>：<span style="color:#333">${m.message}</span> <small style="color:#999">(${m.time})</small></div>`).join("") || "<div style='color:#999'>這個頻道還沒有人說話，快來搶頭香！</div>";
+          if (isAtBottom) box.scrollTop = box.scrollHeight;
+        }
+      } catch (e) {}
     }
 
     async function loadStatus() {
-      const res = await fetch("/api/save");
-      const data = await res.json();
-      if (data.success) {
-        const names = data.online.map(o => o.player_name).join("、");
-        document.getElementById("onlineBar").innerText = `🟢 線上阿嬤 (${data.online.length}人)：${names || "目前只有妳在線"}`;
-        document.getElementById("rankList").innerHTML = data.list.map((r, i) =>
-          <div class="rank-item"><b>#${i + 1} ${r.player_name}</b> (${r.age}歲)｜💰$${r.money}｜🎨${r.talent}<br><small>${r.log}</small></div>
-        ).join("") || "暫無紀錄";
-      }
+      try {
+        const res = await fetch("/api/save");
+        const data = await res.json();
+        if (data.success) {
+          const names = data.online.map(o => o.player_name).join("、");
+          document.getElementById("onlineBar").innerText = `🟢 線上阿嬤 (${data.online.length}人)：${names || "目前只有妳"}`;
+          document.getElementById("rankList").innerHTML = data.ranks.map((r, i) => `<div class="rank-item"><b>#${i + 1} ${r.player_name}</b>（${r.age}歲）｜💰$${r.money}｜❤️${r.health}｜✨${r.happy}</div>`).join("") || "暫無排行資料";
+        }
+      } catch (e) {}
     }
 
-    loadChat();
-    loadStatus();
+    render(); loadChat(); loadStatus();
     setInterval(() => { loadChat(); loadStatus(); }, 4000);
   </script>
 </body>
