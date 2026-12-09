@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿嬤的第二人生 Online</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #fdf6ec; color: #4a3b32; margin: 0; padding: 12px; }
+    .container { max-width: 500px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h1 { text-align: center; color: #d9534f; margin: 0 0 12px; font-size: 22px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; }
+    .online-bar { background: #eef9f1; color: #1e7e34; padding: 8px 12px; border-radius: 8px; font-size: 13px; margin: 10px 0; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #fff8ee; padding: 10px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; font-weight: bold; }
+    .log-box { background: #f4f4f4; padding: 12px; border-radius: 10px; min-height: 44px; margin-bottom: 12px; font-size: 14px; line-height: 1.4; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    button { padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; background: #ff9f43; color: #fff; }
+    button:active { opacity: 0.85; }
+    .btn-save { background: #10ac84; width: 100%; margin-bottom: 14px; }
+    .chat-box { border: 1px solid #e0d6cc; border-radius: 12px; padding: 10px; background: #faf7f2; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; }
+    .tab { background: #e8dfd5; color: #5c4b41; padding: 6px 10px; font-size: 13px; border-radius: 6px; white-space: nowrap; }
+    .tab.active { background: #d9534f; color: #fff; }
+    .chat-messages { height: 180px; overflow-y: auto; background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 8px; margin-bottom: 8px; font-size: 13px; }
+    .msg-line { margin-bottom: 6px; line-height: 1.4; word-break: break-all; }
+    .msg-world { color: #c0392b; font-weight: bold; }
+    .msg-area { color: #2980b9; font-weight: bold; }
+    .chat-input-row { display: flex; gap: 6px; }
+    .chat-input-row input { flex: 1; }
+    .chat-input-row button { width: 72px; background: #3498db; }
+    .rank-item { border-bottom: 1px solid #eee; padding: 6px 0; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>👵 阿嬤的第二人生 Online</h1>
+    <input type="text" id="playerName" placeholder="輸入阿嬤大名（例：林美珠）即可連線聊天" />
+    
+    <div class="online-bar" id="onlineBar">🟢 連線偵測中...</div>
+
+    <div class="stats">
+      <div>🎂 <span id="age">60</span> 歲</div>
+      <div>💰 $<span id="money">10000</span></div>
+      <div>❤️ 健康 <span id="health">80</span></div>
+      <div>✨ 快樂 <span id="happy">80</span></div>
+      <div>🎨 才藝 <span id="talent">10</span></div>
+    </div>
+
+    <div class="log-box" id="log">退休第一天，快選一個頻道跟其他阿嬤打招呼！</div>
+
+    <div class="actions">
