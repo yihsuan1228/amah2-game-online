@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿嬤的第二人生 Online</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #fdf6ec; color: #4a3b32; margin: 0; padding: 12px; }
+    .container { max-width: 500px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h1 { text-align: center; color: #d9534f; margin: 0 0 12px; font-size: 22px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; }
+    .online-bar { background: #eef9f1; color: #1e7e34; padding: 8px 12px; border-radius: 8px; font-size: 13px; margin: 10px 0; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #fff8ee; padding: 10px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; font-weight: bold; }
+    .log-box { background: #f4f4f4; padding: 12px; border-radius: 10px; min-height: 44px; margin-bottom: 12px; font-size: 14px; line-height: 1.4; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    button { padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; background: #ff9f43; color: #fff; }
+    button:active { opacity: 0.85; }
+    .btn-save { background: #10ac84; width: 100%; margin-bottom: 14px; }
+    .chat-box { border: 1px solid #e0d6cc; border-radius: 12px; padding: 10px; background: #faf7f2; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; }
+    .tab { background: #e8dfd5; color: #5c4b41; padding: 6px 10px; font-size: 13px; border-radius: 6px; white-space: nowrap; }
+    .tab.active { background: #d9534f; color: #fff; }
+    .chat-messages { height: 180px; overflow-y: auto; background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 8px; margin-bottom: 8px; font-size: 13px; }
+    .msg-line { margin-bottom: 6px; line-height: 1.4; word-break: break-all; }
+    .msg-world { color: #c0392b; font-weight: bold; }
+    .msg-area { color: #2980b9; font-weight: bold; }
+    .chat-input-row { display: flex; gap: 6px; }
+    .chat-input-row input { flex: 1; }
+    .chat-input-row button { width: 72px; background: #3498db; }
+    .rank-item { border-bottom: 1px solid #eee; padding: 6px 0; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>👵 阿嬤的第二人生 Online</h1>
+    <input type="text" id="playerName" placeholder="輸入阿嬤大名（例：林美珠）即可連線聊天" />
+    
+    <div class="online-bar" id="onlineBar">🟢 連線偵測中...</div>
+
+    <div class="stats">
+      <div>🎂 <span id="age">60</span> 歲</div>
+      <div>💰 $<span id="money">10000</span></div>
+      <div>❤️ 健康 <span id="health">80</span></div>
+      <div>✨ 快樂 <span id="happy">80</span></div>
+      <div>🎨 才藝 <span id="talent">10</span></div>
+    </div>
+
+    <div class="log-box" id="log">退休第一天，快選一個頻道跟其他阿嬤打招呼！</div>
+
+    <div class="actions">
+      <button onclick="act('dance')">💃 公園跳土風舞</button>
+      <button onclick="act('invest')">📈 菜市場聽明牌</button>
+      <button onclick="act('class')">🖌️ 社大學國畫</button>
+      <button onclick="act('travel')">🚌 進香團旅遊</button>
+    </div>
+    <button class="btn-save" onclick="saveGame(true)">☁️ 同步進度與排行榜</button>
+
+    <!-- 多人全頻 / 區頻聊天室 -->
+    <div class="chat-box">
+      <div class="tabs">
+        <button class="tab active" id="tab-world" onclick="switchChannel('world')">📢 全頻廣播</button>
+        <button class="tab" id="tab-ch1" onclick="switchChannel('ch1')">🌳 區頻1：公園涼亭</button>
+        <button class="tab" id="tab-ch2" onclick="switchChannel('ch2')">🥬 區頻2：早市菜攤</button>
+        <button class="tab" id="tab-ch3" onclick="switchChannel('ch3')">🚌 區頻3：進香遊覽車</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">載入對話中...</div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="輸入訊息..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <button onclick="sendChat()">發送</button>
+      </div>
+    </div>
+
+    <h3 style="margin: 0 0 8px; font-size: 16px;">🏆 傳奇阿嬤排行榜</h3>
+    <div id="rankList">載入中...</div>
+  </div>
+
+  <script>
+    let state = { age: 60, money: 10000, health: 80, happy: 80, talent: 10, log: "退休第一天，決定好好享受人生！" };
+    let currentChannel = "world";
+
+    function render() {
+      document.getElementById("age").innerText = state.age;
+      document.getElementById("money").innerText = state.money;
+      document.getElementById("health").innerText = state.health;
+      document.getElementById("happy").innerText = state.happy;
+      document.getElementById("talent").innerText = state.talent;
+      document.getElementById("log").innerText = state.log;
+    }
+
+    function act(type) {
+      if (state.health <= 0) { alert("體力透支啦！重新開始人生。"); location.reload(); return; }
+      state.age += 1;
+      if (type === "dance") {
+        state.health = Math.min(100, state.health + 8); state.happy += 5;
+        state.log = `${state.age}歲：在公園跳土風舞結交新朋友，筋骨變超軟Q！`;
+      } else if (type === "invest") {
+        const win = Math.random() > 0.45;
+        state.money += win ? 5000 : -3000; state.happy += win ? 10 : -8;
+        state.log = win ? ${state.age}歲：聽賣菜阿姨的明牌小賺 $5,000！ : `${state.age}歲：買錯股小賠 $3,000，當作做公益。`;
+      } else if (type === "class") {
+        state.money -= 1000; state.talent += 12; state.happy += 8;
+        state.log = `${state.age}歲：去社大學國畫，作品被貼在公佈欄！`;
+      } else if (type === "travel") {
+        state.money -= 2000; state.health -= 5; state.happy += 15;
+        state.log = `${state.age}歲：搭遊覽車環島進香，沿路唱歌吃美食超開心！`;
+      }
+      render();
+      if (document.getElementById("playerName").value.trim()) saveGame(false);
+    }
+
+    async function saveGame(showAlert) {
+      const name = document.getElementById("playerName").value.trim();
+      if (!name) return showAlert && alert("請先輸入阿嬤大名！");
+      const res = await fetch("/api/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ player_name: name, ...state })
+      });
+      const data = await res.json();
+      if (data.success) {
+        if (showAlert) alert("已同步進度與線上狀態！");
+        loadStatus();
+      } else if (showAlert) alert("失敗：" + data.error);
+    }
+
+    function switchChannel(ch) {
+      currentChannel = ch;
+      document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + ch).classList.add("active");
+      loadChat();
+    }
+
+    async function sendChat() {
+      const name = document.getElementById("playerName").value.trim();
+      const input = document.getElementById("chatInput");
+      const msg = input.value.trim();
+      if (!name) return alert("請先在最上方輸入阿嬤的大名，才能發言喔！");
+      if (!msg) return;
+      input.value = "";
+      await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ channel: currentChannel, player_name: name, message: msg })
+      });
+      loadChat();
+    }
+
+    async function loadChat() {
+      const res = await fetch(`/api/chat?channel=${currentChannel}`);
+      const data = await res.json();
+      if (data.success) {
+        const box = document.getElementById("chatMessages");
+        const isAtBottom = box.scrollHeight - box.scrollTop <= box.clientHeight + 30;
+        const badge = currentChannel === "world" ? <span class="msg-world">[全頻]</span> : `<span class="msg-area">[區頻]</span>`;
+        box.innerHTML = data.messages.map(m =>
+          <div class="msg-line">${badge} <b>${m.player_name}</b>：<span style="color:#333">${m.message}</span> <small style="color:#999">(${m.time})</small></div>
+        ).join("") || "<div style='color:#999'>這個頻道還沒有人說話，快來搶頭香！</div>";
+        if (isAtBottom) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    async function loadStatus() {
+      const res = await fetch("/api/save");
+      const data = await res.json();
+      if (data.success) {
+        const names = data.online.map(o => o.player_name).join("、");
+        document.getElementById("onlineBar").innerText = `🟢 線上阿嬤 (${data.online.length}人)：${names || "目前只有妳在線"}`;
+        document.getElementById("rankList").innerHTML = data.list.map((r, i) =>
+          <div class="rank-item"><b>#${i + 1} ${r.player_name}</b> (${r.age}歲)｜💰$${r.money}｜🎨${r.talent}<br><small>${r.log}</small></div>
+        ).join("") || "暫無紀錄";
+      }
+    }
+
+    loadChat();
+    loadStatus();
+    setInterval(() => { loadChat(); loadStatus(); }, 4000);
+  </script>
+</body>
+</html>
