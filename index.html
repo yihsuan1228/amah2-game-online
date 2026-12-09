@@ -304,30 +304,47 @@
     setInterval(() => { loadChat(); loadStatus(); }, 4000);
   </script>
 
-  <!-- ========== 阿嬤的第二人生 Online：20位NPC＋好友與解除好友系統 (Part 1/2) ========== -->
+ <!-- ========== 阿嬤的第二人生：最終完整版 (Part 1/2) ========== -->
 <style>
   #amah-lobby-wrap {
     position: fixed; inset: 0; z-index: 100000;
-    background: linear-gradient(160deg, #7C2D12 0%, #B45309 45%, #F59E0B 100%);
-    display: flex; align-items: center; justify-content: center;
-    padding: 16px; overflow-y: auto;
+    background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 35%, #FED7AA 70%, #FDBA74 100%);
+    background-size: 200% 200%;
+    animation: amahBgShift 10s ease infinite;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 20px 16px 14px; overflow-y: auto;
     font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   }
+  @keyframes amahBgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
   .amah-panel {
-    background: #FFFDF7; border: 4px solid #FDE68A; border-radius: 24px;
-    max-width: 460px; width: 100%; padding: 22px 18px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.45); text-align: center;
+    background: rgba(255, 253, 247, 0.96); border: 4px solid #F59E0B; border-radius: 26px;
+    max-width: 460px; width: 100%; padding: 26px 20px; margin: auto;
+    box-shadow: 0 20px 45px rgba(180, 83, 9, 0.22); text-align: center;
   }
   .amah-logo-badge {
     display: inline-block; background: #FEF3C7; color: #92400E;
     border: 1.5px solid #F59E0B; border-radius: 99px;
     padding: 4px 14px; font-size: 12px; font-weight: 800; margin-bottom: 6px;
   }
-  .amah-main-title { font-size: 26px; font-weight: 900; color: #78350F; margin: 4px 0; }
-  .amah-sub-title { font-size: 13px; color: #92400E; margin-bottom: 14px; }
+  .amah-main-title { font-size: 28px; font-weight: 900; color: #78350F; margin: 4px 0; }
+  .amah-sub-title { font-size: 14px; color: #92400E; margin-bottom: 14px; }
+  .amah-hero-anim {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 58px; margin: 10px 0 18px;
+  }
+  .amah-char-bob { display: inline-block; animation: amahBob 1.8s ease-in-out infinite; }
+  .amah-char-bob-delay { display: inline-block; animation: amahBob 1.8s ease-in-out 0.9s infinite; }
+  @keyframes amahBob {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-9px) rotate(5deg); }
+  }
   .amah-menu-btn {
-    width: 100%; border: none; border-radius: 14px; padding: 13px 16px;
-    font-size: 15px; font-weight: 900; cursor: pointer; margin-bottom: 10px;
+    width: 100%; border: none; border-radius: 14px; padding: 14px 16px;
+    font-size: 16px; font-weight: 900; cursor: pointer; margin-bottom: 10px;
     display: flex; align-items: center; justify-content: center; gap: 8px;
   }
   .btn-new-life { background: linear-gradient(135deg, #F59E0B, #D97706); color: #FFF; }
@@ -345,7 +362,6 @@
   }
   .amah-opt-card.active { background: #FEF3C7; border-color: #D97706; font-weight: bold; }
 
-  /* 2D 小鎮地圖容器 */
   #amah-world-box {
     max-width: 720px; margin: 10px auto; background: #FFFDF7;
     border: 3px solid #D97706; border-radius: 18px; overflow: hidden;
@@ -355,10 +371,6 @@
   .amah-world-header {
     background: linear-gradient(90deg, #92400E, #B45309); color: #FEF3C7;
     padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
-  .amah-top-pill {
-    background: #FEF3C7; color: #78350F; border: none; border-radius: 8px;
-    padding: 6px 10px; font-weight: bold; font-size: 12px; cursor: pointer; white-space: nowrap;
   }
   .amah-scene-tabs {
     display: flex; gap: 6px; padding: 8px 10px; background: #FEF3C7;
@@ -371,15 +383,12 @@
   }
   .amah-scene-btn.active { background: #D97706; color: #FFF; }
 
-  /* 加高畫布以容納每區 5 位 NPC + 玩家自由走動 */
   #amah-stage {
     position: relative; width: 100%; height: 400px;
+    background: radial-gradient(circle at 50% 45%, #DCFCE7 0%, #BBF7D0 55%, #86EFAC 100%);
     overflow: hidden; cursor: pointer; user-select: none; touch-action: manipulation;
   }
-  .amah-prop {
-    position: absolute; pointer-events: none; text-align: center;
-    transform: translate(-50%, -50%); opacity: 0.92;
-  }
+  .amah-prop { position: absolute; pointer-events: none; text-align: center; transform: translate(-50%, -50%); opacity: 0.85; }
   .amah-entity {
     position: absolute; transform: translate(-50%, -50%);
     transition: left 0.45s linear, top 0.45s linear;
@@ -387,17 +396,16 @@
   }
   .amah-bubble {
     background: rgba(255, 255, 255, 0.96); border: 1.5px solid #D97706;
-    border-radius: 10px; padding: 2px 7px; font-size: 10px; color: #451A03;
-    white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    border-radius: 8px; padding: 2px 6px; font-size: 10px; color: #451A03;
+    white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     margin-bottom: 2px; max-width: 145px; overflow: hidden; text-overflow: ellipsis;
   }
-  .amah-sprite { font-size: 28px; line-height: 1; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25)); }
+  .amah-sprite { font-size: 28px; line-height: 1; display: inline-block; animation: amahBob 2.2s ease-in-out infinite; }
   .amah-nametag {
-    background: rgba(120, 53, 15, 0.88); color: #FFF; font-size: 10px;
-    font-weight: bold; padding: 1px 6px; border-radius: 99px; margin-top: 2px;
-    white-space: nowrap;
+    background: rgba(120, 53, 15, 0.9); color: #FFF; font-size: 10px;
+    font-weight: bold; padding: 1px 6px; border-radius: 99px; margin-top: 2px; white-space: nowrap;
   }
-  .amah-nametag.me { background: #DC2626; border: 1px solid #FDE68A; }
+  .amah-nametag.me { background: #DC2626; border: 1px solid #FDE68A; font-size: 11px; }
   .amah-nametag.npc { background: #047857; }
   .amah-nametag.friend { background: #DB2777; border: 1px solid #FBCFE8; }
 
@@ -409,35 +417,43 @@
     background: #FFF; border: 1px solid #F59E0B; border-radius: 8px;
     padding: 4px 9px; font-size: 12px; color: #78350F; cursor: pointer;
   }
-
-  /* 互動彈窗與好友名冊彈窗 */
   .amah-modal-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100002;
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
   .amah-modal-card {
     background: #FFFDF7; border: 3px solid #D97706; border-radius: 18px;
-    max-width: 400px; width: 100%; padding: 18px; text-align: center;
+    max-width: 390px; width: 100%; padding: 18px; text-align: center;
     max-height: 85vh; overflow-y: auto;
   }
   .amah-friend-row {
     display: flex; align-items: center; justify-content: space-between;
-    background: #FFF; border: 1.5px solid #FDE68A; border-radius: 12px;
-    padding: 8px 12px; margin-bottom: 8px; text-align: left;
+    background: #FFF; border: 1.5px solid #FBCFE8; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 8px; text-align: left;
   }
-  .amah-unfriend-btn {
-    background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5;
-    border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: bold; cursor: pointer;
+  .amah-footer-brand {
+    width: 100%; max-width: 520px; text-align: center;
+    padding: 10px 14px; margin: 12px auto 6px;
+    font-size: 12px; line-height: 1.65; color: #78350F;
+    background: rgba(255, 255, 255, 0.85); border-radius: 14px;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  .amah-line-link {
+    display: inline-block; color: #059669; font-weight: 900;
+    text-decoration: none; border-bottom: 1.5px solid #059669;
   }
 </style>
 
-<!-- 開場大廳與創角 -->
 <div id="amah-lobby-wrap">
   <div id="amah-screen-home" class="amah-panel">
-    <div class="amah-logo-badge">🏮 20位小鎮NPC・社交養成版</div>
-    <h1 class="amah-main-title">阿嬤的第二人生 Online</h1>
+    <h1 class="amah-main-title">阿嬤的第二人生</h1>
     <p class="amah-sub-title">走訪四大懷舊場景、結交街坊好友、泡茶下棋！</p>
-    <div style="font-size:54px; margin:10px 0;">👵🌳👴</div>
+    <div class="amah-hero-anim">
+      <span class="amah-char-bob">👵</span>
+      <span>🌳</span>
+      <span class="amah-char-bob-delay">👴</span>
+    </div>
     <button class="amah-menu-btn btn-new-life" onclick="window.amahGoCreate()">✨ 開始新人生</button>
     <button class="amah-menu-btn btn-cont-life" onclick="window.amahContinueLife()">📂 繼續舊的人生</button>
     <div id="amah-save-status" style="font-size:12px; color:#78350F; margin:-4px 0 10px;">檢查存檔中...</div>
@@ -480,33 +496,43 @@
 
     <div style="display:flex; gap:8px; margin-top:14px;">
       <button class="amah-menu-btn btn-cont-life" style="width:32%; margin:0;" onclick="window.amahBackHome()">⬅ 返回</button>
-      <button class="amah-menu-btn btn-new-life" style="width:68%; margin:0;" onclick="window.amahFinishCreate()">🚀 報到！進入小鎮廣場</button>
+            <button class="amah-menu-btn btn-new-life" style="width:68%; margin:0;" onclick="window.amahFinishCreate()">🚀 報到！進入小鎮廣場</button>
     </div>
   </div>
+
+  <footer class="amah-footer-brand">
+    <div><strong>新甲子 After60+ 研發</strong>｜銀髮陪伴科技股份有限公司</div>
+    <div>
+      LINE 客服：<a class="amah-line-link" href="https://line.me" target="_blank" rel="noopener noreferrer">@silvercare.tw</a>
+    </div>
+  </footer>
 </div>
 
-<!-- 2D 小鎮自由走動地圖舞台 -->
 <div id="amah-world-box">
   <div class="amah-world-header">
     <div>
       <div id="amah-loc-title" style="font-weight:900; font-size:15px;">📍 榕樹下小鎮廣場（新手出生點）</div>
-      <div id="amah-me-info" style="font-size:11px; opacity:0.95;">點擊地面走動｜點 NPC 或鄰居可聊天加好友</div>
+      <div id="amah-me-info" style="font-size:12px; opacity:0.95;">綠牌為鄉親NPC（純聊天）｜棕/粉牌為玩家（可加好友）</div>
     </div>
-    <div style="display:flex; gap:6px;">
-      <button class="amah-top-pill" onclick="window.amahOpenFriendsModal()">👥 好友 (<span id="amah-friend-count">0</span>)</button>
-      <button class="amah-top-pill" onclick="document.getElementById('amah-lobby-wrap').style.display='flex'">🏠 大廳</button>
+    <div style="display:flex; gap:6px; flex-shrink:0;">
+      <button id="amah-friend-list-btn" onclick="window.amahOpenFriendsModal()"
+              style="background:#FCE7F3; color:#9D174D; border:1.5px solid #F472B6; border-radius:8px; padding:5px 9px; font-weight:bold; font-size:12px; cursor:pointer;">
+        💖 好友 (0)
+      </button>
+      <button onclick="document.getElementById('amah-lobby-wrap').style.display='flex'"
+              style="background:#FEF3C7; color:#78350F; border:none; border-radius:8px; padding:5px 9px; font-weight:bold; font-size:12px; cursor:pointer;">
+        🏠 大廳
+      </button>
     </div>
   </div>
 
-  <!-- 4大＝「切換列 -->
   <div class="amah-scene-tabs">
-    <button class="amah-scene-btn active" onclick="window.amahSwitchScene('plaza', this)">🌳 小鎮廣場 (5 NPC)</button>
-    <button class="amah-scene-btn" onclick="window.amahSwitchScene('market', this)">🥬 懷舊早市 (5 NPC)</button、」
-    <button class="amah-scene-btn" onclick="window.amahSwitchScene('park', this)">💃 公園涼亭 (5 NPC)</button>
-    <button class="amah-scene-btn" onclick="window.amahSwitchScene('temple', this)">🏯 廟口泡茶埕 (5 NPC)</button>
+    <button class="amah-scene-btn active" onclick="window.amahSwitchScene('plaza', this)">🌳 榕樹下小鎮廣場</button>
+    <button class="amah-scene-btn" onclick="window.amahSwitchScene('market', this)">🥬 懷舊早市一條街</button>
+    <button class="amah-scene-btn" onclick="window.amahSwitchScene('park', this)">💃 公園早操涼亭</button>
+    <button class="amah-scene-btn" onclick="window.amahSwitchScene('temple', this)">🏯 廟口泡茶埕</button>
   </div>
 
-  <!-- 2D 地圖主畫布 -->
   <div id="amah-stage"></div>
 
   <div class="amah-action-bar">
@@ -544,18 +570,24 @@
     </button>
   </div>
 </div>
-<script>
+
+<footer class="amah-footer-brand">
+  <div><strong>新甲子 After60+ 研發</strong>｜銀髮陪伴科技股份有限公司</div>
+  <div>
+    LINE 客服：<a class="amah-line-link" href="https://line.me" target="_blank" rel="noopener noreferrer">@silvercare.tw</a>
+  </div>
+</footer>
+  <script>
 (function() {
-  const STORAGE_KEY = 'amah2_online_world_v4';
+  const STORAGE_KEY = 'amah2_online_world_v5';
   const NAMES = ["林美珠", "陳秀英", "張玉蘭", "王淑芬", "李麗華", "黃月娥", "吳春花", "蔡阿滿", "楊金枝", "許寶玉"];
 
   let me = {
     name: "林美珠", era: "1960-70年代", icon: "👵", outfit: "花布衫阿嬤",
     talent: "總鋪師刀法", scene: "plaza", x: 50, y: 78, bubble: "退休第一天報到！🎉",
-    friends: [] // 儲存已加好友的玩家物件 { id, name, icon, era }
+    friends: []
   };
 
-  // 20 位專屬 NPC（純對話與任務，不可加好友）
   const SCENES = {
     plaza: {
       title: "📍 榕樹下小鎮廣場（新手出生點）",
@@ -658,7 +690,7 @@
             { label: "🍵 請教養生長壽秘訣", reply: "師傅笑說：『每天保持好心情、不生氣就是最好的仙丹！』" }
           ]
         },
-        { id: "n13", name: "遛柴犬的吳小姐", icon: "🐕", x: 82, y: 42, say: "我們家柴犬『阿財』每次看到阿嬤都會開心到飛機耳搖尾巴！",
+        { id: "n13", name: "遛柴犬的小陳", icon: "🐕", x: 82, y: 42, say: "我們家柴犬『阿財』每次看到阿嬤都會開心到飛機耳搖尾巴！",
           actions: [
             { label: "🥰 蹲下來幫阿財按摩下巴", reply: "阿財舒服到翻肚討摸，療癒感滿分 (+心情)！" },
             { label: "🦴 餵牠吃一塊寵物小餅乾", reply: "阿財乖乖坐下握手，吳小姐誇你比訓練師還厲害 (+社交)！" }
@@ -720,7 +752,6 @@
     }
   };
 
-  // 同場景其他在線玩家（只有玩家才能加好友／解除好友）
   let peers = [
     { id: "player_101", name: "三重王媽媽", icon: "👵", era: "1960-70年代", scene: "plaza", x: 38, y: 84, bubble: "小鎮好熱鬧啊！" },
     { id: "player_102", name: "板橋劉阿公", icon: "👴", era: "1940-50年代", scene: "plaza", x: 64, y: 84, bubble: "誰要來交個朋友？" },
@@ -756,7 +787,6 @@
     me.friends = (me.friends || []).filter(f => f.id !== playerId);
     saveMe();
     renderStage();
-    // 若好友視窗正在開啟則即時刷新列表
     if (document.getElementById('amah-friends-modal').style.display === 'flex') {
       window.amahOpenFriendsModal();
     }
@@ -774,11 +804,11 @@
             <span style="font-size:28px;">${f.icon}</span>
             <div>
               <div style="font-weight:900; color:#78350F; font-size:15px;">${f.name}</div>
-                            <div style="font-size:11px; color:#92400E;">${f.era}・茶友會成員</div>
+              <div style="font-size:11px; color:#92400E;">${f.era}・茶友會成員</div>
             </div>
           </div>
           <button onclick="window.amahRemoveFriend('${f.id}')"
-                  style="background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold; cursor:pointer;">
+                            style="background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold; cursor:pointer;">
             💔 解除好友
           </button>
         </div>
@@ -789,6 +819,7 @@
 
   function updateSaveHint() {
     const el = document.getElementById('amah-save-status');
+    if (!el) return;
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const s = JSON.parse(raw);
@@ -798,32 +829,40 @@
     }
   }
 
-  window.amahGoCreate = () => {
+  window.amahGoCreate = function() {
     document.getElementById('amah-screen-home').style.display = 'none';
     document.getElementById('amah-screen-create').style.display = 'block';
   };
-  window.amahBackHome = () => {
+
+  window.amahBackHome = function() {
     document.getElementById('amah-screen-create').style.display = 'none';
     document.getElementById('amah-screen-home').style.display = 'block';
     updateSaveHint();
   };
-  window.amahRandomName = () => {
+
+  window.amahRandomName = function() {
     document.getElementById('amah-in-name').value = NAMES[Math.floor(Math.random() * NAMES.length)];
   };
-  window.amahPick = (type, el) => {
+
+  window.amahPick = function(type, el) {
     document.getElementById(`amah-${type}-group`).querySelectorAll('.amah-opt-card').forEach(c => c.classList.remove('active'));
     el.classList.add('active');
     me[type] = el.getAttribute('data-val');
     if (type === 'outfit') me.icon = el.getAttribute('data-icon');
   };
-  window.amahContinueLife = () => {
+
+  window.amahContinueLife = function() {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return alert("尚無舊存檔，請先點「✨ 開始新人生」！");
+    if (!raw) {
+      alert("尚無舊存檔，請先點「✨ 開始新人生」！");
+      return;
+    }
     me = Object.assign(me, JSON.parse(raw));
     if (!me.friends) me.friends = [];
     enterWorld();
   };
-  window.amahLineSyncModal = () => {
+
+  window.amahLineSyncModal = function() {
     const raw = localStorage.getItem(STORAGE_KEY);
     const code = raw ? btoa(encodeURIComponent(raw)) : "";
     const input = prompt("💬 【LINE 進度同步】\n複製下方通行碼可備份至 LINE（含好友名單）；或貼上舊通行碼還原：", code || "");
@@ -836,9 +875,12 @@
         saveMe();
         enterWorld();
       }
-    } catch (e) { alert("通行碼格式錯誤！"); }
+    } catch (e) {
+      alert("通行碼格式錯誤！");
+    }
   };
-  window.amahFinishCreate = () => {
+
+  window.amahFinishCreate = function() {
     me.name = document.getElementById('amah-in-name').value.trim() || "神祕阿嬤";
     me.scene = "plaza";
     me.x = 50; me.y = 82;
@@ -906,6 +948,7 @@
 
   function renderStage() {
     const stage = document.getElementById('amah-stage');
+    if (!stage) return;
     const sc = SCENES[me.scene];
     document.getElementById('amah-loc-title').textContent = sc.title;
     stage.style.background = sc.bg;
@@ -1027,19 +1070,49 @@
     stage.appendChild(myEl);
   }
 
-  document.getElementById('amah-stage').addEventListener('click', function(e) {
-    const rect = this.getBoundingClientRect();
-    const pctX = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
-    const pctY = Math.max(22, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
-    me.x = Math.round(pctX);
-    me.y = Math.round(pctY);
-    saveMe();
-    renderStage();
-  });
+  const stageEl = document.getElementById('amah-stage');
+  if (stageEl) {
+    stageEl.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const pctX = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+      const pctY = Math.max(22, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+      me.x = Math.round(pctX);
+      me.y = Math.round(pctY);
+      saveMe();
+      renderStage();
+    });
+  }
 
   window.addEventListener('keydown', function(e) {
     if (document.getElementById('amah-lobby-wrap').style.display !== 'none') return;
     if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
     const step = 6;
+        if (e.key === 'ArrowUp' || e.key === 'w') me.y = Math.max(22, me.y - step);
+    else if (e.key === 'ArrowDown' || e.key === 's') me.y = Math.min(92, me.y + step);
+    else if (e.key === 'ArrowLeft' || e.key === 'a') me.x = Math.max(8, me.x - step);
+    else if (e.key === 'ArrowRight' || e.key === 'd') me.x = Math.min(92, me.x + step);
+    else return;
+    renderStage();
+  });
+
+  const PEER_LINES = ["今天天氣真好～", "孫子考一百分！", "去全聯集點囉", "來泡茶聊天啊！", "早操跳完好舒服"];
+  setInterval(() => {
+    if (document.getElementById('amah-world-box').style.display === 'none') return;
+    peers.forEach(p => {
+      if (p.scene === me.scene && Math.random() > 0.35) {
+        p.x = Math.max(12, Math.min(88, p.x + (Math.random() * 16 - 8)));
+        p.y = Math.max(55, Math.min(90, p.y + (Math.random() * 12 - 6)));
+        if (Math.random() > 0.6) {
+          p.bubble = PEER_LINES[Math.floor(Math.random() * PEER_LINES.length)];
+        }
+      }
+    });
+    renderStage();
+  }, 4000);
+
+  updateSaveHint();
+})();
+</script>
+<!-- ========== 外掛結束 ========== -->
 </body>
 </html>
