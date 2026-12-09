@@ -303,5 +303,743 @@
     render(); loadChat(); loadStatus();
     setInterval(() => { loadChat(); loadStatus(); }, 4000);
   </script>
+
+  <!-- ========== 阿嬤的第二人生 Online：20位NPC＋好友與解除好友系統 (Part 1/2) ========== -->
+<style>
+  #amah-lobby-wrap {
+    position: fixed; inset: 0; z-index: 100000;
+    background: linear-gradient(160deg, #7C2D12 0%, #B45309 45%, #F59E0B 100%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; overflow-y: auto;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  .amah-panel {
+    background: #FFFDF7; border: 4px solid #FDE68A; border-radius: 24px;
+    max-width: 460px; width: 100%; padding: 22px 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45); text-align: center;
+  }
+  .amah-logo-badge {
+    display: inline-block; background: #FEF3C7; color: #92400E;
+    border: 1.5px solid #F59E0B; border-radius: 99px;
+    padding: 4px 14px; font-size: 12px; font-weight: 800; margin-bottom: 6px;
+  }
+  .amah-main-title { font-size: 26px; font-weight: 900; color: #78350F; margin: 4px 0; }
+  .amah-sub-title { font-size: 13px; color: #92400E; margin-bottom: 14px; }
+  .amah-menu-btn {
+    width: 100%; border: none; border-radius: 14px; padding: 13px 16px;
+    font-size: 15px; font-weight: 900; cursor: pointer; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-new-life { background: linear-gradient(135deg, #F59E0B, #D97706); color: #FFF; }
+  .btn-cont-life { background: #FFF; color: #78350F; border: 2px solid #F59E0B; }
+  .btn-line-sync { background: #06C755; color: #FFF; }
+  .amah-label { font-size: 13px; font-weight: 800; color: #78350F; margin: 10px 0 5px; display: block; text-align: left; }
+  .amah-input {
+    flex: 1; padding: 9px 12px; border: 2px solid #FCD34D; border-radius: 10px;
+    font-size: 15px; font-weight: bold; color: #451A03; background: #FFFBEB;
+  }
+  .amah-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
+  .amah-opt-card {
+    background: #FFF; border: 2px solid #FDE68A; border-radius: 10px;
+    padding: 8px; cursor: pointer; font-size: 12px; color: #451A03;
+  }
+  .amah-opt-card.active { background: #FEF3C7; border-color: #D97706; font-weight: bold; }
+
+  /* 2D 小鎮地圖容器 */
+  #amah-world-box {
+    max-width: 720px; margin: 10px auto; background: #FFFDF7;
+    border: 3px solid #D97706; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18); display: none;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  .amah-world-header {
+    background: linear-gradient(90deg, #92400E, #B45309); color: #FEF3C7;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .amah-top-pill {
+    background: #FEF3C7; color: #78350F; border: none; border-radius: 8px;
+    padding: 6px 10px; font-weight: bold; font-size: 12px; cursor: pointer; white-space: nowrap;
+  }
+  .amah-scene-tabs {
+    display: flex; gap: 6px; padding: 8px 10px; background: #FEF3C7;
+    overflow-x: auto; border-bottom: 1.5px solid #FCD34D;
+  }
+  .amah-scene-btn {
+    background: #FFF; border: 1.5px solid #F59E0B; border-radius: 99px;
+    padding: 5px 12px; font-size: 12px; font-weight: bold; color: #78350F;
+    cursor: pointer; white-space: nowrap;
+  }
+  .amah-scene-btn.active { background: #D97706; color: #FFF; }
+
+  /* 加高畫布以容納每區 5 位 NPC + 玩家自由走動 */
+  #amah-stage {
+    position: relative; width: 100%; height: 400px;
+    overflow: hidden; cursor: pointer; user-select: none; touch-action: manipulation;
+  }
+  .amah-prop {
+    position: absolute; pointer-events: none; text-align: center;
+    transform: translate(-50%, -50%); opacity: 0.92;
+  }
+  .amah-entity {
+    position: absolute; transform: translate(-50%, -50%);
+    transition: left 0.45s linear, top 0.45s linear;
+    text-align: center; cursor: pointer; z-index: 10;
+  }
+  .amah-bubble {
+    background: rgba(255, 255, 255, 0.96); border: 1.5px solid #D97706;
+    border-radius: 10px; padding: 2px 7px; font-size: 10px; color: #451A03;
+    white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    margin-bottom: 2px; max-width: 145px; overflow: hidden; text-overflow: ellipsis;
+  }
+  .amah-sprite { font-size: 28px; line-height: 1; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25)); }
+  .amah-nametag {
+    background: rgba(120, 53, 15, 0.88); color: #FFF; font-size: 10px;
+    font-weight: bold; padding: 1px 6px; border-radius: 99px; margin-top: 2px;
+    white-space: nowrap;
+  }
+  .amah-nametag.me { background: #DC2626; border: 1px solid #FDE68A; }
+  .amah-nametag.npc { background: #047857; }
+  .amah-nametag.friend { background: #DB2777; border: 1px solid #FBCFE8; }
+
+  .amah-action-bar {
+    padding: 8px 10px; background: #FFFBEB; border-top: 1.5px solid #FDE68A;
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+  }
+  .amah-quick-say {
+    background: #FFF; border: 1px solid #F59E0B; border-radius: 8px;
+    padding: 4px 9px; font-size: 12px; color: #78350F; cursor: pointer;
+  }
+
+  /* 互動彈窗與好友名冊彈窗 */
+  .amah-modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100002;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .amah-modal-card {
+    background: #FFFDF7; border: 3px solid #D97706; border-radius: 18px;
+    max-width: 400px; width: 100%; padding: 18px; text-align: center;
+    max-height: 85vh; overflow-y: auto;
+  }
+  .amah-friend-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #FFF; border: 1.5px solid #FDE68A; border-radius: 12px;
+    padding: 8px 12px; margin-bottom: 8px; text-align: left;
+  }
+  .amah-unfriend-btn {
+    background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5;
+    border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: bold; cursor: pointer;
+  }
+</style>
+
+<!-- 開場大廳與創角 -->
+<div id="amah-lobby-wrap">
+  <div id="amah-screen-home" class="amah-panel">
+    <div class="amah-logo-badge">🏮 20位小鎮NPC・社交養成版</div>
+    <h1 class="amah-main-title">阿嬤的第二人生 Online</h1>
+    <p class="amah-sub-title">走訪四大懷舊場景、結交街坊好友、泡茶下棋！</p>
+    <div style="font-size:54px; margin:10px 0;">👵🌳👴</div>
+    <button class="amah-menu-btn btn-new-life" onclick="window.amahGoCreate()">✨ 開始新人生</button>
+    <button class="amah-menu-btn btn-cont-life" onclick="window.amahContinueLife()">📂 繼續舊的人生</button>
+    <div id="amah-save-status" style="font-size:12px; color:#78350F; margin:-4px 0 10px;">檢查存檔中...</div>
+    <button class="amah-menu-btn btn-line-sync" onclick="window.amahLineSyncModal()">💬 LINE 連結記錄進度</button>
+  </div>
+
+  <div id="amah-screen-create" class="amah-panel" style="display:none;">
+    <div class="amah-logo-badge">📝 退休戶政事務所</div>
+    <h2 class="amah-main-title" style="font-size:20px;">選擇你的開局人生</h2>
+
+    <label class="amah-label">1. 長輩大名</label>
+    <div style="display:flex; gap:6px;">
+      <input id="amah-in-name" class="amah-input" type="text" value="林美珠" maxlength="8" />
+      <button class="amah-scene-btn" onclick="window.amahRandomName()">🎲 隨機名</button>
+    </div>
+
+    <label class="amah-label">2. 出生黃金年代</label>
+    <div class="amah-grid-2" id="amah-era-group">
+      <div class="amah-opt-card" data-val="1940-50年代" onclick="window.amahPick('era', this)">🌾 1940-50 年代</div>
+      <div class="amah-opt-card active" data-val="1960-70年代" onclick="window.amahPick('era', this)">🏭 1960-70 年代</div>
+      <div class="amah-opt-card" data-val="1980-90年代" onclick="window.amahPick('era', this)">💎 1980-90 年代</div>
+      <div class="amah-opt-card" data-val="神秘傳奇世代" onclick="window.amahPick('era', this)">🏮 神秘傳奇世代</div>
+    </div>
+
+    <label class="amah-label">3. 角色外觀與穿搭</label>
+    <div class="amah-grid-2" id="amah-outfit-group">
+      <div class="amah-opt-card active" data-icon="👵" data-val="花布衫阿嬤" onclick="window.amahPick('outfit', this)">👵 客家花布衫阿嬤</div>
+      <div class="amah-opt-card" data-icon="👴" data-val="吊嘎泡茶阿公" onclick="window.amahPick('outfit', this)">👴 吊嘎泡茶阿公</div>
+      <div class="amah-opt-card" data-icon="💃" data-val="絲巾時髦貴婦" onclick="window.amahPick('outfit', this)">💃 絲巾時髦貴婦</div>
+      <div class="amah-opt-card" data-icon="🤠" data-val="斗笠農村達人" onclick="window.amahPick('outfit', this)">🤠 斗笠農村達人</div>
+    </div>
+
+    <label class="amah-label">4. 傳家絕活</label>
+    <div class="amah-grid-2" id="amah-talent-group">
+      <div class="amah-opt-card active" data-val="總鋪師刀法" onclick="window.amahPick('talent', this)">🍳 總鋪師刀法</div>
+      <div class="amah-opt-card" data-val="巷口廣播電台" onclick="window.amahPick('talent', this)">📢 巷口廣播電台</div>
+      <div class="amah-opt-card" data-val="祖傳青草偏方" onclick="window.amahPick('talent', this)">🌿 祖傳青草偏方</div>
+      <div class="amah-opt-card" data-val="菜市場精算師" onclick="window.amahPick('talent', this)">💰 菜市場精算師</div>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button class="amah-menu-btn btn-cont-life" style="width:32%; margin:0;" onclick="window.amahBackHome()">⬅ 返回</button>
+      <button class="amah-menu-btn btn-new-life" style="width:68%; margin:0;" onclick="window.amahFinishCreate()">🚀 報到！進入小鎮廣場</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2D 小鎮自由走動地圖舞台 -->
+<div id="amah-world-box">
+  <div class="amah-world-header">
+    <div>
+      <div id="amah-loc-title" style="font-weight:900; font-size:15px;">📍 榕樹下小鎮廣場（新手出生點）</div>
+      <div id="amah-me-info" style="font-size:11px; opacity:0.95;">點擊地面走動｜點 NPC 或鄰居可聊天加好友</div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button class="amah-top-pill" onclick="window.amahOpenFriendsModal()">👥 好友 (<span id="amah-friend-count">0</span>)</button>
+      <button class="amah-top-pill" onclick="document.getElementById('amah-lobby-wrap').style.display='flex'">🏠 大廳</button>
+    </div>
+  </div>
+
+  <!-- 4大＝「切換列 -->
+  <div class="amah-scene-tabs">
+    <button class="amah-scene-btn active" onclick="window.amahSwitchScene('plaza', this)">🌳 小鎮廣場 (5 NPC)</button>
+    <button class="amah-scene-btn" onclick="window.amahSwitchScene('market', this)">🥬 懷舊早市 (5 NPC)</button、」
+    <button class="amah-scene-btn" onclick="window.amahSwitchScene('park', this)">💃 公園涼亭 (5 NPC)</button>
+    <button class="amah-scene-btn" onclick="window.amahSwitchScene('temple', this)">🏯 廟口泡茶埕 (5 NPC)</button>
+  </div>
+
+  <!-- 2D 地圖主畫布 -->
+  <div id="amah-stage"></div>
+
+  <div class="amah-action-bar">
+    <span style="font-size:12px; font-weight:bold; color:#78350F;">💬 喊一聲：</span>
+    <button class="amah-quick-say" onclick="window.amahSayBubble('呷飽未？👋')">呷飽未？👋</button>
+    <button class="amah-quick-say" onclick="window.amahSayBubble('今天菜價有夠貴！🥬')">菜價好貴！🥬</button>
+    <button class="amah-quick-say" onclick="window.amahSayBubble('來泡茶下棋喔！🍵')">來泡茶下棋！🍵</button>
+    <button class="amah-quick-say" onclick="window.amahSayBubble('交個朋友一起跳早操！💖')">交個朋友！💖</button>
+  </div>
+</div>
+
+<div id="amah-interact-modal" class="amah-modal-overlay">
+  <div class="amah-modal-card">
+    <div id="amah-m-badge" class="amah-logo-badge">互動對象</div>
+    <div id="amah-m-icon" style="font-size:48px;">👴</div>
+    <h3 id="amah-m-name" style="margin:6px 0; color:#78350F; font-size:19px;">名稱</h3>
+    <p id="amah-m-text" style="font-size:14px; color:#451A03; line-height:1.5; margin-bottom:14px;">對話內容</p>
+    <div id="amah-m-btns" style="display:flex; flex-direction:column; gap:8px;"></div>
+    <button onclick="document.getElementById('amah-interact-modal').style.display='none'"
+            style="margin-top:12px; width:100%; background:#E5E7EB; border:none; border-radius:10px; padding:9px; font-weight:bold; color:#374151; cursor:pointer;">
+      關閉視窗
+    </button>
+  </div>
+</div>
+
+<div id="amah-friends-modal" class="amah-modal-overlay">
+  <div class="amah-modal-card">
+    <div class="amah-logo-badge" style="background:#FCE7F3; color:#9D174D; border-color:#F472B6;">💖 社區茶友會名冊</div>
+    <h3 style="margin:4px 0 12px; color:#78350F; font-size:19px;">我的在線好友列表</h3>
+    <p style="font-size:12px; color:#78350F; margin-bottom:12px;">※ 僅可與其他玩家結為好友，小鎮 NPC 無法加好友。</p>
+    <div id="amah-friends-list-box"></div>
+    <button onclick="document.getElementById('amah-friends-modal').style.display='none'"
+            style="margin-top:10px; width:100%; background:#D97706; border:none; border-radius:10px; padding:10px; font-weight:bold; color:#FFF; cursor:pointer;">
+      返回小鎮地圖
+    </button>
+  </div>
+</div>
+<script>
+(function() {
+  const STORAGE_KEY = 'amah2_online_world_v4';
+  const NAMES = ["林美珠", "陳秀英", "張玉蘭", "王淑芬", "李麗華", "黃月娥", "吳春花", "蔡阿滿", "楊金枝", "許寶玉"];
+
+  let me = {
+    name: "林美珠", era: "1960-70年代", icon: "👵", outfit: "花布衫阿嬤",
+    talent: "總鋪師刀法", scene: "plaza", x: 50, y: 78, bubble: "退休第一天報到！🎉",
+    friends: [] // 儲存已加好友的玩家物件 { id, name, icon, era }
+  };
+
+  // 20 位專屬 NPC（純對話與任務，不可加好友）
+  const SCENES = {
+    plaza: {
+      title: "📍 榕樹下小鎮廣場（新手出生點）",
+      bg: "radial-gradient(circle at 50% 45%, #DCFCE7 0%, #BBF7D0 55%, #86EFAC 100%)",
+      props: [
+        { icon: "🌳", label: "百年大榕樹", x: 50, y: 18, size: 56 },
+        { icon: "🪑", label: "石桌石椅", x: 22, y: 34, size: 24 },
+        { icon: "📮", label: "懷舊郵筒", x: 84, y: 24, size: 26 }
+      ],
+      npcs: [
+        { id: "n1", name: "里長伯", icon: "📣", x: 50, y: 34, say: "歡迎來到小鎮廣場！今天精神不錯喔，要領取退休津貼還是聽社區廣播？",
+          actions: [
+            { label: "💰 領取今日退休津貼 (+500元)", reply: "里長伯笑咪咪地遞給你紅包：『拿去買菜加菜啦！』" },
+            { label: "📻 聽最新巷口廣播", reply: "里長伯大聲公廣播：『下午三點活動中心有免費量血壓送毛巾喔！』" }
+          ]
+        },
+        { id: "n2", name: "榕樹下陳伯伯", icon: "👴", x: 18, y: 42, say: "來來來，剛泡好的高山烏龍茶，要不要順便殺一盤象棋？",
+          actions: [
+            { label: "♟️ 跟陳伯伯下象棋", reply: "你一招『當頭炮』把陳伯伯將軍，他直呼：『哇！深藏不露的高手！』" },
+            { label: "🍵 坐下來喝杯老人茶", reply: "茶香四溢，筋骨與心情都放鬆了許多 (+心情 +健康)！" }
+          ]
+        },
+        { id: "n3", name: "全聯集點王媽媽", icon: "🛍️", x: 82, y: 42, say: "哎呀！我還差 3 張印花就能換德國雙人牌不沾鍋了，妳那邊有沒有多？",
+          actions: [
+            { label: "🎟️ 送她 3 張集點印花", reply: "王媽媽感動得隔天送來一鍋自家滷的豬腳，整棟樓都誇你大氣 (+人緣)！" },
+            { label: "🗣️ 交流超市即期品折扣情報", reply: "你們約好晚上八點一起去超市搶六折烤雞腿 (+精明)！" }
+          ]
+        },
+        { id: "n4", name: "郵差阿明", icon: "🚴", x: 25, y: 68, say: "林阿嬤早安！今天有妳孫子從台北寄來的明信片喔！",
+          actions: [
+            { label: "💌 開心收下孫子的明信片", reply: "上面寫著『阿嬤我這週末回家吃妳煮的控肉飯！』，心情直接破表 (+心情)！" },
+            { label: "🥤 請阿明喝一瓶冰涼青草茶", reply: "阿明擦擦汗道謝：『謝謝阿嬤，每次送這條巷子最溫暖！』" }
+          ]
+        },
+        { id: "n5", name: "雞蛋糕老阿伯", icon: "🧇", x: 76, y: 68, say: "現烤古早味雞蛋糕出爐囉！外酥內軟，剛出爐最香！",
+          actions: [
+            { label: "🛍️ 買一袋請小鎮鄰居吃", reply: "大家分著吃熱騰騰的雞蛋糕，阿伯還多送你兩顆 (+人緣 +心情)！" },
+            { label: "😋 自己趁熱吃一個回味童年", reply: "濃濃的蛋奶香在嘴裡化開，瞬間年輕十歲！" }
+          ]
+        }
+      ]
+    },
+    market: {
+      title: "📍 懷舊早市一條街",
+      bg: "linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%)",
+      props: [
+        { icon: "🏮", label: "早市牌樓", x: 50, y: 15, size: 44 },
+        { icon: "🧺", label: "竹編菜籃堆", x: 50, y: 30, size: 26 }
+      ],
+      npcs: [
+        { id: "n6", name: "菜攤阿珠姐", icon: "🥬", x: 18, y: 38, say: "美女今天要買什麼菜？梨山高麗菜剛到貨，清脆又甜喔！",
+          actions: [
+            { label: "🗣️ 殺價順便要一把青蔥", reply: "阿珠姐被你逗樂：『算你便宜五十元，再多抓兩把青蔥跟蒜頭給你！』" },
+            { label: "🍳 討論高麗菜水餃內餡秘訣", reply: "阿珠姐傳授你『先用鹽抓出水再拌香油』的絕招 (+廚藝)！" }
+          ]
+        },
+        { id: "n7", name: "豬肉攤雄哥", icon: "🥩", x: 50, y: 38, say: "今天溫體黑毛豬五花肉肥瘦剛剛好，做紅燒肉或滷肉一級棒！",
+          actions: [
+            { label: "🔪 請雄哥切一塊三層肉", reply: "雄哥俐落切下最漂亮的一塊五花肉，還送你兩根大骨熬湯 (+廚藝)！" },
+            { label: "💪 比拼誰嗓門比較宏亮", reply: "你一聲『老闆算便宜一點！』震懾全場，雄哥甘拜下風！" }
+          ]
+        },
+        { id: "n8", name: "現撈魚販阿海", icon: "🐟", x: 82, y: 38, say: "剛從漁港直送的野生白鯧跟鱸魚，眼睛亮晶晶還在跳呢！",
+          actions: [
+            { label: "🍲 買一條鱸魚準備幫金孫補腦", reply: "阿海幫你去鱗去內臟處理得乾乾淨淨，回家清蒸就超鮮美！" },
+            { label: "👀 傳授挑選新鮮海魚心法", reply: "你一眼看出哪條最新鮮，阿海豎起大拇指誇你是行家 (+智慧)！" }
+          ]
+        },
+        { id: "n9", name: "裁縫店林阿姨", icon: "🧵", x: 26, y: 66, say: "褲管太長還是衣服扣子掉了？拿過來我幫你車兩下就好！",
+          actions: [
+            { label: "🌺 請她幫忙修改客家花布衫", reply: "改完之後腰身合身又精神，走路都有風 (+名聲)！" },
+            { label: "🧶 一起聊聊年輕時學裁縫的往事", reply: "兩人聊得不亦樂乎，約好下午一起去喝下午茶 (+社交)！" }
+          ]
+        },
+        { id: "n10", name: "柑仔店阿婆", icon: "🍬", x: 74, y: 66, say: "玻璃罐裡有梅子糖、綠豆糕跟沙士糖，想吃什麼自己挑！",
+          actions: [
+            { label: "🍭 買幾顆古早味麥芽糖", reply: "含一顆酸酸甜甜的梅子糖，滿滿童年回憶湧上心頭 (+心情)！" },
+            { label: "🎲 玩一局懷舊抽抽樂", reply: "運氣爆棚抽中最大獎『懷舊鐵皮小玩具』，準備送給孫子！" }
+          ]
+        }
+      ]
+    },
+    park: {
+      title: "📍 公園早操涼亭",
+      bg: "radial-gradient(circle, #D1FAE5 0%, #A7F3D0 100%)",
+      props: [
+        { icon: "⛩️", label: "八角涼亭", x: 50, y: 18, size: 48 },
+        { icon: "🌷", label: "社區花圃", x: 50, y: 32, size: 28 }
+      ],
+      npcs: [
+        { id: "n11", name: "土風舞領隊李姐", icon: "💃", x: 50, y: 40, say: "音樂放下去囉！快站過來C位跟大家一起跳《愛拚才會贏》！",
+          actions: [
+            { label: "🕺 站上C位領舞帶動氣氛", reply: "你扭腰擺臀活力十足，全場長輩都為你的舞姿鼓掌 (+體力 +人緣)！" },
+            { label: "🧘 跟著做甩手功拉筋", reply: "甩手三百下，肩膀痠痛瞬間消失 (+健康)！" }
+          ]
+        },
+        { id: "n12", name: "太極拳張師傅", icon: "🥋", x: 18, y: 42, say: "氣沉丹田、以柔克剛，早起打一套太極拳能活到一百二！",
+          actions: [
+            { label: "🌬️ 跟著師傅練一招『野馬分鬃』", reply: "呼吸順暢、腳步穩健，感覺全身充滿內力 (+健康 +體力)！" },
+            { label: "🍵 請教養生長壽秘訣", reply: "師傅笑說：『每天保持好心情、不生氣就是最好的仙丹！』" }
+          ]
+        },
+        { id: "n13", name: "遛柴犬的吳小姐", icon: "🐕", x: 82, y: 42, say: "我們家柴犬『阿財』每次看到阿嬤都會開心到飛機耳搖尾巴！",
+          actions: [
+            { label: "🥰 蹲下來幫阿財按摩下巴", reply: "阿財舒服到翻肚討摸，療癒感滿分 (+心情)！" },
+            { label: "🦴 餵牠吃一塊寵物小餅乾", reply: "阿財乖乖坐下握手，吳小姐誇你比訓練師還厲害 (+社交)！" }
+          ]
+        },
+        { id: "n14", name: "推拿整復黃師傅", icon: "💆", x: 24, y: 68, say: "最近是不是抱孫子或買菜提重物，肩膀有點緊繃？我幫你按兩下！",
+          actions: [
+            { label: "💪 體驗穴道肩頸放鬆推拿", reply: "按完之後原本僵硬的肩膀瞬間鬆開，走路輕飄飄 (+健康)！" },
+            { label: "🌿 領取一包祖傳舒緩貼布", reply: "黃師傅熱心送你兩片草本貼布，貼心又實用！" }
+          ]
+        },
+        { id: "n15", name: "象棋棋王趙伯伯", icon: "♟️", x: 76, y: 68, say: "我在這公園擺殘局十年沒輸過，敢不敢來挑戰？",
+          actions: [
+            { label: "🧠 冷靜思考破解珍瓏殘局", reply: "你連續三步妙手直接逆轉勝，趙伯伯佩服得五體投地 (+智慧 +名聲)！" },
+            { label: "👀 秉持『觀棋不語』在旁微笑看棋", reply: "展現極高修養，大家紛紛誇你有大將之風！" }
+          ]
+        }
+      ]
+    },
+    temple: {
+      title: "📍 廟口泡茶埕",
+      bg: "linear-gradient(180deg, #FEE2E2 0%, #FED7AA 100%)",
+      props: [
+        { icon: "🏯", label: "百年媽祖廟", x: 50, y: 17, size: 52 },
+        { icon: "🦁", label: "鎮廟石獅子", x: 50, y: 31, size: 26 }
+      ],
+      npcs: [
+        { id: "n16", name: "廟公阿順伯", icon: "🧙‍♂️", x: 50, y: 40, say: "心誠則靈，來拜拜祈求全家人跟金孫都平安健康吧！",
+          actions: [
+            { label: "🙏 虔誠上香求一支靈籤", reply: "你抽到『大吉上上籤』：今年身體硬朗、金孫學業事業步步高升！" },
+            { label: "🧹 幫忙擦拭廟埕供桌結善緣", reply: "阿順伯感謝你的熱心，送你一個過火祈福平安符 (+名聲)！" }
+          ]
+        },
+        { id: "n17", name: "黑糖粉圓冰西施", icon: "🍧", x: 18, y: 44, say: "手工現搓地瓜圓、芋圓加古早味黑糖刨冰，消暑第一名！",
+          actions: [
+            { label: "🍨 點一碗綜合粉圓冰加煉乳", reply: "Q彈粉圓配上香濃黑糖水，清涼暢快 (+心情)！" },
+            { label: "👩‍🍳 請教地瓜圓Q彈不硬的秘訣", reply: "老闆娘偷偷告訴你地瓜粉與太白粉的黃金比例 (+廚藝)！" }
+          ]
+        },
+        { id: "n18", name: "算命仙半仙伯", icon: "🔮", x: 82, y: 44, say: "我看妳印堂發亮、福氣滿滿，是個晚年享清福的富貴命格啊！",
+          actions: [
+            { label: "✨ 聽半仙伯誇讚今年好運勢", reply: "半仙伯說你今年有偏財運與貴人相助，聽得心花怒放 (+心情)！" },
+            { label: "😂 幽默回一句『我命由我不由天』", reply: "半仙伯哈哈大笑：『好霸氣的阿嬤，佩服佩服！』" }
+          ]
+        },
+        { id: "n19", name: "布袋戲藝師許師傅", icon: "🎭", x: 25, y: 68, say: "轟動武林、驚動萬教！下午廟口酬神戲準備開演囉！",
+          actions: [
+            { label: "👏 搬板凳坐第一排看精彩戲碼", reply: "口白生動、操偶出神入化，看得你拍手叫好 (+心情)！" },
+            { label: "🗣️ 體驗用台語唸一段經典出場詩", reply: "你唸得氣勢磅礴，許師傅直誇你是被退休耽誤的配音大師 (+創意)！" }
+          ]
+        },
+        { id: "n20", name: "香燭金紙店老闆娘", icon: "🕯️", x: 75, y: 68, say: "初一十五拜拜用的壽金、鮮花素果這裡都幫妳準備好囉！",
+          actions: [
+            { label: "💐 買一束新鮮玉蘭花與清香", reply: "清雅的花香撲鼻而來，整個人神清氣爽 (+心情)！" },
+            { label: "🤝 聊聊社區媽媽教室近況", reply: "老闆娘邀你下週一起去學包端午愛心粽 (+社交)！" }
+          ]
+        }
+      ]
+    }
+  };
+
+  // 同場景其他在線玩家（只有玩家才能加好友／解除好友）
+  let peers = [
+    { id: "player_101", name: "三重王媽媽", icon: "👵", era: "1960-70年代", scene: "plaza", x: 38, y: 84, bubble: "小鎮好熱鬧啊！" },
+    { id: "player_102", name: "板橋劉阿公", icon: "👴", era: "1940-50年代", scene: "plaza", x: 64, y: 84, bubble: "誰要來交個朋友？" },
+    { id: "player_103", name: "永和張貴婦", icon: "💃", era: "1980-90年代", scene: "market", x: 50, y: 82, bubble: "今天高麗菜好甜" },
+    { id: "player_104", name: "台中陳阿嬤", icon: "👵", era: "1960-70年代", scene: "park", x: 50, y: 82, bubble: "一二三四、二二三四～" },
+    { id: "player_105", name: "台南吳阿公", icon: "🤠", era: "1940-50年代", scene: "temple", x: 50, y: 82, bubble: "保庇今年大豐收！" }
+  ];
+
+  function saveMe() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(me));
+    updateFriendBadge();
+  }
+
+  function updateFriendBadge() {
+    const btn = document.getElementById('amah-friend-list-btn');
+    if (btn) btn.textContent = `💖 好友 (${(me.friends || []).length})`;
+  }
+
+  function isFriend(playerId) {
+    return (me.friends || []).some(f => f.id === playerId);
+  }
+
+  function addFriend(peer) {
+    if (!me.friends) me.friends = [];
+    if (!isFriend(peer.id)) {
+      me.friends.push({ id: peer.id, name: peer.name, icon: peer.icon, era: peer.era || "同鎮鄉親" });
+      saveMe();
+      renderStage();
+    }
+  }
+
+  window.amahRemoveFriend = function(playerId) {
+    me.friends = (me.friends || []).filter(f => f.id !== playerId);
+    saveMe();
+    renderStage();
+    // 若好友視窗正在開啟則即時刷新列表
+    if (document.getElementById('amah-friends-modal').style.display === 'flex') {
+      window.amahOpenFriendsModal();
+    }
+  };
+
+  window.amahOpenFriendsModal = function() {
+    const box = document.getElementById('amah-friends-list-box');
+    const list = me.friends || [];
+    if (list.length === 0) {
+      box.innerHTML = `<div style="padding:20px; color:#92400E; font-size:13px; background:#FFFBEB; border-radius:12px;">目前還沒有加任何玩家為好友喔！<br>點擊地圖上走動的其他玩家即可「➕ 加為好友」。</div>`;
+    } else {
+      box.innerHTML = list.map(f => `
+        <div class="amah-friend-row">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:28px;">${f.icon}</span>
+            <div>
+              <div style="font-weight:900; color:#78350F; font-size:15px;">${f.name}</div>
+                            <div style="font-size:11px; color:#92400E;">${f.era}・茶友會成員</div>
+            </div>
+          </div>
+          <button onclick="window.amahRemoveFriend('${f.id}')"
+                  style="background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold; cursor:pointer;">
+            💔 解除好友
+          </button>
+        </div>
+      `).join('');
+    }
+    document.getElementById('amah-friends-modal').style.display = 'flex';
+  };
+
+  function updateSaveHint() {
+    const el = document.getElementById('amah-save-status');
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      el.innerHTML = `✅ 偵測到存檔：<strong>${s.name}</strong>（好友 ${(s.friends || []).length} 位）`;
+    } else {
+      el.textContent = "尚無舊人生存檔，請點擊「開始新人生」";
+    }
+  }
+
+  window.amahGoCreate = () => {
+    document.getElementById('amah-screen-home').style.display = 'none';
+    document.getElementById('amah-screen-create').style.display = 'block';
+  };
+  window.amahBackHome = () => {
+    document.getElementById('amah-screen-create').style.display = 'none';
+    document.getElementById('amah-screen-home').style.display = 'block';
+    updateSaveHint();
+  };
+  window.amahRandomName = () => {
+    document.getElementById('amah-in-name').value = NAMES[Math.floor(Math.random() * NAMES.length)];
+  };
+  window.amahPick = (type, el) => {
+    document.getElementById(`amah-${type}-group`).querySelectorAll('.amah-opt-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    me[type] = el.getAttribute('data-val');
+    if (type === 'outfit') me.icon = el.getAttribute('data-icon');
+  };
+  window.amahContinueLife = () => {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return alert("尚無舊存檔，請先點「✨ 開始新人生」！");
+    me = Object.assign(me, JSON.parse(raw));
+    if (!me.friends) me.friends = [];
+    enterWorld();
+  };
+  window.amahLineSyncModal = () => {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const code = raw ? btoa(encodeURIComponent(raw)) : "";
+    const input = prompt("💬 【LINE 進度同步】\n複製下方通行碼可備份至 LINE（含好友名單）；或貼上舊通行碼還原：", code || "");
+    if (!input) return;
+    try {
+      const decoded = JSON.parse(decodeURIComponent(atob(input.trim())));
+      if (decoded && decoded.name) {
+        me = Object.assign(me, decoded);
+        if (!me.friends) me.friends = [];
+        saveMe();
+        enterWorld();
+      }
+    } catch (e) { alert("通行碼格式錯誤！"); }
+  };
+  window.amahFinishCreate = () => {
+    me.name = document.getElementById('amah-in-name').value.trim() || "神祕阿嬤";
+    me.scene = "plaza";
+    me.x = 50; me.y = 82;
+    me.bubble = "退休第一天報到小鎮廣場！🎉";
+    if (!me.friends) me.friends = [];
+    saveMe();
+    enterWorld();
+  };
+
+  function enterWorld() {
+    document.getElementById('amah-lobby-wrap').style.display = 'none';
+    const worldBox = document.getElementById('amah-world-box');
+    worldBox.style.display = 'block';
+    document.body.insertBefore(worldBox, document.body.firstChild);
+
+    document.querySelectorAll('input[type="text"]').forEach(inp => {
+      if (inp.id !== 'amah-in-name' && inp.placeholder.includes('名')) {
+        inp.value = me.name;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+
+    updateFriendBadge();
+    renderStage();
+  }
+
+  window.amahSwitchScene = function(sceneKey, btnEl) {
+    me.scene = sceneKey;
+    me.x = 50; me.y = 85;
+    me.bubble = `來到${SCENES[sceneKey].title.replace('📍 ', '')}逛逛～`;
+    document.querySelectorAll('.amah-scene-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    saveMe();
+    renderStage();
+  };
+
+  window.amahSayBubble = function(text) {
+    me.bubble = text;
+    renderStage();
+  };
+
+  function openDialog(badgeText, badgeStyle, icon, name, text, actionButtons) {
+    const badge = document.getElementById('amah-m-badge');
+    badge.textContent = badgeText;
+    badge.style.cssText = badgeStyle || "";
+    document.getElementById('amah-m-icon').textContent = icon;
+    document.getElementById('amah-m-name').textContent = name;
+    document.getElementById('amah-m-text').textContent = text;
+    const box = document.getElementById('amah-m-btns');
+    box.innerHTML = '';
+    actionButtons.forEach(act => {
+      const b = document.createElement('button');
+      b.className = 'amah-menu-btn';
+      b.style.cssText = act.style || "background: linear-gradient(135deg, #F59E0B, #D97706); color: #FFF; padding: 10px 12px; font-size: 14px; margin: 0;";
+      b.textContent = act.label;
+      b.onclick = () => {
+        document.getElementById('amah-m-text').textContent = act.reply;
+        box.innerHTML = '';
+        if (act.onDone) act.onDone();
+      };
+      box.appendChild(b);
+    });
+    document.getElementById('amah-interact-modal').style.display = 'flex';
+  }
+
+  function renderStage() {
+    const stage = document.getElementById('amah-stage');
+    const sc = SCENES[me.scene];
+    document.getElementById('amah-loc-title').textContent = sc.title;
+    stage.style.background = sc.bg;
+    stage.innerHTML = '';
+
+    sc.props.forEach(p => {
+      const el = document.createElement('div');
+      el.className = 'amah-prop';
+      el.style.left = p.x + '%';
+      el.style.top = p.y + '%';
+      el.innerHTML = `<div style="font-size:${p.size}px; line-height:1;">${p.icon}</div><div style="font-size:10px; color:#78350F; font-weight:bold;">${p.label}</div>`;
+      stage.appendChild(el);
+    });
+
+    sc.npcs.forEach(npc => {
+      const el = document.createElement('div');
+      el.className = 'amah-entity';
+      el.style.left = npc.x + '%';
+      el.style.top = npc.y + '%';
+      el.innerHTML = `
+        <div class="amah-bubble">💬 鄉親 NPC</div>
+        <div class="amah-sprite">${npc.icon}</div>
+        <div class="amah-nametag npc">${npc.name}</div>
+      `;
+      el.onclick = (e) => {
+        e.stopPropagation();
+        me.x = Math.max(10, Math.min(90, npc.x));
+        me.y = Math.min(90, npc.y + 10);
+        renderStage();
+        setTimeout(() => {
+          openDialog(
+            "🏮 小鎮鄉親 NPC（不可加好友）",
+            "background:#D1FAE5; color:#065F46; border-color:#10B981;",
+            npc.icon,
+            npc.name,
+            npc.say,
+            npc.actions
+          );
+        }, 300);
+      };
+      stage.appendChild(el);
+    });
+
+    peers.filter(p => p.scene === me.scene).forEach(peer => {
+      const friendStatus = isFriend(peer.id);
+      const el = document.createElement('div');
+      el.className = 'amah-entity';
+      el.style.left = peer.x + '%';
+      el.style.top = peer.y + '%';
+      el.innerHTML = `
+        <div class="amah-bubble">${peer.bubble}</div>
+        <div class="amah-sprite">${peer.icon}</div>
+        <div class="amah-nametag ${friendStatus ? 'friend' : ''}">${friendStatus ? '💖 ' : '👤 '}${peer.name}</div>
+      `;
+      el.onclick = (e) => {
+        e.stopPropagation();
+        me.x = Math.min(90, peer.x + 8);
+        me.y = peer.y;
+        renderStage();
+        setTimeout(() => {
+          const already = isFriend(peer.id);
+          const friendAction = already
+            ? {
+                label: "💔 解除好友關係",
+                style: "background:#FEE2E2; color:#B91C1C; border:1.5px solid #FCA5A5; padding:10px 12px; font-size:14px; margin:0;",
+                reply: `你已將「${peer.name}」從好友名冊中移除（之後隨時可重新加回）。`,
+                onDone: () => {
+                  window.amahRemoveFriend(peer.id);
+                  peer.bubble = "下次再一起泡茶喔～";
+                  renderStage();
+                }
+              }
+            : {
+                label: "➕ 加為在線好友",
+                style: "background:linear-gradient(135deg,#EC4899,#DB2777); color:#FFF; padding:10px 12px; font-size:14px; margin:0;",
+                reply: `🎉 恭喜！你與「${peer.name}」正式成為茶友會好友了！`,
+                onDone: () => {
+                  addFriend(peer);
+                  peer.bubble = `跟 ${me.name} 成為好友啦！💖`;
+                  renderStage();
+                }
+              };
+
+          openDialog(
+            already ? "💖 在線好友（玩家）" : "👤 在線玩家",
+            already ? "background:#FCE7F3; color:#9D174D; border-color:#F472B6;" : "",
+            peer.icon,
+            peer.name,
+            `「${peer.bubble}」\n年代背景：${peer.era}｜點擊下方按鈕進行玩家互動：`,
+            [
+              friendAction,
+              {
+                label: "👋 熱情揮手打招呼",
+                reply: `${peer.name} 開心地回揮手：『哎呀！${me.name} 妳今天氣色真好！』`,
+                onDone: () => { peer.bubble = `${me.name} 妳好呀！❤️`; renderStage(); }
+              },
+              {
+                label: "🍲 分享剛滷好的控肉",
+                reply: `${peer.name} 感動得直道謝：『太香了吧！下次換我帶自家種的芭樂給妳！』`,
+                onDone: () => { peer.bubble = "謝謝請吃控肉！😋"; renderStage(); }
+              }
+            ]
+          );
+        }, 300);
+      };
+      stage.appendChild(el);
+    });
+
+    const myEl = document.createElement('div');
+    myEl.className = 'amah-entity';
+    myEl.style.zIndex = 20;
+    myEl.style.left = me.x + '%';
+    myEl.style.top = me.y + '%';
+    myEl.innerHTML = `
+      <div class="amah-bubble" style="border-color:#DC2626; font-weight:bold;">${me.bubble}</div>
+      <div class="amah-sprite">${me.icon}</div>
+      <div class="amah-nametag me">★ ${me.name}</div>
+    `;
+    stage.appendChild(myEl);
+  }
+
+  document.getElementById('amah-stage').addEventListener('click', function(e) {
+    const rect = this.getBoundingClientRect();
+    const pctX = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+    const pctY = Math.max(22, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+    me.x = Math.round(pctX);
+    me.y = Math.round(pctY);
+    saveMe();
+    renderStage();
+  });
+
+  window.addEventListener('keydown', function(e) {
+    if (document.getElementById('amah-lobby-wrap').style.display !== 'none') return;
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    const step = 6;
 </body>
 </html>
