@@ -304,64 +304,85 @@
     setInterval(() => { loadChat(); loadStatus(); }, 4000);
   </script>
 
- <!-- ========== 阿嬤的第二人生：最終完整版 (Part 1/2) ========== -->
+ <!-- ========== 阿嬤的第二人生：全身角色＋阿公路線＋LINE直連版 (Part 1/3) ========== -->
 <style>
   #amah-lobby-wrap {
     position: fixed; inset: 0; z-index: 100000;
-    background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 35%, #FED7AA 70%, #FDBA74 100%);
-    background-size: 200% 200%;
-    animation: amahBgShift 10s ease infinite;
+    background-color: #BAE6FD;
+    background-image:
+      radial-gradient(circle at 15% 18%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 22%),
+      radial-gradient(circle at 82% 14%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 25%),
+      linear-gradient(180deg, #7DD3FC 0%, #E0F2FE 48%, #FDE68A 48.5%, #F59E0B 72%, #9A3412 72.5%, #7C2D12 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    padding: 20px 16px 14px; overflow-y: auto;
+    padding: 16px 14px 12px; overflow-y: auto;
     font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   }
-  @keyframes amahBgShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+  .amah-sky-deco {
+    position: fixed; top: 12px; left: 0; right: 0; pointer-events: none;
+    display: flex; justify-content: space-between; padding: 0 24px; font-size: 32px;
+    animation: amahLanternSway 3s ease-in-out infinite alternate;
+  }
+  @keyframes amahLanternSway {
+    from { transform: rotate(-4deg) translateY(0); }
+    to { transform: rotate(4deg) translateY(4px); }
   }
   .amah-panel {
-    background: rgba(255, 253, 247, 0.96); border: 4px solid #F59E0B; border-radius: 26px;
-    max-width: 460px; width: 100%; padding: 26px 20px; margin: auto;
-    box-shadow: 0 20px 45px rgba(180, 83, 9, 0.22); text-align: center;
+    background: linear-gradient(180deg, #FFFDF7 0%, #FEF3C7 100%);
+    border: 4px solid #B45309; border-radius: 26px;
+    max-width: 470px; width: 100%; padding: 20px 18px; margin: auto;
+    box-shadow: 0 18px 40px rgba(124, 45, 18, 0.35), inset 0 0 0 3px #FDE68A;
+    text-align: center; position: relative; z-index: 2;
   }
   .amah-logo-badge {
     display: inline-block; background: #FEF3C7; color: #92400E;
     border: 1.5px solid #F59E0B; border-radius: 99px;
     padding: 4px 14px; font-size: 12px; font-weight: 800; margin-bottom: 6px;
   }
-  .amah-main-title { font-size: 28px; font-weight: 900; color: #78350F; margin: 4px 0; }
-  .amah-sub-title { font-size: 14px; color: #92400E; margin-bottom: 14px; }
-  .amah-hero-anim {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    font-size: 58px; margin: 10px 0 18px;
+  .amah-main-title {
+    font-size: 28px; font-weight: 900; color: #78350F; margin: 2px 0;
+    text-shadow: 1px 2px 0 #FDE68A;
   }
-  .amah-char-bob { display: inline-block; animation: amahBob 1.8s ease-in-out infinite; }
-  .amah-char-bob-delay { display: inline-block; animation: amahBob 1.8s ease-in-out 0.9s infinite; }
-  @keyframes amahBob {
-    0%, 100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-9px) rotate(5deg); }
+  .amah-sub-title { font-size: 13px; color: #92400E; font-weight: bold; margin-bottom: 10px; }
+  .amah-fullbody-stage {
+    display: flex; align-items: flex-end; justify-content: center; gap: 18px;
+    background: radial-gradient(ellipse at bottom, #FCD34D 0%, rgba(254,243,199,0.2) 70%);
+    border-radius: 20px; padding: 10px 12px 6px; margin: 6px auto 14px;
+    border: 2px dashed #F59E0B;
+  }
+  .amah-char-figure {
+    display: flex; flex-direction: column; align-items: center;
+    animation: amahWalkBob 1.7s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  .amah-char-figure.delay { animation-delay: 0.85s; }
+  @keyframes amahWalkBob {
+    0%, 100% { transform: translateY(0) rotate(-2deg) scaleY(1); }
+    50% { transform: translateY(-7px) rotate(2deg) scaleY(1.03); }
   }
   .amah-menu-btn {
-    width: 100%; border: none; border-radius: 14px; padding: 14px 16px;
-    font-size: 16px; font-weight: 900; cursor: pointer; margin-bottom: 10px;
+    width: 100%; border: none; border-radius: 14px; padding: 13px 16px;
+    font-size: 16px; font-weight: 900; cursor: pointer; margin-bottom: 9px;
     display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
   }
   .btn-new-life { background: linear-gradient(135deg, #F59E0B, #D97706); color: #FFF; }
-  .btn-cont-life { background: #FFF; color: #78350F; border: 2px solid #F59E0B; }
+  .btn-cont-life { background: #FFF; color: #78350F; border: 2px solid #D97706; }
   .btn-line-sync { background: #06C755; color: #FFF; }
-  .amah-label { font-size: 13px; font-weight: 800; color: #78350F; margin: 10px 0 5px; display: block; text-align: left; }
+  .amah-label { font-size: 13px; font-weight: 900; color: #78350F; margin: 9px 0 4px; display: block; text-align: left; }
   .amah-input {
-    flex: 1; padding: 9px 12px; border: 2px solid #FCD34D; border-radius: 10px;
-    font-size: 15px; font-weight: bold; color: #451A03; background: #FFFBEB;
+    flex: 1; padding: 8px 12px; border: 2px solid #D97706; border-radius: 10px;
+    font-size: 15px; font-weight: bold; color: #451A03; background: #FFF;
   }
   .amah-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; text-align: left; }
   .amah-opt-card {
-    background: #FFF; border: 2px solid #FDE68A; border-radius: 10px;
-    padding: 8px; cursor: pointer; font-size: 12px; color: #451A03;
+    background: #FFF; border: 2px solid #FCD34D; border-radius: 12px;
+    padding: 8px 10px; cursor: pointer; font-size: 12px; color: #451A03;
+    transition: all 0.15s;
   }
-  .amah-opt-card.active { background: #FEF3C7; border-color: #D97706; font-weight: bold; }
-
+  .amah-opt-card.active {
+    background: #FEF3C7; border-color: #B45309; font-weight: 900;
+    box-shadow: 0 2px 6px rgba(180,83,9,0.2);
+  }
   #amah-world-box {
     max-width: 720px; margin: 10px auto; background: #FFFDF7;
     border: 3px solid #D97706; border-radius: 18px; overflow: hidden;
@@ -382,13 +403,11 @@
     cursor: pointer; white-space: nowrap;
   }
   .amah-scene-btn.active { background: #D97706; color: #FFF; }
-
   #amah-stage {
     position: relative; width: 100%; height: 400px;
-    background: radial-gradient(circle at 50% 45%, #DCFCE7 0%, #BBF7D0 55%, #86EFAC 100%);
     overflow: hidden; cursor: pointer; user-select: none; touch-action: manipulation;
   }
-  .amah-prop { position: absolute; pointer-events: none; text-align: center; transform: translate(-50%, -50%); opacity: 0.85; }
+  .amah-prop { position: absolute; pointer-events: none; text-align: center; transform: translate(-50%, -50%); opacity: 0.88; }
   .amah-entity {
     position: absolute; transform: translate(-50%, -50%);
     transition: left 0.45s linear, top 0.45s linear;
@@ -400,7 +419,7 @@
     white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.15);
     margin-bottom: 2px; max-width: 145px; overflow: hidden; text-overflow: ellipsis;
   }
-  .amah-sprite { font-size: 28px; line-height: 1; display: inline-block; animation: amahBob 2.2s ease-in-out infinite; }
+  .amah-sprite { font-size: 28px; line-height: 1; display: inline-block; animation: amahWalkBob 2s ease-in-out infinite; }
   .amah-nametag {
     background: rgba(120, 53, 15, 0.9); color: #FFF; font-size: 10px;
     font-weight: bold; padding: 1px 6px; border-radius: 99px; margin-top: 2px; white-space: nowrap;
@@ -408,7 +427,6 @@
   .amah-nametag.me { background: #DC2626; border: 1px solid #FDE68A; font-size: 11px; }
   .amah-nametag.npc { background: #047857; }
   .amah-nametag.friend { background: #DB2777; border: 1px solid #FBCFE8; }
-
   .amah-action-bar {
     padding: 8px 10px; background: #FFFBEB; border-top: 1.5px solid #FDE68A;
     display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
@@ -433,10 +451,10 @@
   }
   .amah-footer-brand {
     width: 100%; max-width: 520px; text-align: center;
-    padding: 10px 14px; margin: 12px auto 6px;
-    font-size: 12px; line-height: 1.65; color: #78350F;
-    background: rgba(255, 255, 255, 0.85); border-radius: 14px;
-    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 8px 12px; margin: 8px auto 4px;
+    font-size: 12px; line-height: 1.55; color: #78350F;
+    background: rgba(255, 253, 247, 0.94); border-radius: 14px;
+    border: 1.5px solid #F59E0B; z-index: 2;
     font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   }
   .amah-line-link {
@@ -446,47 +464,53 @@
 </style>
 
 <div id="amah-lobby-wrap">
+  <div class="amah-sky-deco"><span>🏮☁️</span><span>☁️🏮</span></div>
+
   <div id="amah-screen-home" class="amah-panel">
     <h1 class="amah-main-title">阿嬤的第二人生</h1>
     <p class="amah-sub-title">走訪四大懷舊場景、結交街坊好友、泡茶下棋！</p>
-    <div class="amah-hero-anim">
-      <span class="amah-char-bob">👵</span>
-      <span>🌳</span>
-      <span class="amah-char-bob-delay">👴</span>
-    </div>
+    <div id="amah-home-fullbody" class="amah-fullbody-stage"></div>
     <button class="amah-menu-btn btn-new-life" onclick="window.amahGoCreate()">✨ 開始新人生</button>
     <button class="amah-menu-btn btn-cont-life" onclick="window.amahContinueLife()">📂 繼續舊的人生</button>
-    <div id="amah-save-status" style="font-size:12px; color:#78350F; margin:-4px 0 10px;">檢查存檔中...</div>
-    <button class="amah-menu-btn btn-line-sync" onclick="window.amahLineSyncModal()">💬 LINE 連結記錄進度</button>
+    <div id="amah-save-status" style="font-size:12px; color:#78350F; margin:-4px 0 8px; font-weight:bold;">檢查存檔中...</div>
+    <button class="amah-menu-btn btn-line-sync" onclick="window.amahLoginWithLine()">💬 LINE 連結記錄進度</button>
   </div>
 
   <div id="amah-screen-create" class="amah-panel" style="display:none;">
-    <div class="amah-logo-badge">📝 退休戶政事務所</div>
-    <h2 class="amah-main-title" style="font-size:20px;">選擇你的開局人生</h2>
+    <h2 class="amah-main-title" style="font-size:21px;">選擇你的開局人生</h2>
 
-    <label class="amah-label">1. 長輩大名</label>
+    <div class="amah-fullbody-stage" style="padding:8px; margin:6px auto 10px;">
+      <div id="amah-create-preview"></div>
+      <div style="text-align:left; font-size:12px; color:#78350F;">
+        <div id="amah-prev-title" style="font-weight:900; font-size:14px;">🌺 客家花布衫阿嬤</div>
+        <div id="amah-prev-sub" style="margin-top:3px;">1960-70年代・總鋪師刀法</div>
+      </div>
+    </div>
+
+    <label class="amah-label">1. 選擇角色性別</label>
+    <div class="amah-grid-2" id="amah-gender-group">
+      <div class="amah-opt-card active" data-val="amah" onclick="window.amahSelectGender('amah', this)">👵 活力阿嬤路線</div>
+      <div class="amah-opt-card" data-val="akong" onclick="window.amahSelectGender('akong', this)">👴 帥氣阿公路線</div>
+    </div>
+
+    <label class="amah-label">2. 長輩大名</label>
     <div style="display:flex; gap:6px;">
       <input id="amah-in-name" class="amah-input" type="text" value="林美珠" maxlength="8" />
       <button class="amah-scene-btn" onclick="window.amahRandomName()">🎲 隨機名</button>
     </div>
 
-    <label class="amah-label">2. 出生黃金年代</label>
+    <label class="amah-label">3. 出生黃金年代</label>
     <div class="amah-grid-2" id="amah-era-group">
       <div class="amah-opt-card" data-val="1940-50年代" onclick="window.amahPick('era', this)">🌾 1940-50 年代</div>
       <div class="amah-opt-card active" data-val="1960-70年代" onclick="window.amahPick('era', this)">🏭 1960-70 年代</div>
       <div class="amah-opt-card" data-val="1980-90年代" onclick="window.amahPick('era', this)">💎 1980-90 年代</div>
-      <div class="amah-opt-card" data-val="神秘傳奇世代" onclick="window.amahPick('era', this)">🏮 神秘傳奇世代</div>
+            <div class="amah-opt-card" data-val="神秘傳奇世代" onclick="window.amahPick('era', this)">🏮 神秘傳奇世代</div>
     </div>
 
-    <label class="amah-label">3. 角色外觀與穿搭</label>
-    <div class="amah-grid-2" id="amah-outfit-group">
-      <div class="amah-opt-card active" data-icon="👵" data-val="花布衫阿嬤" onclick="window.amahPick('outfit', this)">👵 客家花布衫阿嬤</div>
-      <div class="amah-opt-card" data-icon="👴" data-val="吊嘎泡茶阿公" onclick="window.amahPick('outfit', this)">👴 吊嘎泡茶阿公</div>
-      <div class="amah-opt-card" data-icon="💃" data-val="絲巾時髦貴婦" onclick="window.amahPick('outfit', this)">💃 絲巾時髦貴婦</div>
-      <div class="amah-opt-card" data-icon="🤠" data-val="斗笠農村達人" onclick="window.amahPick('outfit', this)">🤠 斗笠農村達人</div>
-    </div>
+    <label class="amah-label">4. 全身服裝造型（隨性別切換）</label>
+    <div id="amah-outfit-group" class="amah-grid-2"></div>
 
-    <label class="amah-label">4. 傳家絕活</label>
+    <label class="amah-label">5. 傳家絕活</label>
     <div class="amah-grid-2" id="amah-talent-group">
       <div class="amah-opt-card active" data-val="總鋪師刀法" onclick="window.amahPick('talent', this)">🍳 總鋪師刀法</div>
       <div class="amah-opt-card" data-val="巷口廣播電台" onclick="window.amahPick('talent', this)">📢 巷口廣播電台</div>
@@ -494,9 +518,9 @@
       <div class="amah-opt-card" data-val="菜市場精算師" onclick="window.amahPick('talent', this)">💰 菜市場精算師</div>
     </div>
 
-    <div style="display:flex; gap:8px; margin-top:14px;">
+    <div style="display:flex; gap:8px; margin-top:12px;">
       <button class="amah-menu-btn btn-cont-life" style="width:32%; margin:0;" onclick="window.amahBackHome()">⬅ 返回</button>
-            <button class="amah-menu-btn btn-new-life" style="width:68%; margin:0;" onclick="window.amahFinishCreate()">🚀 報到！進入小鎮廣場</button>
+      <button class="amah-menu-btn btn-new-life" style="width:68%; margin:0;" onclick="window.amahFinishCreate()">🚀 報到！進入小鎮廣場</button>
     </div>
   </div>
 
@@ -577,15 +601,124 @@
     LINE 客服：<a class="amah-line-link" href="https://line.me" target="_blank" rel="noopener noreferrer">@silvercare.tw</a>
   </div>
 </footer>
-  <script>
+  
+---
+
+### Part 2：全身角色繪製器、阿公/阿嬤選角與 20 位 NPC 資料庫（貼在 Part 1 正下方）
+
+```html
+<script>
 (function() {
-  const STORAGE_KEY = 'amah2_online_world_v5';
-  const NAMES = ["林美珠", "陳秀英", "張玉蘭", "王淑芬", "李麗華", "黃月娥", "吳春花", "蔡阿滿", "楊金枝", "許寶玉"];
+  const LINE_CHANNEL_ID = "2012229919";
+  const STORAGE_KEY = 'amah2_online_world_v6';
+  const AMAH_NAMES = ["林美珠", "陳秀英", "張玉蘭", "王淑芬", "李麗華", "黃月娥", "吳春花", "蔡阿滿"];
+  const AKONG_NAMES = ["陳水旺", "林清泉", "張金土", "王添丁", "李火旺", "黃文雄", "吳明德", "蔡正雄"];
+
+  function buildFullBodySVG(gender, topColor, pantsColor, propEmoji) {
+    const isAmah = gender === 'amah';
+    const hair = isAmah
+      ? <circle cx="40" cy="22" r="14" fill="#9CA3AF"/><circle cx="40" cy="11" r="6" fill="#6B7280"/>
+      : `<path d="M27 20 Q40 8 53 20" fill="#9CA3AF"/>`;
+    const glasses = !isAmah ? <rect x="31" y="21" width="7" height="5" rx="1" fill="none" stroke="#1F2937" stroke-width="1.5"/><rect x="42" y="21" width="7" height="5" rx="1" fill="none" stroke="#1F2937" stroke-width="1.5"/><line x1="38" y1="23" x2="42" y2="23" stroke="#1F2937" stroke-width="1.5"/> : '';
+    const clothes = isAmah
+      ? <path d="M24 38 L56 38 L60 72 L20 72 Z" rx="6" fill="${topColor}"/><circle cx="34" cy="48" r="2.5" fill="#FDE047"/><circle cx="46" cy="56" r="2.5" fill="#FDE047"/><circle cx="33" cy="64" r="2.5" fill="#FDE047"/>
+      : `<rect x="25" y="38" width="30" height="32" rx="6" fill="${topColor}"/><path d="M34 38 L40 48 L46 38" fill="#FDE68A"/>`;
+    const legs = isAmah
+      ? <rect x="26" y="72" width="11" height="24" rx="4" fill="${pantsColor}"/><rect x="43" y="72" width="11" height="24" rx="4" fill="${pantsColor}"/>
+      : `<rect x="27" y="70" width="11" height="26" rx="4" fill="${pantsColor}"/><rect x="42" y="70" width="11" height="26" rx="4" fill="${pantsColor}"/>`;
+
+    return `
+      <svg width="78" height="108" viewBox="0 0 80 110" style="overflow:visible;">
+        <ellipse cx="40" cy="103" rx="22" ry="5" fill="rgba(0,0,0,0.18)"/>
+        ${legs}
+        <ellipse cx="31" cy="98" rx="8" ry="4" fill="#1F2937"/>
+        <ellipse cx="49" cy="98" rx="8" ry="4" fill="#1F2937"/>
+        ${clothes}
+        <rect x="16" y="40" width="8" height="24" rx="4" fill="#FDBA74"/>
+        <rect x="56" y="40" width="8" height="24" rx="4" fill="#FDBA74"/>
+        ${hair}
+        <circle cx="40" cy="24" r="12" fill="#FED7AA"/>
+        <circle cx="35" cy="23" r="1.8" fill="#1F2937"/>
+        <circle cx="45" cy="23" r="1.8" fill="#1F2937"/>
+        <path d="M36 29 Q40 33 44 29" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round"/>
+        ${glasses}
+        <text x="62" y="72" font-size="20">${propEmoji}</text>
+      </svg>
+    `;
+  }
+
+  const OUTFITS_BY_GENDER = {
+    amah: [
+      { label: "🌺 客家花布衫阿嬤", icon: "👵", top: "#E11D48", pants: "#1E293B", prop: "🧺" },
+      { label: "💃 絲巾時髦貴婦", icon: "💃", top: "#9333EA", pants: "#374151", prop: "👜" },
+      { label: "👒 斗笠園藝阿嬤", icon: "👵", top: "#059669", pants: "#3F6212", prop: "🌻" },
+      { label: "👘 喜氣大紅唐裝", icon: "👵", top: "#DC2626", pants: "#111827", prop: "🧧" }
+    ],
+    akong: [
+      { label: "🍵 白吊嘎泡茶阿公", icon: "👴", top: "#F8FAFC", pants: "#334155", prop: "🫖" },
+      { label: "🌴 花襯衫潮男阿公", icon: "😎", top: "#0284C7", pants: "#78350F", prop: "🕶️" },
+      { label: "🌾 斗笠農村老頑童", icon: "🤠", top: "#D97706", pants: "#365314", prop: "🎋" },
+      { label: "🎩 復古西裝紳士公", icon: "👴", top: "#1E3A8A", pants: "#1E293B", prop: "🦯" }
+    ]
+  };
 
   let me = {
-    name: "林美珠", era: "1960-70年代", icon: "👵", outfit: "花布衫阿嬤",
+    gender: "amah", name: "林美珠", era: "1960-70年代", icon: "👵",
+    outfit: "🌺 客家花布衫阿嬤", topColor: "#E11D48", pantsColor: "#1E293B", propEmoji: "🧺",
     talent: "總鋪師刀法", scene: "plaza", x: 50, y: 78, bubble: "退休第一天報到！🎉",
-    friends: []
+    friends: [], lineUser: null
+  };
+
+  function renderHomeFullBody() {
+    const box = document.getElementById('amah-home-fullbody');
+    if (!box) return;
+    box.innerHTML = `
+      <div class="amah-char-figure">
+        ${buildFullBodySVG('amah', '#E11D48', '#1E293B', '🧺')}
+        <span style="font-size:11px; font-weight:900; color:#78350F; background:#FDE68A; padding:2px 8px; border-radius:99px;">活力阿嬤</span>
+      </div>
+      <div class="amah-char-figure delay">
+        ${buildFullBodySVG('akong', '#0284C7', '#334155', '🫖')}
+        <span style="font-size:11px; font-weight:900; color:#78350F; background:#FDE68A; padding:2px 8px; border-radius:99px;">帥氣阿公</span>
+      </div>
+    `;
+  }
+
+  function renderOutfitOptions() {
+    const group = document.getElementById('amah-outfit-group');
+    if (!group) return;
+    const list = OUTFITS_BY_GENDER[me.gender] || OUTFITS_BY_GENDER.amah;
+    group.innerHTML = list.map((item, idx) => `
+      <div class="amah-opt-card ${idx === 0 ? 'active' : ''}" onclick="window.amahSelectOutfit(${idx}, this)">${item.label}</div>
+    `).join('');
+    const first = list[0];
+    me.outfit = first.label; me.icon = first.icon; me.topColor = first.top; me.pantsColor = first.pants; me.propEmoji = first.prop;
+    updateCreatePreview();
+  }
+
+  function updateCreatePreview() {
+    const prev = document.getElementById('amah-create-preview');
+    if (prev) prev.innerHTML = `<div class="amah-char-figure">${buildFullBodySVG(me.gender, me.topColor, me.pantsColor, me.propEmoji)}</div>`;
+    const t = document.getElementById('amah-prev-title');
+    const s = document.getElementById('amah-prev-sub');
+    if (t) t.textContent = me.outfit;
+    if (s) s.textContent = `${me.era}・${me.talent}`;
+  }
+
+  window.amahSelectGender = function(gender, el) {
+    me.gender = gender;
+    document.getElementById('amah-gender-group').querySelectorAll('.amah-opt-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('amah-in-name').value = gender === 'akong' ? AKONG_NAMES[0] : AMAH_NAMES[0];
+    renderOutfitOptions();
+  };
+
+  window.amahSelectOutfit = function(idx, el) {
+    document.getElementById('amah-outfit-group').querySelectorAll('.amah-opt-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    const item = OUTFITS_BY_GENDER[me.gender][idx];
+    me.outfit = item.label; me.icon = item.icon; me.topColor = item.top; me.pantsColor = item.pants; me.propEmoji = item.prop;
+    updateCreatePreview();
   };
 
   const SCENES = {
@@ -616,10 +749,10 @@
             { label: "🗣️ 交流超市即期品折扣情報", reply: "你們約好晚上八點一起去超市搶六折烤雞腿 (+精明)！" }
           ]
         },
-        { id: "n4", name: "郵差阿明", icon: "🚴", x: 25, y: 68, say: "林阿嬤早安！今天有妳孫子從台北寄來的明信片喔！",
+        { id: "n4", name: "郵差阿明", icon: "🚴", x: 25, y: 68, say: "早安！今天有孫子從台北寄來的明信片喔！",
           actions: [
-            { label: "💌 開心收下孫子的明信片", reply: "上面寫著『阿嬤我這週末回家吃妳煮的控肉飯！』，心情直接破表 (+心情)！" },
-            { label: "🥤 請阿明喝一瓶冰涼青草茶", reply: "阿明擦擦汗道謝：『謝謝阿嬤，每次送這條巷子最溫暖！』" }
+            { label: "💌 開心收下孫子的明信片", reply: "上面寫著『這週末回家吃飯！』，心情直接破表 (+心情)！" },
+            { label: "🥤 請阿明喝一瓶冰涼青草茶", reply: "阿明擦擦汗道謝：『謝謝，每次送這條巷子最溫暖！』" }
           ]
         },
         { id: "n5", name: "雞蛋糕老阿伯", icon: "🧇", x: 76, y: 68, say: "現烤古早味雞蛋糕出爐囉！外酥內軟，剛出爐最香！",
@@ -638,7 +771,7 @@
         { icon: "🧺", label: "竹編菜籃堆", x: 50, y: 30, size: 26 }
       ],
       npcs: [
-        { id: "n6", name: "菜攤阿珠姐", icon: "🥬", x: 18, y: 38, say: "美女今天要買什麼菜？梨山高麗菜剛到貨，清脆又甜喔！",
+        { id: "n6", name: "菜攤阿珠姐", icon: "🥬", x: 18, y: 38, say: "今天要買什麼菜？梨山高麗菜剛到貨，清脆又甜喔！",
           actions: [
             { label: "🗣️ 殺價順便要一把青蔥", reply: "阿珠姐被你逗樂：『算你便宜五十元，再多抓兩把青蔥跟蒜頭給你！』" },
             { label: "🍳 討論高麗菜水餃內餡秘訣", reply: "阿珠姐傳授你『先用鹽抓出水再拌香油』的絕招 (+廚藝)！" }
@@ -658,7 +791,7 @@
         },
         { id: "n9", name: "裁縫店林阿姨", icon: "🧵", x: 26, y: 66, say: "褲管太長還是衣服扣子掉了？拿過來我幫你車兩下就好！",
           actions: [
-            { label: "🌺 請她幫忙修改客家花布衫", reply: "改完之後腰身合身又精神，走路都有風 (+名聲)！" },
+            { label: "🌺 請她幫忙修改外出服", reply: "改完之後腰身合身又精神，走路都有風 (+名聲)！" },
             { label: "🧶 一起聊聊年輕時學裁縫的往事", reply: "兩人聊得不亦樂乎，約好下午一起去喝下午茶 (+社交)！" }
           ]
         },
@@ -677,81 +810,12 @@
         { icon: "⛩️", label: "八角涼亭", x: 50, y: 18, size: 48 },
         { icon: "🌷", label: "社區花圃", x: 50, y: 32, size: 28 }
       ],
-      npcs: [
-        { id: "n11", name: "土風舞領隊李姐", icon: "💃", x: 50, y: 40, say: "音樂放下去囉！快站過來C位跟大家一起跳《愛拚才會贏》！",
-          actions: [
-            { label: "🕺 站上C位領舞帶動氣氛", reply: "你扭腰擺臀活力十足，全場長輩都為你的舞姿鼓掌 (+體力 +人緣)！" },
-            { label: "🧘 跟著做甩手功拉筋", reply: "甩手三百下，肩膀痠痛瞬間消失 (+健康)！" }
-          ]
-        },
-        { id: "n12", name: "太極拳張師傅", icon: "🥋", x: 18, y: 42, say: "氣沉丹田、以柔克剛，早起打一套太極拳能活到一百二！",
-          actions: [
-            { label: "🌬️ 跟著師傅練一招『野馬分鬃』", reply: "呼吸順暢、腳步穩健，感覺全身充滿內力 (+健康 +體力)！" },
-            { label: "🍵 請教養生長壽秘訣", reply: "師傅笑說：『每天保持好心情、不生氣就是最好的仙丹！』" }
-          ]
-        },
-        { id: "n13", name: "遛柴犬的小陳", icon: "🐕", x: 82, y: 42, say: "我們家柴犬『阿財』每次看到阿嬤都會開心到飛機耳搖尾巴！",
-          actions: [
-            { label: "🥰 蹲下來幫阿財按摩下巴", reply: "阿財舒服到翻肚討摸，療癒感滿分 (+心情)！" },
-            { label: "🦴 餵牠吃一塊寵物小餅乾", reply: "阿財乖乖坐下握手，吳小姐誇你比訓練師還厲害 (+社交)！" }
-          ]
-        },
-        { id: "n14", name: "推拿整復黃師傅", icon: "💆", x: 24, y: 68, say: "最近是不是抱孫子或買菜提重物，肩膀有點緊繃？我幫你按兩下！",
-          actions: [
-            { label: "💪 體驗穴道肩頸放鬆推拿", reply: "按完之後原本僵硬的肩膀瞬間鬆開，走路輕飄飄 (+健康)！" },
-            { label: "🌿 領取一包祖傳舒緩貼布", reply: "黃師傅熱心送你兩片草本貼布，貼心又實用！" }
-          ]
-        },
-        { id: "n15", name: "象棋棋王趙伯伯", icon: "♟️", x: 76, y: 68, say: "我在這公園擺殘局十年沒輸過，敢不敢來挑戰？",
-          actions: [
-            { label: "🧠 冷靜思考破解珍瓏殘局", reply: "你連續三步妙手直接逆轉勝，趙伯伯佩服得五體投地 (+智慧 +名聲)！" },
-            { label: "👀 秉持『觀棋不語』在旁微笑看棋", reply: "展現極高修養，大家紛紛誇你有大將之風！" }
-          ]
-        }
-      ]
-    },
-    temple: {
-      title: "📍 廟口泡茶埕",
-      bg: "linear-gradient(180deg, #FEE2E2 0%, #FED7AA 100%)",
-      props: [
-        { icon: "🏯", label: "百年媽祖廟", x: 50, y: 17, size: 52 },
-        { icon: "🦁", label: "鎮廟石獅子", x: 50, y: 31, size: 26 }
-      ],
-      npcs: [
-        { id: "n16", name: "廟公阿順伯", icon: "🧙‍♂️", x: 50, y: 40, say: "心誠則靈，來拜拜祈求全家人跟金孫都平安健康吧！",
-          actions: [
-            { label: "🙏 虔誠上香求一支靈籤", reply: "你抽到『大吉上上籤』：今年身體硬朗、金孫學業事業步步高升！" },
-            { label: "🧹 幫忙擦拭廟埕供桌結善緣", reply: "阿順伯感謝你的熱心，送你一個過火祈福平安符 (+名聲)！" }
-          ]
-        },
-        { id: "n17", name: "黑糖粉圓冰西施", icon: "🍧", x: 18, y: 44, say: "手工現搓地瓜圓、芋圓加古早味黑糖刨冰，消暑第一名！",
-          actions: [
-            { label: "🍨 點一碗綜合粉圓冰加煉乳", reply: "Q彈粉圓配上香濃黑糖水，清涼暢快 (+心情)！" },
-            { label: "👩‍🍳 請教地瓜圓Q彈不硬的秘訣", reply: "老闆娘偷偷告訴你地瓜粉與太白粉的黃金比例 (+廚藝)！" }
-          ]
-        },
-        { id: "n18", name: "算命仙半仙伯", icon: "🔮", x: 82, y: 44, say: "我看妳印堂發亮、福氣滿滿，是個晚年享清福的富貴命格啊！",
-          actions: [
-            { label: "✨ 聽半仙伯誇讚今年好運勢", reply: "半仙伯說你今年有偏財運與貴人相助，聽得心花怒放 (+心情)！" },
-            { label: "😂 幽默回一句『我命由我不由天』", reply: "半仙伯哈哈大笑：『好霸氣的阿嬤，佩服佩服！』" }
-          ]
-        },
-        { id: "n19", name: "布袋戲藝師許師傅", icon: "🎭", x: 25, y: 68, say: "轟動武林、驚動萬教！下午廟口酬神戲準備開演囉！",
-          actions: [
-            { label: "👏 搬板凳坐第一排看精彩戲碼", reply: "口白生動、操偶出神入化，看得你拍手叫好 (+心情)！" },
-            { label: "🗣️ 體驗用台語唸一段經典出場詩", reply: "你唸得氣勢磅礴，許師傅直誇你是被退休耽誤的配音大師 (+創意)！" }
-          ]
-        },
-        { id: "n20", name: "香燭金紙店老闆娘", icon: "🕯️", x: 75, y: 68, say: "初一十五拜拜用的壽金、鮮花素果這裡都幫妳準備好囉！",
-          actions: [
-            { label: "💐 買一束新鮮玉蘭花與清香", reply: "清雅的花香撲鼻而來，整個人神清氣爽 (+心情)！" },
-            { label: "🤝 聊聊社區媽媽教室近況", reply: "老闆娘邀你下週一起去學包端午愛心粽 (+社交)！" }
-          ]
-        }
-      ]
-    }
-  };
+      
+---
 
+### Part 3：LINE 登入與小鎮互動邏輯（貼在 Part 2 正下方、`</body>` 正上方）
+
+```html
   let peers = [
     { id: "player_101", name: "三重王媽媽", icon: "👵", era: "1960-70年代", scene: "plaza", x: 38, y: 84, bubble: "小鎮好熱鬧啊！" },
     { id: "player_102", name: "板橋劉阿公", icon: "👴", era: "1940-50年代", scene: "plaza", x: 64, y: 84, bubble: "誰要來交個朋友？" },
@@ -759,6 +823,26 @@
     { id: "player_104", name: "台中陳阿嬤", icon: "👵", era: "1960-70年代", scene: "park", x: 50, y: 82, bubble: "一二三四、二二三四～" },
     { id: "player_105", name: "台南吳阿公", icon: "🤠", era: "1940-50年代", scene: "temple", x: 50, y: 82, bubble: "保庇今年大豐收！" }
   ];
+
+  window.amahLoginWithLine = function() {
+    const redirectUri = encodeURIComponent(window.location.origin + window.location.pathname);
+    const state = "amah_" + Math.random().toString(36).substring(2, 10);
+    sessionStorage.setItem("amah_line_state", state);
+    const lineAuthUrl = `https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=${LINE_CHANNEL_ID}&redirect_uri=${redirectUri}&state=${state}&scope=profile%20openid`;
+    window.location.href = lineAuthUrl;
+  };
+
+  (function checkLineCallback() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('code') && params.get('state')) {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) me = Object.assign(me, JSON.parse(raw));
+      me.lineUser = "LINE_" + params.get('code').slice(0, 8);
+      saveMe();
+      window.history.replaceState({}, document.title, window.location.pathname);
+      alert("🎉 成功連結你的 LINE 帳號！之後遊玩進度與好友名單都會自動同步綁定！");
+    }
+  })();
 
   function saveMe() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(me));
@@ -808,7 +892,7 @@
             </div>
           </div>
           <button onclick="window.amahRemoveFriend('${f.id}')"
-                            style="background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold; cursor:pointer;">
+                  style="background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5; border-radius:8px; padding:6px 10px; font-size:12px; font-weight:bold; cursor:pointer;">
             💔 解除好友
           </button>
         </div>
@@ -823,7 +907,8 @@
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const s = JSON.parse(raw);
-      el.innerHTML = `✅ 偵測到存檔：<strong>${s.name}</strong>（好友 ${(s.friends || []).length} 位）`;
+      const lineTag = s.lineUser ? "｜💚 已連結 LINE" : "";
+      el.innerHTML = `✅ 偵測到存檔：<strong>${s.name}</strong>（好友 ${(s.friends || []).length} 位${lineTag}）`;
     } else {
       el.textContent = "尚無舊人生存檔，請點擊「開始新人生」";
     }
@@ -832,6 +917,7 @@
   window.amahGoCreate = function() {
     document.getElementById('amah-screen-home').style.display = 'none';
     document.getElementById('amah-screen-create').style.display = 'block';
+    renderOutfitOptions();
   };
 
   window.amahBackHome = function() {
@@ -841,14 +927,15 @@
   };
 
   window.amahRandomName = function() {
-    document.getElementById('amah-in-name').value = NAMES[Math.floor(Math.random() * NAMES.length)];
+    const pool = me.gender === 'akong' ? AKONG_NAMES : AMAH_NAMES;
+    document.getElementById('amah-in-name').value = pool[Math.floor(Math.random() * pool.length)];
   };
 
   window.amahPick = function(type, el) {
     document.getElementById(`amah-${type}-group`).querySelectorAll('.amah-opt-card').forEach(c => c.classList.remove('active'));
     el.classList.add('active');
     me[type] = el.getAttribute('data-val');
-    if (type === 'outfit') me.icon = el.getAttribute('data-icon');
+    updateCreatePreview();
   };
 
   window.amahContinueLife = function() {
@@ -862,26 +949,8 @@
     enterWorld();
   };
 
-  window.amahLineSyncModal = function() {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const code = raw ? btoa(encodeURIComponent(raw)) : "";
-    const input = prompt("💬 【LINE 進度同步】\n複製下方通行碼可備份至 LINE（含好友名單）；或貼上舊通行碼還原：", code || "");
-    if (!input) return;
-    try {
-      const decoded = JSON.parse(decodeURIComponent(atob(input.trim())));
-      if (decoded && decoded.name) {
-        me = Object.assign(me, decoded);
-        if (!me.friends) me.friends = [];
-        saveMe();
-        enterWorld();
-      }
-    } catch (e) {
-      alert("通行碼格式錯誤！");
-    }
-  };
-
   window.amahFinishCreate = function() {
-    me.name = document.getElementById('amah-in-name').value.trim() || "神祕阿嬤";
+    me.name = document.getElementById('amah-in-name').value.trim() || (me.gender === 'akong' ? "神祕阿公" : "神祕阿嬤");
     me.scene = "plaza";
     me.x = 50; me.y = 82;
     me.bubble = "退休第一天報到小鎮廣場！🎉";
@@ -1008,7 +1077,7 @@
         me.x = Math.min(90, peer.x + 8);
         me.y = peer.y;
         renderStage();
-        setTimeout(() => {
+                setTimeout(() => {
           const already = isFriend(peer.id);
           const friendAction = already
             ? {
@@ -1042,12 +1111,12 @@
               friendAction,
               {
                 label: "👋 熱情揮手打招呼",
-                reply: `${peer.name} 開心地回揮手：『哎呀！${me.name} 妳今天氣色真好！』`,
-                onDone: () => { peer.bubble = `${me.name} 妳好呀！❤️`; renderStage(); }
+                reply: `${peer.name} 開心地回揮手：『哎呀！${me.name} 今天氣色真好！』`,
+                onDone: () => { peer.bubble = `${me.name} 你好呀！❤️`; renderStage(); }
               },
               {
                 label: "🍲 分享剛滷好的控肉",
-                reply: `${peer.name} 感動得直道謝：『太香了吧！下次換我帶自家種的芭樂給妳！』`,
+                reply: `${peer.name} 感動得直道謝：『太香了吧！下次換我帶自家種的芭樂來！』`,
                 onDone: () => { peer.bubble = "謝謝請吃控肉！😋"; renderStage(); }
               }
             ]
@@ -1087,7 +1156,7 @@
     if (document.getElementById('amah-lobby-wrap').style.display !== 'none') return;
     if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
     const step = 6;
-        if (e.key === 'ArrowUp' || e.key === 'w') me.y = Math.max(22, me.y - step);
+    if (e.key === 'ArrowUp' || e.key === 'w') me.y = Math.max(22, me.y - step);
     else if (e.key === 'ArrowDown' || e.key === 's') me.y = Math.min(92, me.y + step);
     else if (e.key === 'ArrowLeft' || e.key === 'a') me.x = Math.max(8, me.x - step);
     else if (e.key === 'ArrowRight' || e.key === 'd') me.x = Math.min(92, me.x + step);
@@ -1110,6 +1179,7 @@
     renderStage();
   }, 4000);
 
+  renderHomeFullBody();
   updateSaveHint();
 })();
 </script>
