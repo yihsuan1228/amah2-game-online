@@ -1809,6 +1809,44 @@ body:has(#talk-wrap:not([hidden])) #rotate-tip,body:has(#talk-wrap:not([hidden])
  .talk-duo .duo-fig.npc img{object-fit:cover!important;object-position:center 18%!important}
  .talk-duo .duo-sub{bottom:8px!important}
 }
+
+/* ===== 開場修復：影片 poster 先顯示、直式一屏不裁切、無宣傳影片入口 ===== */
+.promo-link,.cine-promo{display:none!important}
+#cine.tri-cine .sc-fallback{opacity:1!important;filter:brightness(1.10) saturate(1.22) contrast(1.02)!important;transform:none!important;object-fit:cover;object-position:center 38%;z-index:0}
+#cine.tri-cine .sc-video{opacity:0!important;z-index:1;transition:opacity .6s ease}
+#cine.tri-cine .sc-video.on.live{opacity:1!important}
+#cine.video-failed .sc-video{display:none!important}
+#cine.tri-cine .cine-sub{opacity:1!important;color:#102a33!important;background:rgba(255,255,255,.98)!important;border:3px solid #ffc531!important;text-shadow:none!important;font-weight:900}
+#cine.tri-cine .cine-sub.swap{opacity:1!important;transform:translateX(-50%)!important}
+#cine.tri-cine.phase5 .cine-sub{visibility:hidden}
+#cine.tri-cine .cine-top{left:max(14px,var(--safe-l,0px));right:max(14px,var(--safe-r,0px));top:calc(12px + var(--safe-t,0px));justify-content:space-between}
+#cine.tri-cine .cine-skip{flex:0 0 auto;white-space:nowrap}
+@media(orientation:portrait) and (max-width:820px){
+  #cine.tri-cine{position:fixed!important;inset:0!important;height:100dvh!important;height:var(--app-h,100dvh)!important;max-height:100dvh;min-height:0!important;display:flex!important;flex-direction:column;gap:10px;padding:calc(10px + var(--safe-t,0px)) max(14px,var(--safe-r,0px)) calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) max(14px,var(--safe-l,0px));overflow:hidden}
+  #cine.tri-cine .cine-top{position:static!important;order:0;flex:0 0 auto;width:100%;align-items:center}
+  #cine.tri-cine .cine-sound{width:54px;height:54px;min-height:54px;flex:0 0 54px;border-radius:50%;font-size:22px;padding:0}
+  #cine.tri-cine .cine-skip{min-height:54px;padding:10px 26px;font-size:20px!important}
+  #cine.tri-cine .sc-stage{position:relative!important;order:1;flex:1 1 auto;min-height:120px;width:100%;height:auto!important;aspect-ratio:auto!important;top:auto!important;left:auto!important;right:auto!important;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(35,105,120,.28)}
+  #cine.tri-cine .sc-video,#cine.tri-cine .sc-fallback{object-fit:cover!important;object-position:center 38%!important}
+  #cine.tri-cine .sc-bubble{font-size:18px!important;max-width:72vw}
+  #cine.tri-cine .cine-sub{position:static!important;order:2;flex:0 0 auto;transform:none!important;width:100%!important;min-height:58px;display:grid;place-items:center;margin:0;padding:10px 16px!important;border-radius:20px;font-size:clamp(20px,5.4vw,24px)!important;line-height:1.4!important}
+  #cine.tri-cine .cine-sub.swap{transform:none!important}
+  #cine.tri-cine .sc-copy{position:static!important;order:3;flex:0 0 auto;transform:none!important;opacity:1!important;pointer-events:auto!important;width:100%!important;margin:0;color:#173f4a;text-align:center}
+  #cine.tri-cine .sc-copy h1{font-size:clamp(36px,10.5vw,50px)!important;line-height:1.15;margin:0!important;white-space:nowrap}
+  #cine.tri-cine .sc-copy .slogan{font-size:clamp(19px,5.2vw,23px)!important;line-height:1.35;margin-top:4px!important;white-space:nowrap}
+  #cine.tri-cine .warm-line{font-size:clamp(20px,5.4vw,24px)!important;line-height:1.35;margin-top:4px!important;color:#31545c}
+  #cine.tri-cine .cine-start{display:block!important;width:min(430px,100%)!important;min-height:64px!important;margin:12px auto 0!important;padding:13px 24px!important;font-size:clamp(27px,7vw,32px)!important;position:static!important;transform:none!important}
+  #cine.tri-cine .sc-tap{display:none!important}
+  #cine.tri-cine .cine-prog{position:absolute;left:0;bottom:0}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #cine.tri-cine .sc-copy{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  #cine.tri-cine .sc-copy h1{font-size:clamp(34px,8vh,48px)!important}
+  #cine.tri-cine .sc-copy .slogan{font-size:18px!important;margin-top:2px}
+  #cine.tri-cine .warm-line{font-size:19px!important;margin-top:2px}
+  #cine.tri-cine .cine-start{min-height:56px!important;padding:10px 30px!important;font-size:25px!important;margin-top:8px!important}
+  #cine.tri-cine .cine-sub{font-size:19px!important;padding:8px 18px!important}
+}
 </style>
 </head>
 <body>
@@ -2768,7 +2806,7 @@ function renderCinematic(){
     '<button class="cine-skip" onclick="skipCinematic()">跳過 ›</button></div>'+
     '<div class="cine-copy"><div class="brand">新甲子 AFTER 60+｜跨世代互動品牌</div><h1>阿嬤的第二人生</h1>'+
     '<div class="slogan">讓年輕人瞭解阿公、阿嬤的生活</div>'+
-    '<button class="cine-start" onclick="skipCinematic()">▶ 開始新人生</button><br><button class="promo-link" onclick="openPromo()">▶ 看宣傳影片</button></div>'+
+    '<button class="cine-start" onclick="skipCinematic()">▶ 開始新人生</button></div>'+
     '<div class="cine-sub" id="cine-sub">清晨五點半，新甲子老街醒了。</div>'+
     '<div class="cine-prog" id="cine-prog" style="width:8%"></div></div>');
   cineSoundBtn();
@@ -9305,16 +9343,15 @@ renderCinematic=function(){
   show('<div id="cine" class="scene-cine video-cine tri-cine phase0" aria-label="開場：清晨老街，大家一起過日子">'+
    '<div class="sc-stage" id="sc-stage" title="點一下看下一幕">'+
    '<div class="sc-video-wrap">'+
-   '<img class="sc-fallback" src="'+IMG.castFinal+'" alt="秀英、文雄、阿珠姨、阿土伯、阿傑與小安站在新甲子老街早安早餐店前">'+
+   '<img class="sc-fallback" id="sc-poster" src="'+clips[0].poster+'" alt="清晨早安早餐店，阿珠姨遞蛋餅給秀英阿嬤，阿土伯倒茶招呼大家" onerror="this.onerror=null;this.src=\''+IMG.castFinal+'\'">'+
    clips.map(function(c,i){
-     return '<video class="sc-video'+(i===0?" on":"")+'" id="sc-video-'+i+'" muted playsinline preload="'+(i===0?"auto":"metadata")+'" poster="'+c.poster+'" aria-label="開場影片：'+esc(c.label)+'">'+
-     '<source src="'+c.src+'" type="video/mp4"></video>';
+     return '<video class="sc-video'+(i===0?" on":"")+'" id="sc-video-'+i+'" src="'+c.src+'" '+(i===0?'autoplay ':'')+'muted playsinline webkit-playsinline preload="'+(i===0?"auto":"metadata")+'" poster="'+c.poster+'" aria-label="開場影片：'+esc(c.label)+'"></video>';
    }).join("")+
    '</div>'+
    '<div class="sc-shade"></div>'+
    '<div class="sc-bubble" id="sc-bubble"></div>'+
    '</div>'+
-   '<div class="cine-top"><button class="cine-sound" onclick="toggleCineSound()" aria-label="開啟清晨聲音" aria-pressed="false" title="開啟清晨聲音">🔈</button><button class="promo-link cine-promo" onclick="openPromo()">▶ 看宣傳影片</button>'+
+   '<div class="cine-top"><button class="cine-sound" onclick="toggleCineSound()" aria-label="開啟清晨聲音" aria-pressed="false" title="開啟清晨聲音">🔈</button>'+
    '<button class="cine-skip" onclick="skipCinematic()">跳過 ›</button></div>'+
    '<div class="cine-sub" id="cine-sub">'+esc(clips[0].cues[0].sub)+'</div>'+
    '<div class="sc-tap" id="sc-tap">點畫面看下一幕 ›</div>'+
@@ -9337,8 +9374,7 @@ renderCinematic=function(){
   }
   function setSub(txt){
     var sub=$("cine-sub");if(!sub||sub.textContent===txt)return;
-    sub.classList.add("swap");
-    setTimeout(function(){sub.textContent=txt;sub.classList.remove("swap");},380);
+    sub.classList.remove("swap");sub.textContent=txt;
   }
   function showTitle(){
     var el=$("cine");if(!el||finished)return;
@@ -9368,12 +9404,13 @@ renderCinematic=function(){
       if(j!==i){try{v.pause();}catch(e){}}
     });
     el.className="scene-cine video-cine tri-cine phase"+i+(finished?" phase5":"")+(el.classList.contains("video-failed")?" video-failed":"");
+    var poster=$("sc-poster");if(poster&&poster.getAttribute("src")!==clips[i].poster)poster.src=clips[i].poster;
     setBubble(null);setSub(clips[i].cues[0].sub);
     var v=vids[i];CINE.video=v;
     if(v){
-      v.muted=true;v.playbackRate=RATE;
+      v.muted=true;v.defaultMuted=true;v.playbackRate=RATE;
       try{v.currentTime=0;}catch(e){}
-      if(!reduced){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+      if(!reduced){var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(function(){if(cur===i&&v.paused){var p2=v.play();if(p2&&p2.catch)p2.catch(function(){});}},700);});}
     }
     if(CINE.sound&&S.sound&&clips[i].snd)clips[i].snd();
     if(rafId)cancelAnimationFrame(rafId);
@@ -9387,10 +9424,18 @@ renderCinematic=function(){
   }
   vids.forEach(function(v,i){
     if(!v)return;
+    v.addEventListener("playing",function(){v.classList.add("live");});
+    v.addEventListener("canplay",function(){v.classList.add("live");});
     v.addEventListener("ended",function(){if(i===cur)nextClip();});
     v.addEventListener("error",function(){
+      var poster=$("sc-poster");if(poster)poster.src=IMG.castFinal;
       var el=$("cine");if(el)el.classList.add("video-failed");showTitle();
     },true);
+  });
+  var cineEl=$("cine");
+  if(cineEl)cineEl.addEventListener("pointerdown",function(){
+    var v=vids[cur];
+    if(v&&v.paused&&!reduced&&!finished){var p=v.play();if(p&&p.catch)p.catch(function(){});}
   });
   var stage=$("sc-stage");
   if(stage)stage.addEventListener("click",function(){
