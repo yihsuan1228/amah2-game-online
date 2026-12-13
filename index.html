@@ -1937,6 +1937,47 @@ body:has(#talk-wrap:not([hidden])) #continue-fab,body:has(#life-wrap:not([hidden
   #cine.tri-cine .cine-start{position:relative;z-index:9}
 }
 @media(prefers-reduced-motion:reduce){.role-photo img,.sc-duo-fig img{animation:none!important}}
+
+/* ===== 縣市地圖入口 + 隨機縣市老街 ===== */
+.county-wrap{background:linear-gradient(180deg,#fff8e7,#ffe9bf);border:3px solid rgba(255,217,122,.8);border-radius:24px;box-shadow:var(--shadow);padding:20px 18px 22px;color:#26312e;position:relative;overflow:hidden}
+.county-back{position:absolute;top:14px;left:14px;border:0;background:transparent;color:#8a6a3b;font-weight:900;font-size:15px;padding:8px 6px;cursor:pointer}
+.county-title{text-align:center;font-size:clamp(34px,7vw,48px);font-weight:900;letter-spacing:.05em;color:#26312e;margin-top:6px}
+.county-sub{text-align:center;font-size:clamp(17px,3.6vw,21px);font-weight:800;color:#b2341e;margin:8px 0 16px}
+.county-main{display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:18px;align-items:start}
+.county-map svg{width:100%;height:auto;display:block;border-radius:18px;box-shadow:inset 0 0 0 2px rgba(20,125,116,.25)}
+.county-pin{cursor:pointer}
+.county-pin circle.core{fill:#b9c4bd;stroke:#fff;stroke-width:1.6}
+.county-pin.on circle.core{fill:#1d7d4f;stroke:#fff;stroke-width:2}
+.county-pin.on circle.ring{fill:none;stroke:#d84f33;stroke-width:2.4;opacity:.75;transform-origin:center;transform-box:fill-box;animation:countyPulse 1.6s ease-out infinite}
+@keyframes countyPulse{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.county-legend{display:flex;gap:18px;align-items:center;font-weight:900;font-size:16px;margin:2px 0 10px;color:#4a3a2c}
+.county-legend .dot-on,.county-legend .dot-off{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:-1px}
+.county-legend .dot-on{background:#1d7d4f}.county-legend .dot-off{background:#b9c4bd}
+.county-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.county-chip{border:2px solid #e5d3ae;background:#fffdf6;color:#8b8574;border-radius:13px;padding:11px 4px;font-size:16.5px;font-weight:900;cursor:pointer;min-height:48px}
+.county-chip.on{background:linear-gradient(180deg,#2ea36b,#1d7d4f);border-color:#17663f;color:#fff;box-shadow:0 4px 0 #14532f}
+.county-chip.sel{outline:3px solid #f2b63c;outline-offset:1px;color:#26312e}
+.county-chip.shake{animation:countyShake .4s ease}
+@keyframes countyShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.county-info{margin-top:14px;background:#fffdf6;border:2px dashed #e8c97a;border-radius:14px;padding:13px 16px;font-size:18px;font-weight:900;color:#26312e;line-height:1.5}
+.county-info small{display:block;font-size:14.5px;font-weight:800;color:#b2341e;margin-top:2px}
+.county-go{margin-top:18px}
+@media(max-width:640px){
+  .county-main{grid-template-columns:1fr;gap:12px}
+  .county-map{max-width:205px;margin:0 auto;width:100%}
+  .county-chips{grid-template-columns:repeat(4,1fr)}
+  .county-chip{font-size:15px;padding:10px 1px}
+  .county-info{font-size:16.5px;text-align:center}
+  .county-legend{justify-content:center}
+}
+.county-banner{margin-top:14px;background:linear-gradient(90deg,#ffd97a,#ffb65c);border:2px solid #e8a33c;border-radius:16px;padding:13px 16px;color:#4a2c00;font-size:clamp(18px,3.8vw,22px);font-weight:900;line-height:1.45;animation:countyPop .45s ease}
+.county-banner small{display:block;font-size:14.5px;font-weight:800;color:#7a4a00;margin-top:2px}
+@keyframes countyPop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+.county-sign{position:absolute;z-index:10;writing-mode:vertical-rl;letter-spacing:.28em;font-weight:900;font-size:17px;line-height:1.15;color:#fff7e6;padding:13px 7px;border-radius:10px;border:2px solid #ffd97a;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.county-sign.cs-l{left:10px;top:56px;background:#c8432b;transform:rotate(-2deg)}
+.county-sign.cs-r{right:66px;top:56px;background:#147d74;transform:rotate(2deg)}
+@media(orientation:landscape) and (max-height:520px){.county-sign{font-size:14px;padding:9px 5px}.county-sign.cs-l{top:14px}.county-sign.cs-r{top:14px}}
+@media(prefers-reduced-motion:reduce){.county-pin.on circle.ring,.county-chip.shake,.county-banner{animation:none}}
 </style>
 </head>
 <body>
@@ -8313,11 +8354,11 @@ function saveData(){
     week:{day:W.day},story:{ch:ST.ch,score:ST.score}};
 }
 function saveGame(silent){
-  if(S.screen==="cine"||S.screen==="title")return;
+  if(S.screen==="cine"||S.screen==="title"||S.screen==="county")return;
   try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData()));if(!silent){sndTaskDone();toast("存好了，下次打開可以繼續");}}catch(e){if(!silent)toast("這個瀏覽器不能存檔，先把這一局玩完"); }
 }
 function queueSave(){
-  if(S.screen==="cine"||S.screen==="title")return;
+  if(S.screen==="cine"||S.screen==="title"||S.screen==="county")return;
   clearTimeout(_saveT);_saveT=setTimeout(function(){saveGame(true);},700);
 }
 function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||"null");}catch(e){return null;}}
@@ -8916,7 +8957,7 @@ function streetTick(){
     var talking=STREET.talkId===a.id;
     if(a.role==="griddle"){
       el.classList.toggle("wave",talking);
-      if(STREET.queueT%46===0&&!talking)stSay(a,"蛋餅好了！呷飽未？",3000);
+      if(STREET.queueT%46===0&&!talking)stSay(a,countyFood()+"好了！呷飽未？",3000);
       if(STREET.queueT%46===23&&S.sound&&AUDIO.unlocked)sndSizzle(.7);
       a.x=15;el.style.left=a.x+"%";
     }else if(a.role==="queue"){
@@ -8932,7 +8973,7 @@ function streetTick(){
         el.classList.remove("walking");el.classList.add("face-l");
         a.x+=(slotX-a.x)*.12;
         if(a.slot===0&&STREET.queueT%64===0&&!talking){
-          stSay(a,a.id==="young"?"老闆，一份蛋餅加奶茶！":"我也要一份，慢慢來就好",3400);
+          stSay(a,a.id==="young"?"老闆，一份"+countyFood()+"！":"我也要一份，慢慢來就好",3400);
           if(S.sound&&AUDIO.unlocked){sndOrder();}
         }
         if(a.slot===0&&STREET.queueT%64===34&&!talking){
@@ -9568,6 +9609,147 @@ renderCinematic=function(){
 })();
 
 
+
+/* ===== 縣市地圖入口：新竹可玩、其他敬請期待；進老街隨機抽縣市換招牌/地名/食物，玩法一樣 ===== */
+var COUNTIES=[
+ {name:"基隆市",street:"廟口夜市",food:"營養三明治",sign:"基隆廟口",place:"奠濟宮",x:132,y:30},
+ {name:"台北市",street:"大稻埕迪化街",food:"滷肉飯",sign:"迪化街",place:"霞海城隍廟",x:116,y:38},
+ {name:"新北市",street:"淡水老街",food:"阿給",sign:"淡水老街",place:"福佑宮",x:102,y:46},
+ {name:"桃園市",street:"大溪老街",food:"豆干",sign:"大溪老街",place:"普濟堂",x:92,y:58},
+ {name:"新竹市",street:"新甲子老街",food:"米粉貢丸",sign:"新甲子老街",place:"城隍廟",x:84,y:74,on:true},
+ {name:"新竹縣",street:"北埔老街",food:"擂茶",sign:"北埔老街",place:"慈天宮",x:96,y:80,on:true},
+ {name:"苗栗縣",street:"南庄老街",food:"桂花釀湯圓",sign:"南庄老街",place:"永昌宮",x:76,y:94},
+ {name:"台中市",street:"第二市場",food:"太陽餅",sign:"第二市場",place:"萬春宮",x:72,y:116},
+ {name:"彰化縣",street:"鹿港老街",food:"肉包",sign:"鹿港老街",place:"天后宮",x:64,y:134},
+ {name:"南投縣",street:"集集老街",food:"香蕉蛋捲",sign:"集集老街",place:"集集車站",x:92,y:138},
+ {name:"雲林縣",street:"北港老街",food:"鴨肉飯",sign:"北港老街",place:"朝天宮",x:62,y:154},
+ {name:"嘉義市",street:"文化路夜市",food:"火雞肉飯",sign:"文化路",place:"城隍廟",x:66,y:168},
+ {name:"嘉義縣",street:"奮起湖老街",food:"鐵路便當",sign:"奮起湖老街",place:"奮起湖車站",x:82,y:170},
+ {name:"台南市",street:"國華街",food:"牛肉湯",sign:"國華街",place:"水仙宮",x:72,y:190},
+ {name:"高雄市",street:"旗山老街",food:"香蕉蛋糕",sign:"旗山老街",place:"天后宮",x:80,y:212},
+ {name:"屏東縣",street:"恆春老街",food:"綠豆蒜",sign:"恆春老街",place:"恆春古城",x:88,y:230},
+ {name:"宜蘭縣",street:"頭城老街",food:"卜肉",sign:"頭城老街",place:"慶元宮",x:132,y:62},
+ {name:"花蓮縣",street:"東大門夜市",food:"扁食",sign:"東大門夜市",place:"港天宮",x:132,y:118},
+ {name:"台東縣",street:"鐵花村",food:"米苔目",sign:"鐵花村",place:"天后宮",x:116,y:178},
+ {name:"澎湖縣",street:"中央老街",food:"仙人掌冰",sign:"中央老街",place:"天后宮",x:28,y:150},
+ {name:"金門縣",street:"模範街",food:"廣東粥",sign:"模範街",place:"浯島城隍廟",x:18,y:96},
+ {name:"連江縣",street:"芹壁聚落",food:"老酒麵線",sign:"芹壁聚落",place:"芹壁村",x:24,y:40}
+];
+var COUNTY_NEXT="hub",COUNTY_PICK=4;
+function countyFood(){return (S.county&&S.county.food)||"蛋餅";}
+function renderCountyMap(mode){
+  S.screen="county";COUNTY_NEXT=mode||"hub";COUNTY_PICK=4;if(window.stopSim)stopSim();
+  var pins=COUNTIES.map(function(c,i){
+    return '<g class="county-pin'+(c.on?" on":"")+'" onclick="countyTap('+i+')" role="button" aria-label="'+c.name+(c.on?"，現在可玩":"，敬請期待")+'"><title>'+c.name+'</title>'+
+      (c.on?'<circle class="ring" cx="'+c.x+'" cy="'+c.y+'" r="9"></circle>':"")+
+      '<circle class="core" cx="'+c.x+'" cy="'+c.y+'" r="'+(c.on?7:4.5)+'"></circle></g>';
+  }).join("");
+  var chips=COUNTIES.map(function(c,i){
+    return '<button type="button" class="county-chip'+(c.on?" on":"")+'" data-county="'+i+'" onclick="countyTap('+i+')" aria-label="'+c.name+(c.on?"，現在可玩":"，敬請期待")+'">'+(/^(新竹|嘉義)/.test(c.name)?c.name:c.name.replace(/[市縣]$/,""))+(c.on?" ▶":"")+'</button>';
+  }).join("");
+  show('<div class="county-wrap">'+
+    '<button type="button" class="county-back" onclick="countyBack()">← '+(COUNTY_NEXT==="wake"?"選人物":"回老街")+'</button>'+
+    '<h2 class="county-title">全台老街地圖</h2>'+
+    '<p class="county-sub">新竹先開，其他敬請期待。</p>'+
+    '<div class="county-main">'+
+      '<div class="county-map"><svg viewBox="0 0 200 260" role="img" aria-label="台灣縣市地圖，新竹亮起來可以玩，其他縣市敬請期待">'+
+        '<defs><linearGradient id="countySea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9f2"/><stop offset="1" stop-color="#8fd3e8"/></linearGradient></defs>'+
+        '<rect x="0" y="0" width="200" height="260" fill="url(#countySea)"></rect>'+
+        '<circle cx="172" cy="34" r="15" fill="#ffd97a"></circle>'+
+        '<ellipse cx="34" cy="216" rx="20" ry="8" fill="rgba(255,255,255,.85)"></ellipse>'+
+        '<ellipse cx="168" cy="216" rx="24" ry="9" fill="rgba(255,255,255,.8)"></ellipse>'+
+        '<path d="M116 12 L140 28 L148 56 L152 92 L146 130 L134 166 L116 202 L98 234 L90 244 L82 228 L70 196 L56 162 L46 128 L46 96 L58 64 L78 38 L98 20 Z" fill="#bfe8c9" stroke="#5da873" stroke-width="3" stroke-linejoin="round"></path>'+
+        pins+
+        '<text x="84" y="62" text-anchor="middle" font-size="13" font-weight="900" fill="#b2341e">新竹可玩</text>'+
+      '</svg></div>'+
+      '<div class="county-side">'+
+        '<div class="county-legend"><span><span class="dot-on"></span>可玩</span><span><span class="dot-off"></span>敬請期待</span></div>'+
+        '<div class="county-chips">'+chips+'</div>'+
+        '<div class="county-info" id="county-info">新竹市・新甲子老街・米粉貢丸<small>現在可玩，按紅色大按鈕進老街</small></div>'+
+      '</div>'+
+    '</div>'+
+    '<button class="big-start county-go" id="county-go-btn" onclick="countyGo()">▶ 進新竹市老街<small>之後每次回老街，隨機抽縣市換招牌</small></button>'+
+    '</div>');
+}
+function countyTap(i){
+  var c=COUNTIES[i];if(!c)return;
+  document.querySelectorAll(".county-chip").forEach(function(el){el.classList.remove("sel","shake");});
+  var chip=document.querySelector('.county-chip[data-county="'+i+'"]');
+  if(chip)chip.classList.add("sel");
+  var info=$("county-info");
+  if(c.on){
+    COUNTY_PICK=i;
+    var goBtn=$("county-go-btn");
+    if(goBtn)goBtn.innerHTML="▶ 進"+esc(c.name)+"老街<small>之後每次回老街，隨機抽縣市換招牌</small>";
+    if(window.sndGood)sndGood();
+    if(info)info.innerHTML=esc(c.name)+"・"+esc(c.street)+"・"+esc(c.food)+"<small>現在可玩，按紅色大按鈕進老街</small>";
+    toast(c.name+"可玩，按紅色大按鈕進老街",2600);
+  }else{
+    if(window.sndClick)sndClick();
+    if(chip){void chip.offsetWidth;chip.classList.add("shake");}
+    if(info)info.innerHTML=esc(c.name)+"・"+esc(c.street)+"・"+esc(c.food)+"<small>敬請期待・合作洽談中，先在新竹玩</small>";
+    toast(c.name+"敬請期待・合作洽談中",2600);
+  }
+}
+function countyGo(){
+  if(window.sndBell)sndBell();if(window.startAmbient)startAmbient();
+  S.county=COUNTIES[COUNTY_PICK]||COUNTIES[4];S.countyRolled=false;S._countyKeep=true;
+  if(COUNTY_NEXT==="wake")renderWake();else renderHub();
+}
+function countyBack(){
+  if(window.sndClick)sndClick();
+  if(COUNTY_NEXT==="wake")renderTitle();
+  else{S._countyKeep=true;renderHub();}
+}
+/* 選完人物，先進縣市地圖入口，再醒來進老街 */
+beginOpening=function(){
+  readName();sndBell();startAmbient();
+  addMemory("🌅","退休第一天，"+S.name+"在鳥叫和電風扇聲裡醒來。");
+  renderCountyMap("wake");
+};
+/* 每次從外面進老街隨機抽縣市：招牌、地名、食物換掉，玩法一樣（第一次先回家鄉新竹） */
+function rollCounty(){
+  if(!S.county){S.county=COUNTIES[4];S.countyRolled=false;return;}
+  var pool=COUNTIES.filter(function(c){return c!==S.county;});
+  S.county=pool[Math.floor(Math.random()*pool.length)];
+  S.countyRolled=true;
+}
+function applyCountyFlavor(){
+  var c=S.county;if(!c)return;
+  var stage=$("street-live");if(!stage)return;
+  stage.setAttribute("aria-label",c.name+c.street+"，鄰居們走動聊天，點人物就可以互動");
+  var tag=stage.querySelector(".stage-tag");
+  if(tag)tag.textContent=c.name+"・"+c.street;
+  stage.querySelectorAll(".county-sign").forEach(function(el){el.remove();});
+  var signL=document.createElement("span");signL.className="county-sign cs-l";signL.textContent=c.sign;stage.appendChild(signL);
+  var signR=document.createElement("span");signR.className="county-sign cs-r";signR.textContent=c.place;stage.appendChild(signR);
+  var panel=document.querySelector("#app .panel");
+  if(panel&&!panel.querySelector(".county-banner")){
+    var banner=document.createElement("div");banner.className="county-banner";
+    banner.innerHTML=(S.countyRolled?"🎲 今天抽到 ":"今天在 ")+esc(c.name)+"・"+esc(c.street)+"，先吃"+esc(c.food)+
+      "<small>招牌、地名、食物換了，玩法一樣。點人物聊天，或按大按鈕。</small>";
+    panel.insertBefore(banner,panel.firstChild);
+  }
+  var hs=$("hud-sub");if(hs)hs.textContent=heroLabel()+"・在"+c.name+"老街過日子";
+  var cm=document.querySelector("#corner-map b");if(cm)cm.textContent=c.name+"・"+c.street;
+  var links=document.querySelector(".hub-links");
+  if(links&&!links.querySelector("[data-county-map]")){
+    var btn=document.createElement("button");btn.type="button";btn.textContent="縣市地圖";
+    btn.setAttribute("data-county-map","1");
+    btn.onclick=function(){renderCountyMap("hub");};
+    links.insertBefore(btn,links.children[1]||null);
+  }
+}
+var _renderHubCounty=renderHub;
+renderHub=function(){
+  var entering=S.screen!=="hub";
+  _renderHubCounty();
+  if(entering){
+    if(S._countyKeep)S._countyKeep=false;else rollCounty();
+  }
+  applyCountyFlavor();
+};
+
 /* ===== 轉橫提示：選完角色、進入遊戲畫面後才溫和提醒，不卡死 ===== */
 var ROTATE_HINT={dismissed:false,shown:false,started:false};
 function rotateHintEl(){
@@ -9583,7 +9765,7 @@ function rotateHintEl(){
   return d;
 }
 function maybeRotateHint(){
-  var inGame=ROTATE_HINT.started&&["cine","title","wake"].indexOf(S.screen)<0;
+  var inGame=ROTATE_HINT.started&&["cine","title","wake","county"].indexOf(S.screen)<0;
   var portrait=window.innerHeight>window.innerWidth;
   if(inGame&&portrait&&!ROTATE_HINT.dismissed){var _rh=rotateHintEl();_rh.classList.add("show");
     if(!ROTATE_HINT.shown){ROTATE_HINT.shown=true;setTimeout(function(){ROTATE_HINT.dismissed=true;var d=document.getElementById("rotate-tip");if(d)d.classList.remove("show");},7000);}}
