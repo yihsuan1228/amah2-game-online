@@ -2235,6 +2235,16 @@ body:has(#fp-wrap:not(.hidden)) #continue-fab{display:none!important}
 #fp-obj{background:rgba(18,26,23,.9)!important;border:0!important}
 #fp-stats{background:rgba(18,26,23,.85)!important;border:0!important}
 @media(prefers-reduced-motion:reduce){.modern-target .lab{animation:none!important}.st-npc,.st-player,.modern-player{transition:none!important}}
+/* 一技之長任務：字少、字大、明亮 */
+.craft-panel{background:#fff}
+.craft-panel h2{font-size:clamp(34px,7vw,54px);line-height:1.25;margin:8px 0 4px}
+.craft-place{font-size:21px;font-weight:900;color:#0f6a5c;margin:0 0 10px}
+.craft-task{font-size:24px;line-height:1.6;font-weight:700;margin:0 0 14px}
+.craft-pay{font-size:30px;font-weight:900;color:#b2341e;margin:16px 0 10px}
+.craft-pay small{font-size:15px;color:var(--muted);font-weight:700}
+.craft-panel .choice{font-size:23px!important;padding:20px!important;min-height:74px}
+.craft-warn{font-size:16.5px;font-weight:800;color:#7a4a1a;background:#ffe9b0;border-radius:12px;padding:10px 14px;margin:14px 0 0}
+.craft-fb{font-size:22px;line-height:1.65}
 </style>
 
 </head>
@@ -5352,6 +5362,89 @@ var CO_TASKS=[
   choices:coChoices("快閃店排起長隊，招牌賣光了。扣除成本後照約定分帳，你領到主廚那一份，還被邀下次再來。","生意很好，但成本沒先算清楚，分帳有點爭議。下次先寫好成本與分帳，會更順。")}
 ];
 var CO_IMG={cotable:IMG.coTable,copackage:IMG.coPackage,covideo:IMG.coVideo,coguide:IMG.coGuide,cohandmade:IMG.coHandmade,cotech:IMG.coTech,cocolive:IMG.coColive,cofarm:IMG.coFarmbox,comemory:IMG.coMemory,copopup:IMG.coPopup};
+/* ===== 一技之長：老一輩的 15 種手藝，進多元收入（接案）＋青銀共創（教年輕人），綜合進老街生活、一次一個機會 ===== */
+var CRAFTS=[
+ {id:"repair",title:"修鞋・修傘・修鐘錶",place:"老街騎樓・修理攤",who:"atu",scene:"street",pay:500,img:IMG.earnGig,
+  task:"鄰居拿來破鞋、壞傘和停走的鐘。",text:"鞋還能穿，傘還能撐，丟掉可惜。",
+  good:"一件一件修，先報價",fb:"鞋補好了、傘撐開了、鐘又走了。鄰居說：老手藝最可靠。",rush:"趕著修，鐘又停了。下次慢慢來。",
+  young:"拍照接單、回訊息",warn:"先收費保證接案，不轉帳・打 165。"},
+ {id:"wood",title:"木工・修理家具",place:"老街・木工坊",who:"aming",scene:"street",pay:800,img:IMG.coHandmade,
+  task:"搖晃的椅子、鬆掉的抽屜送來了。",text:"這張椅子坐三十年了，修好還能坐三十年。",
+  good:"先看木頭，再慢慢修",fb:"椅子穩了、抽屜順了。主人摸著木頭笑。",rush:"釘太快，木頭裂了一點。下次先看紋路。",
+  young:"量尺寸、拍修復前後",warn:"先收費保證接案，不轉帳・打 165。"},
+ {id:"electric",title:"水電維修",place:"鄰居家",who:"lizhang",scene:"home",pay:700,img:IMG.earnGig,
+  task:"水龍頭漏水、燈泡不亮，鄰居來敲門。",text:"小修小補找你，大工程找有證照的師傅。",
+  good:"先關水電，再檢查",fb:"漏水停了、燈亮了。鄰居直說謝謝。",rush:"沒先關水，噴了一身。下次先關再修。",
+  young:"遞工具、記維修紀錄",warn:"配電、高處不硬接，找有證照師傅。"},
+ {id:"tailor",title:"裁縫・改衣服",place:"市場邊・裁縫攤",who:"auntie",scene:"market",pay:500,img:IMG.earnGig,
+  task:"褲子太長、扣子掉了、拉鍊壞了。",text:"衣服改一改，又像新的一樣。",
+  good:"先量尺寸，再下針",fb:"褲腳剛好、扣子牢靠。客人馬上穿上試。",rush:"沒量就剪，短了一點。下次先量好。",
+  young:"量尺寸、拍照宣傳",warn:"先收費保證接案，不轉帳・打 165。"},
+ {id:"food",title:"傳統糕點・醃菜醬料",place:"早餐店旁・小攤",who:"azhu",scene:"market",pay:700,img:IMG.earnMarket,
+  task:"做蘿蔔糕、醃蘿蔔和辣椒醬來賣。",text:"古早味，客人最愛。標示寫清楚就好。",
+  good:"少量做，日期標清楚",fb:"糕點賣光，醃菜有人預訂。老味道有人記得。",rush:"做太多，賣不完浪費。下次少量做。",
+  young:"做包裝、接預購",warn:"食品標示：成分、日期寫清楚。"},
+ {id:"calligraphy",title:"書法・春聯・刻印章",place:"廟口・書法桌",who:"miaogong",scene:"temple",pay:600,img:IMG.earnTeacher,
+  task:"過年前，鄰居排隊要春聯和印章。",text:"你的字有福氣，大家都想貼。",
+  good:"一筆一劃，慢慢寫",fb:"春聯貼上門，印章刻好了。整條街有年味。",rush:"寫太快，字歪了。下次慢慢寫。",
+  young:"磨墨、晾乾、接單",warn:"先收費保證接案，不轉帳・打 165。"},
+ {id:"garden",title:"園藝・種菜・嫁接",place:"河濱・開心農場",who:"atu",scene:"river",pay:600,img:IMG.coFarmbox,
+  task:"幫鄰居種菜、嫁接果樹、整理花圃。",text:"這棵芭樂嫁接完，明年就結果。",
+  good:"看季節，慢慢嫁接",fb:"菜苗站穩了，果樹接好了。鄰居等著收成。",rush:"季節不對，接穗沒活。下次看時節。",
+  young:"記錄生長、拍教學影片",warn:"先收費保證接案，不轉帳・打 165。"},
+ {id:"herb",title:"中藥・推拿",place:"老街・中藥行",who:"lizhang",scene:"street",pay:700,img:IMG.earnCare,
+  task:"幫鄰居推拿放鬆，在中藥行整理藥材。",text:"推拿放鬆可以，抓藥開方要有資格。",
+  good:"先問哪裡不舒服，再推拿",fb:"肩膀鬆了，鄰居說好睡多了。",rush:"力道太重，鄰居喊痛。下次輕一點。",
+  young:"預約排班、提醒喝水",warn:"抓藥開方要有資格，不亂開藥。"},
+ {id:"opera",title:"傳統戲曲・布袋戲",place:"甲子宮廟口・戲台",who:"miaogong",scene:"temple",pay:800,img:IMG.coVideo,
+  task:"廟會演布袋戲，唱一段歌仔戲。",text:"戲台一開，整條街都回來了。",
+  good:"先練台詞，再上台",fb:"鑼鼓一響，小孩看得入迷。掌聲好大。",rush:"台詞忘了，台下笑成一團。下次先練。",
+  young:"顧音響、拍影片上傳",warn:"先收費保證接案，不轉帳・打 165。"},
+ {id:"fishbee",title:"釣魚・養蜂",place:"河濱・蜂箱旁",who:"aming",scene:"river",pay:600,img:IMG.coFarmbox,
+  task:"清晨釣魚，收蜂蜜來賣。",text:"魚要等，蜜要慢。急不得。",
+  good:"慢慢來，安全第一",fb:"釣到魚，蜂蜜裝瓶了。客人預訂下一批。",rush:"太急，魚跑了。下次慢慢等。",
+  young:"顧網店、包裝出貨",warn:"河邊小心，蜂箱戴好防護。"},
+ {id:"weave",title:"竹編・藤編・草編",place:"活動中心・手作桌",who:"auntie",scene:"center",pay:500,img:IMG.coHandmade,
+  task:"編竹籃、藤椅面和草帽。",text:"你編的籃子，裝菜最透氣。",
+  good:"一條一條，編緊實",fb:"竹籃完成了，馬上有人買走。",rush:"編太鬆，籃子歪了。下次編緊一點。",
+  young:"設計花色、開網店",warn:"先收費保證接案，不轉帳・打 165。"},
+ {id:"barber",title:"傳統理髮・挽面",place:"老街・理髮廳",who:"azhu",scene:"street",pay:500,img:IMG.earnCare,
+  task:"幫老鄰居理髮、挽面、修鬍子。",text:"剪完頭髮，人都精神了。",
+  good:"先問想要的樣子，再剪",fb:"頭髮清爽，臉也亮了。鄰居照鏡子笑。",rush:"剪太短，鄰居苦笑。下次先問清楚。",
+  young:"預約、拍照宣傳",warn:"工具消毒，慢慢來不刮傷。"},
+ {id:"templepaint",title:"廟宇彩繪・糊紙・燈籠",place:"甲子宮・廟埕",who:"miaogong",scene:"temple",pay:800,img:IMG.oldStreet,
+  task:"幫廟裡補彩繪，做燈籠迎廟會。",text:"顏色補上去，廟又亮起來了。",
+  good:"先描線，再上色",fb:"燈籠掛起來，廟埕亮了。大家都來拍照。",rush:"顏色塗出線外。下次先描線。",
+  young:"拍照記錄、幫忙掛燈",warn:"高處彩繪不爬高，交給專業。"},
+ {id:"machine",title:"農機・機車修理",place:"街尾・修理行",who:"taxi",scene:"street",pay:800,img:IMG.jobSausage,
+  task:"機車發不動，農機也要保養。",text:"車子顧好，出門才安心。",
+  good:"先檢查，再換零件",fb:"機車發動了，農機也順了。主人鬆一口氣。",rush:"沒檢查就換零件，多花錢。下次先查。",
+  young:"訂零件、記保養日期",warn:"煞車、電系不懂不硬修。"},
+ {id:"ceremony",title:"婚喪喜慶主持・擇日",place:"活動中心",who:"lizhang",scene:"center",pay:900,img:IMG.homeLiving,
+  task:"幫鄰居主持喜宴，挑好日子辦入厝。",text:"你講話穩重，大家都信任你。",
+  good:"先問清楚流程，再主持",fb:"喜宴熱鬧順利，好日子也挑好了。",rush:"流程沒問清，差點叫錯名字。下次先問。",
+  young:"顧流程表、放音樂",warn:"禮金帳目公開，不經手大筆錢。"}
+];
+EARN_TASKS=CRAFTS.map(function(c){
+  return {id:"craft-"+c.id,craft:true,title:c.title,place:c.place,who:c.who,scene:c.scene,pay:c.pay,
+   fit:"有一技之長、喜歡動手的人",income:"件計（做一件算一件）",effort:"自己排時間，累了就休息",
+   learn:"先報價、寫下來再做",task:c.task,text:c.text,warn:c.warn,
+   choices:[
+    {t:c.good,payMul:1,fb:c.fb,fx:{happy:12,social:10,energy:-5},mem:["🛠️",c.title+"，老手藝有人需要。"]},
+    {t:"趕快做完就好",payMul:0.6,fb:c.rush,fx:{happy:6,energy:-7}}]};
+}).concat(EARN_TASKS);
+CO_TASKS=CRAFTS.map(function(c){
+  return {id:"cocraft-"+c.id,craft:true,title:"教年輕人・"+c.title,place:c.place,who:"xiaoan",scene:c.scene,pay:c.pay+200,
+   fit:"願意教人、把手藝傳下去的人",income:"共創分潤",effort:"慢慢教，坐著也可以",
+   learn:"一步一步教，分潤先講好",elder:"你教手藝、把關品質",young:"年輕人"+c.young,
+   split:"分潤先寫清楚（劇情設定）",
+   task:"教年輕人"+c.title+"，一起接單、一起賺。",text:"我想跟你學這一手。你教我，我幫忙"+c.young+"，分潤先寫清楚。",
+   warn:c.warn,
+   choices:[
+    {t:"先講好分潤，再一起做",payMul:1,fb:c.fb+"年輕人也學會了，手藝傳下去了。",fx:{happy:14,social:14,energy:-5},mem:["🤝","教年輕人"+c.title+"，手藝傳下去。"]},
+    {t:"先做再說，分潤之後談",payMul:0.6,fb:"做得很好，但分錢時有點尷尬。下次先講清楚。",fx:{happy:6,social:8,energy:-6}}]};
+}).concat(CO_TASKS);
+CRAFTS.forEach(function(c){EARN_IMG["craft-"+c.id]=c.img;CO_IMG["cocraft-"+c.id]=c.img;});
 function coNext(){for(var i=0;i<CO_TASKS.length;i++){if(!EARN.coDone[CO_TASKS[i].id])return CO_TASKS[i];}return null;}
 function coDoneCount(){return CO_TASKS.filter(function(t){return EARN.coDone[t.id]}).length;}
 function earnNext(){for(var i=0;i<EARN_TASKS.length;i++){if(!EARN.done[EARN_TASKS[i].id])return EARN_TASKS[i];}return null;}
@@ -5376,8 +5469,8 @@ function renderEarnBoard(){
     '<div class="howto"><b>防詐提醒：</b>'+esc(next.warn)+'</div>'+
     '<button class="big-start" onclick="startEarnTask()">▶ 接這個任務<small>下一步：看任務內容，選一個做法</small></button>';
   }else{
-    main='<span class="quest">任務板・全部完成</span><h2>十種多元收入，你都試過了</h2>'+
-    '<p class="desc">經驗傳承、在地導覽、技能接案、手作市集、部分工時、照顧陪伴、聲音內容、空間活化、寵物植物照顧、社區合作社——第二人生賺錢，不只有創業和就業。累計領到 <b>NT$ '+EARN.total+'</b>（劇情設定）。</p>'+
+    main='<span class="quest">任務板・全部完成</span><h2>多元收入，你都試過了</h2>'+
+    '<p class="desc">修鞋木工、裁縫書法、園藝推拿、戲曲燈籠等 15 種一技之長，加上經驗傳承、導覽、接案、市集、部分工時、陪伴、聲音內容、空間活化、寵物植物照顧、社區合作社——第二人生賺錢，不只有創業和就業。累計領到 <b>NT$ '+EARN.total+'</b>（劇情設定）。</p>'+
     '<button class="big-start" onclick="EARN.done={};EARN.earned={};EARN.total=0;EARN.showAll=false;renderEarnBoard()">▶ 再走一次任務板<small>從第一個推薦任務重新開始</small></button>';
   }
   var coN=coNext(),coDone=coDoneCount();
@@ -5400,7 +5493,7 @@ function renderEarnBoard(){
     '<div class="howto"><b>防詐／權益提醒：</b>'+esc(coN.warn)+'</div>'+
     '<button class="big-start" onclick="startCoTask()">▶ 接這個共創任務<small>下一步：看任務內容，選一個做法</small></button>';
   }else{
-    coHTML+='<p class="desc">十種跨世代共創收入，你都試過了：共煮餐桌、老味道新包裝、教學影音、共創導覽、手作品牌、陪伴科技測試、共居互助、農產訂閱箱、家族記憶保存、青銀快閃店。累計領到 <b>NT$ '+EARN.coTotal+'</b>（劇情設定）。</p>'+
+    coHTML+='<p class="desc">跨世代共創收入，你都試過了：教年輕人 15 種一技之長，加上共煮餐桌、老味道新包裝、教學影音、共創導覽、手作品牌、陪伴科技測試、共居互助、農產訂閱箱、家族記憶保存、青銀快閃店。累計領到 <b>NT$ '+EARN.coTotal+'</b>（劇情設定）。</p>'+
     '<button class="big-start" onclick="EARN.coDone={};EARN.coEarned={};EARN.coTotal=0;EARN.coShowAll=false;renderEarnBoard()">▶ 再走一次共創任務板<small>從第一個推薦任務重新開始</small></button>';
   }
   coHTML+='<div class="progress-line"><span class="chip got">共創已完成 '+coDone+'／'+CO_TASKS.length+'</span><span class="chip">共創累計 NT$ '+EARN.coTotal+'</span><span class="chip">分潤寫清楚・帳目公開・不轉帳・打 165</span></div>'+
@@ -5422,8 +5515,29 @@ function startCoTask(){
   var t=coNext();if(!t){renderEarnBoard();return;}
   EARN.kind="co";EARN.current=t;EARN.fb=null;EARN.lastPay=0;sndClick();renderEarnTask();
 }
+/* 一技之長任務畫面：字少、字大、明亮，一次一個機會 */
+function renderCraftTask(t){
+  var co=EARN.kind==="co";
+  show(hudHTML(EARN.fb?"做完了，按大按鈕看下一個":"選一個做法就好")+
+    '<div class="stage-card"><div class="panel craft-panel">'+
+    '<span class="quest">'+(co?"青銀共創・教年輕人":"多元收入・一技之長")+'</span>'+
+    '<h2>'+esc(t.title)+'</h2>'+
+    '<p class="craft-place">'+esc(t.place)+'</p>'+
+    '<p class="craft-task">'+esc(t.task)+'</p>'+
+    dialogueHTML(t.who,t.text)+
+    (EARN.fb?'<div class="feedback craft-fb">'+esc(EARN.fb)+'</div>'+
+      '<p class="craft-pay">領到 NT$ '+EARN.lastPay+'</p>'+
+      '<button class="big-start" onclick="renderEarnBoard()">▶ 下一個機會<small>一次一個，慢慢來</small></button>'
+    :'<p class="craft-pay">做完領 NT$ '+t.pay+'<small>（劇情設定）</small></p>'+
+      '<div class="choices">'+t.choices.map(function(c,i){return '<button class="choice" onclick="earnChoice('+i+')">'+esc(c.t)+'</button>'}).join("")+'</div>'+
+      '<p class="craft-warn">防詐・安全：'+esc(t.warn)+'</p>')+
+    '<div class="next-row"><button class="btn ghost small" onclick="renderHub()">回老街</button></div>'+
+    '</div></div>');
+  var hs=$("hud-sub");if(hs)hs.textContent=t.title;
+}
 function renderEarnTask(){
   var t=EARN.current;if(!t){renderEarnBoard();return;}
+  if(t.craft){renderCraftTask(t);return;}
   show(hudHTML(EARN.fb?"看結果，按紅色大按鈕看下一個推薦":"選一個做法，完成小任務")+
     '<div class="stage-card"><div class="panel"><span class="quest">'+(EARN.kind==="co"?"跨世代共創收入":"第二人生多元收入・經驗有價，慢慢賺")+'・'+esc(t.income)+'</span><h2>'+esc(t.title)+'</h2>'+
     '<img class="banner-img" src="'+(EARN.kind==="co"?CO_IMG[t.id]:EARN_IMG[t.id])+'" alt="'+esc(t.title)+'的寫實圖片">'+
@@ -5449,7 +5563,7 @@ function earnChoice(i){
   if(pay>0){S.money+=pay;sndRegister();setTimeout(sndTaskDone,220);}else sndChoiceBad();
   if(c.fx)fx(c.fx);
   if(c.mem)addMemory(c.mem[0],c.mem[1]);
-  EARN.fb=c.fb+(pay>0?"（領到 NT$ "+pay+"，劇情設定）":"（這次沒領到錢，但守住錢包、學到一課）");
+  EARN.fb=c.fb+(t.craft?"":(pay>0?"（領到 NT$ "+pay+"，劇情設定）":"（這次沒領到錢，但守住錢包、學到一課）"));
   renderEarnTask();
 }
 
@@ -8658,8 +8772,8 @@ var ACHIEVEMENTS=[
  {name:"家庭課題畢業",desc:"完成退休家庭篇：偏心催婚、遺囑安養、黃昏戀",test:function(){return caseDoneCount('fam')>=FAMILY2_CASES.length;}},
  {name:"陪阿公走一段",desc:"完成阿公文雄專屬劇情",test:function(){return caseDoneCount('agong')>=AGONG_CASES.length;}},
  {name:"阮兜逐角落",desc:"探索阿公阿嬤的家全部物件",test:function(){return homeDoneCount()>=homeTotal();}},
- {name:"多元收入達人",desc:"完成第二人生多元收入 10 個任務",test:function(){return Object.keys(EARN.done).length>=EARN_TASKS.length;}},
- {name:"青銀共創全完成",desc:"完成跨世代共創收入 10 個任務",test:function(){return Object.keys(EARN.coDone).length>=CO_TASKS.length;}}
+ {name:"多元收入達人",desc:"完成第二人生多元收入全部任務（含 15 種一技之長）",test:function(){return Object.keys(EARN.done).length>=EARN_TASKS.length;}},
+ {name:"青銀共創全完成",desc:"完成跨世代共創收入全部任務（含教年輕人 15 種手藝）",test:function(){return Object.keys(EARN.coDone).length>=CO_TASKS.length;}}
 ];
 /* --- 揪家人一起玩：開一桌 / 邀請卡 / 通關小吃（不用房號） --- */
 var PATTERN_ITEMS=[
@@ -9381,8 +9495,8 @@ function nextScamIdx(){for(var i=0;i<SCAM_CASES.length;i++){if(!(S.scamDone&&S.s
 var OPPORTUNITIES=[
  {from:"💬 阿珠姨走過來",title:"早餐店缺人手，來幫我顧店",desc:"阿珠姨在煎台前忙不過來，邀{title}站到煎台後面幫忙。做餐、招呼客人、收錢，有班表和薪水，也會遇到客人嫌棄，慢慢學。",btn:"▶ 好，我去幫忙顧店",go:function(){renderJobSelect();}},
  {from:"📱 手機訊息・女兒阿玲",title:"媽／爸，退休後還習慣嗎？",desc:"阿玲傳訊息來，約你聊聊退休生活。子女相處、婆媳、慢性病、家庭課題，一次體驗一案，雙視角理解彼此。",btn:"▶ 回阿玲訊息，聊聊看",avail:function(){return nextCaseIdx("life")>=0;},go:function(){startCase("life",nextCaseIdx("life"));}},
- {from:"📌 公告欄・里長",title:"活動中心有一個適合你的任務",desc:"里長貼了公告：經驗有價，一次推薦一個任務。教做菜、導覽、陪伴、接案，慢慢賺，不用一次看十種。",btn:"▶ 去活動中心看看",avail:function(){return !!earnNext();},go:function(){startEarnTask();}},
- {from:"💬 小安跑來找你",title:"我們一起做，青銀共創",desc:"小安想跟你合作：你出手藝和經驗，她出設計和科技。一起做、一起分潤，帳目寫清楚。",btn:"▶ 好，我們一起做",avail:function(){return !!coNext();},go:function(){startCoTask();}},
+ {from:"📌 公告欄・里長",title:"一技之長，也能賺錢",desc:"修鞋、木工、裁縫、書法……老手藝一次出現一個機會，慢慢做。",btn:"▶ 去看看這個機會",avail:function(){return !!earnNext();},go:function(){startEarnTask();}},
+ {from:"💬 小安跑來找你",title:"教年輕人你的手藝",desc:"小安想跟你學：你教手藝，她幫忙接單和拍影片。一起做、一起分潤。",btn:"▶ 好，一起做",avail:function(){return !!coNext();},go:function(){startCoTask();}},
  {from:"💬 阿土伯廟口泡茶",title:"要不要自己開一間小店？",desc:"阿土伯說，你的手藝不能埋沒。抽一張人生卡，看看賣什麼，自己的店自己當老闆，客人嫌棄和經營問題都來，口碑慢慢做。",btn:"▶ 抽人生卡，開小店",go:function(){startShopSetup("創業");}},
  {from:"📱 手機訊息・里長提醒",title:"最近有新的詐騙招數",desc:"里長傳來提醒：AI假孫子、假銀行、港股投資、海外包裹……一次識破一種，記住不轉帳、先問家人、打 165。",btn:"▶ 練一次防詐",avail:function(){return nextScamIdx()>=0;},go:function(){startScam(nextScamIdx());}},
  {from:"💬 阿傑騎機車停下",title:"我教你用手機和聲聲記",desc:"阿傑停好機車，拿出手機一步一步教。年輕人學耐心，長輩學科技，這就是青銀共創。",btn:"▶ 好，慢慢教我",go:function(){renderCoStory();}},
