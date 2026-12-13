@@ -2245,6 +2245,8 @@ body:has(#fp-wrap:not(.hidden)) #continue-fab{display:none!important}
 .craft-panel .choice{font-size:23px!important;padding:20px!important;min-height:74px}
 .craft-warn{font-size:16.5px;font-weight:800;color:#7a4a1a;background:#ffe9b0;border-radius:12px;padding:10px 14px;margin:14px 0 0}
 .craft-fb{font-size:22px;line-height:1.65}
+.money-big{font-size:clamp(24px,5vw,32px);font-weight:900;color:#b2341e;line-height:1.5;margin:14px 0 6px}
+.money-big small{font-size:15px;color:var(--muted);font-weight:700}
 
 /* ===== 開場滿版動畫：廟口四位老人真的動＋秀英走動遞蛋餅，標題與按鈕都在畫面裡 ===== */
 .temple-wrap{position:fixed!important;inset:0;z-index:200;padding:0!important;gap:0!important;display:block!important;overflow:hidden;background:#dff2f7}
@@ -3230,11 +3232,11 @@ function dialogueHTML(who,text){
 /* ================= 標題與開局 ================= */
 var PATHS={
   biz:{label:"銀髮創業",img:IMG.pathBusiness,alt:"阿嬤在老街推開自己的不鏽鋼攤車，煎台冒著熱氣",
-    plain:"開自己的小店，自己當老闆。抽人生卡決定賣什麼，備料算成本，經營三天。會遇到客人嫌棄、設備故障、漲價下雨一大堆問題，也靠口碑與回頭客賺錢升級。",
+    plain:"開自己的小店，自己當老闆。25 種店隨機抽一種，備料算成本，經營三天，今日營收打烊結算。會遇到客人嫌棄、設備故障、漲價下雨一大堆問題，也靠口碑與回頭客賺錢升級。",
     fit:"適合：喜歡自己作主、想試試做生意的人。",
     start:"就這樣開始：開自己的小店",next:"下一步：抽人生卡，再選店名、位置和備料"},
   job:{label:"銀髮就業",img:IMG.cineAzhuShop,alt:"阿珠姨拉開早餐店鐵門，在煎台前煎蛋餅招呼客人",
-    plain:"到老街店家上班，有班表和固定薪水。10 種工作先推薦 3 種。會遇到老闆刁難、客人嫌棄，也學會溝通、記錄與求助，不用只能忍耐。",
+    plain:"到老街店家上班，有班表和固定薪水。25 種工作先推薦 3 種，2026 時薪 NT$ 196 起，每天做 2－4 小時。會遇到老闆刁難、客人嫌棄，也學會溝通、記錄與求助，不用只能忍耐。",
     fit:"適合：第一次玩、想先有人帶著做的人。",
     start:"就這樣開始：去老街店家上班",next:"下一步：先看 3 種推薦工作，再選一個"},
   life:{label:"其他第二人生",img:IMG.pathLife,alt:"阿嬤在廟口榕樹下教年輕人做菜，阿土伯在一旁用手機視訊",
@@ -3242,11 +3244,11 @@ var PATHS={
     fit:"適合：想慢慢過日子、喜歡跟人相處的人。",
     start:"就這樣開始：先過日子、陪伴與分享",next:"下一步：先過小鎮生活的一週"},
   earn:{label:"多元化收入",img:IMG.pathLife,alt:"長輩用一技之長接任務賺收入",
-    plain:"經驗有價，慢慢賺。修鞋、裁縫、書法、園藝……一次接一個任務。",
+    plain:"經驗有價，慢慢賺。25 種多元化收入，一次接一個，接案金額與時數先看清楚。",
     fit:"適合：有一技之長、想彈性賺錢的人。",
     start:"就這樣開始：接第一個任務",next:"下一步：看今天推薦的任務"},
   co:{label:"青銀共創",img:IMG.pathLife,alt:"長輩教年輕人手藝，一起做一起分潤",
-    plain:"長輩出手藝，年輕人出設計與科技，一起做、一起分潤。",
+    plain:"長輩出手藝，年輕人出設計與科技。25 種青銀共創，教學時數與分潤比例先講好。",
     fit:"適合：喜歡跟年輕人一起做事的人。",
     start:"就這樣開始：陪年輕人學手藝",next:"下一步：青銀共創第一段故事"}
 };
@@ -3516,11 +3518,11 @@ function renderHub(){
   stopSim(); S.screen="hub"; S.mode=null;
   var album=S.memories.length?'<button class="more-row" onclick="renderAlbum()"><span><b>回憶相簿</b><span>已經收集 '+S.memories.length+' 張照片</span></span><span class="go">翻相簿</span></button>':"";
   var go={
-    biz:{t:"▶ 開自己的小店",s:"抽人生卡，選店名、位置、備料",fn:"startShopSetup('創業')",h:"銀髮創業，自己當老闆",d:"成本、房租、客人都要自己顧，但每一塊錢都是自己賺的。經營三天，看利潤也看人情。"},
-    job:{t:"▶ 去老街店家上班",s:"10 種工作・先推薦 3 種，看班表打卡",fn:"renderJobSelect()",h:"銀髮就業，老闆和同事在店裡等你",d:"收入比較穩定，有固定薪水和休息時間。站到櫃檯後面做餐、出餐，邊學新技能邊跟客人聊天。"},
+    biz:{t:"▶ 開自己的小店",s:"25 種店抽一種，選店名、位置、備料",fn:"startShopSetup('創業')",h:"銀髮創業，自己當老闆",d:"成本、房租、客人都要自己顧，但每一塊錢都是自己賺的。經營三天，看利潤也看人情。"},
+    job:{t:"▶ 去老街店家上班",s:"25 種工作・先推薦 3 種・2026 時薪 NT$ 196 起",fn:"renderJobSelect()",h:"銀髮就業，老闆和同事在店裡等你",d:"收入比較穩定，有固定薪水和休息時間。站到櫃檯後面做餐、出餐，邊學新技能邊跟客人聊天。"},
     life:{t:"▶ 過小鎮生活",s:"陪伴與分享，慢慢過日子",fn:"renderLifeLanding()",h:"其他第二人生，先過日子",d:"陪阿土伯、教小安、跟年輕人聊天，也守住這條老街。"},
-    earn:{t:"▶ 接今天的任務",s:"多元化收入・經驗有價，一次一個",fn:"renderEarnBoard()",h:"多元化收入，經驗有價慢慢賺",d:"一技之長就是本錢。一次接一個任務，不用一次看全部。"},
-    co:{t:"▶ 青銀共創",s:"教年輕人手藝，一起做一起分潤",fn:"renderCoStory()",h:"青銀共創，長輩與年輕人一起做",d:"你出手藝與故事，年輕人出設計與科技。分潤先講清楚，感情更長久。"}
+    earn:{t:"▶ 接今天的任務",s:"多元化收入 25 種・接案金額先看清楚",fn:"renderEarnBoard()",h:"多元化收入，經驗有價慢慢賺",d:"一技之長就是本錢。一次接一個任務，不用一次看全部。"},
+    co:{t:"▶ 青銀共創",s:"青銀共創 25 種・教學時數與分潤先講好",fn:"renderCoStory()",h:"青銀共創，長輩與年輕人一起做",d:"你出手藝與故事，年輕人出設計與科技。分潤先講清楚，感情更長久。"}
   }[S.path]||{t:"▶ 抽你的人生",s:"縣市和人生路線，隨機抽一次",fn:"renderRandomOpening()",h:"退休第一天，抽一次人生",d:"只有性別和名字自己選，其他全部隨機抽一次。"};
   show(hudHTML("按紅色大按鈕繼續，或回老街過日子")+
     '<div class="stage-card"><div class="stage"><img src="'+IMG.oldStreet+'" alt="新甲子老街街景" style="width:100%;aspect-ratio:16/8.6;object-fit:cover;object-position:center 42%;display:block;filter:saturate(.86) contrast(1.03)"><div class="stage-tag">新甲子老街・早安</div></div>'+
@@ -4578,7 +4580,7 @@ var BIZ_LOCS=[
  {id:"factory",name:"工廠門口",rent:105,spawnMul:0.92,patienceBonus:2,note:"上下班尖峰最忙，要先備好料。"},
  {id:"dorm",name:"大學宿舍旁",rent:90,spawnMul:0.96,patienceBonus:4,note:"學生晚上也來買，年輕客人多。"}
 ];
-var JOB={place:"breakfast",showAll:false,day:1,hourly:190,hours:4,totalSalary:0,totalTips:0,bossRel:50,rating:50,payAdj:0,tipAdj:0,skills:{griddle:1,phone:0,pay:0,team:0},tomorrow:"",lastShift:null,done:false};
+var JOB={place:"breakfast",kindLabel:"早安早餐店店員",showAll:false,day:1,hourly:196,hours:4,totalSalary:0,totalTips:0,bossRel:50,rating:50,payAdj:0,tipAdj:0,skills:{griddle:1,phone:0,pay:0,team:0},tomorrow:"",lastShift:null,done:false};
 var SKILL_META=[["griddle","煎台手感"],["phone","手機點餐"],["pay","行動支付"],["team","與年輕同事合作"]];
 function skillChips(){return '<div class="skill-row">'+SKILL_META.map(function(m){var lv=JOB.skills[m[0]];return '<span class="chip'+(lv>0?" got":"")+'">'+m[1]+" "+"★".repeat(lv)+"☆".repeat(Math.max(0,3-lv))+"</span>"}).join("")+"</div>";}
 function grantSkill(c){if(c&&c.skill&&JOB.skills[c.skill]<3){JOB.skills[c.skill]++;return true;}return false;}
@@ -4631,12 +4633,12 @@ function jobConflictEvent(day){
        {t:"要求職務再設計：加椅子、墊高工作台",sub:"工作配合身體，不是硬撐",fb:"椅子搬來了，工作台墊高，腰不痠了。"+B+"說這張椅子以後就放你位置旁。職務再設計，是你的權利。",fx:{energy:14,happy:10},boss:10,skill:"griddle",mem:["🪑","要求職務再設計，加椅子墊高工作台，腰不痠了。"],tomorrow:"隔天年輕同事也說，墊高的工作台大家都好用。"},
        {t:"不敢休息，硬撐到下班",fb:"腰痠到晚上睡不好。記住：休息寫在班表上，不用只能忍耐，下次可以溫和說出來，或找據點諮詢。",fx:{energy:-14,happy:-5},boss:-4,tomorrow:"隔天"+B+"看你腰痠，主動叫你先坐下休息。"}]},
      {title:"薪水算錯了",text:"發薪水時你發現金額少了。"+B+"說：「應該沒錯吧，你再算算。」你把班表與時數記在小本子上，數字對不起來。",choices:[
-       {t:"拿出紀錄，逐條核對時數與薪水",sub:"記錄時間與證據，最有力",fb:"一條一條對，果然少算了一班。"+B+"馬上補給你，還說：「你記得真清楚，以後照你的本子核對。」",fx:{happy:10,social:6},boss:8,wageAdj:190,skill:"team",tomorrow:"隔天同事都學你把班表時數記在小本子上。"},
-       {t:"請里長或銀髮人才服務據點陪你確認",sub:"有人陪，說話比較安心",fb:"據點人員陪你把合約與薪水看清楚，少算的補回來了。看清楚合約與薪水，是上班的基本功。",fx:{happy:8,social:10},boss:4,wageAdj:190,tomorrow:"隔天"+B+"把薪水明細貼在牆上，公開透明。"},
+       {t:"拿出紀錄，逐條核對時數與薪水",sub:"記錄時間與證據，最有力",fb:"一條一條對，果然少算了一班。"+B+"馬上補給你，還說：「你記得真清楚，以後照你的本子核對。」",fx:{happy:10,social:6},boss:8,wageAdj:196,skill:"team",tomorrow:"隔天同事都學你把班表時數記在小本子上。"},
+       {t:"請里長或銀髮人才服務據點陪你確認",sub:"有人陪，說話比較安心",fb:"據點人員陪你把合約與薪水看清楚，少算的補回來了。看清楚合約與薪水，是上班的基本功。",fx:{happy:8,social:10},boss:4,wageAdj:196,tomorrow:"隔天"+B+"把薪水明細貼在牆上，公開透明。"},
        {t:"怕傷感情，少算就算了",fb:"錢少了，心裡也悶。記住：薪水算錯可以問，不用只能忍耐，記錄下來、找人陪你談都可以。",fx:{happy:-6},boss:-2,wageAdj:-100,tomorrow:"隔天你決定把時數記清楚，下次發薪當場核對。"}]},
      {title:"老闆要求做份外工作",text:B+"說：「下班後順便幫我把倉庫整理完、再去幫我接小孩。」這些都不在你的工作範圍裡，時間也超過班表了。",choices:[
        {t:"溫和劃界線：我負責"+W+"，份外的要另外談",sub:"界線清楚，感情才長久",fb:B+"想了想說：「也是，這不是你的工作。」他另外安排人手，還謝謝你把本分做好。",fx:{happy:9,social:6},boss:8,skill:"team",tomorrow:"隔天工作範圍寫在白板上，大家都清楚。"},
-       {t:"可以幫忙，但加班時間與薪水先講好",sub:"幫忙可以，條件先說清楚",fb:"你們講好加班一小時、薪水照算。你幫忙整理倉庫，"+B+"照約定付錢，兩邊都安心。",fx:{happy:8,energy:-6},boss:6,wageAdj:190,tomorrow:"隔天"+B+"說，以後要加班都先講好再做。"},
+       {t:"可以幫忙，但加班時間與薪水先講好",sub:"幫忙可以，條件先說清楚",fb:"你們講好加班一小時、薪水照算。你幫忙整理倉庫，"+B+"照約定付錢，兩邊都安心。",fx:{happy:8,energy:-6},boss:6,wageAdj:196,tomorrow:"隔天"+B+"說，以後要加班都先講好再做。"},
        {t:"全部答應，累到回家倒頭就睡",fb:"份外工作全包，身體吃不消。記住：不用只能忍耐，工作範圍與加班條件都可以先談。",fx:{energy:-14,happy:-4},boss:-3,tomorrow:"隔天你學會先問清楚：這是我的工作嗎？時間怎麼算？"}]},
      {title:"老闆說了年齡歧視的話",text:B+"半開玩笑說：「年紀這麼大了還來上班，學東西應該很慢吧？」旁邊同事都聽見了，你心裡很不舒服。法律禁止因年齡差別對待。",choices:[
        {t:"平靜回應：年齡不是問題，我用經驗證明",sub:"不吵架，但把話說清楚",fb:"你把"+W+"做得又穩又好，客人還誇你。"+B+"後來私下跟你道歉：「那句話是我不對，你是店裡的寶。」",fx:{happy:12,social:10},boss:12,rating:8,skill:"team",mem:["🌟","面對年齡歧視話語，平靜用經驗證明自己。"],tomorrow:"隔天同事說，有你在，店裡氣氛比較穩。"},
@@ -4834,8 +4836,8 @@ function renderShop(){
   var body="";
   if(SH.phase==="draw"){
     body=stageHTML("street",{label:"新甲子老街",people:[[S.role,322,242,122],["azhu",466,254,106,"阿珠姨"]]},"新甲子老街")+
-    '<div class="panel"><span class="quest">銀髮創業</span><h2>抽一張人生卡，決定開哪種店</h2>'+
-    '<p class="desc">老街有 10 種店：早餐店、烤香腸攤、豆花攤、麵攤、刈包攤、雞蛋糕攤、滷味攤、剉冰店、柑仔店、肉圓攤。不用先想好，抽到哪種，就從哪種開始學。</p>'+
+    '<div class="panel"><span class="quest">銀髮創業・25 種店</span><h2>抽一張人生卡，決定開哪種店</h2>'+
+    '<p class="desc">老街有 25 種店，隨機抽一種。抽到哪種，就從哪種開始學。</p>'+
     dialogueHTML("azhu",S.name+"，自己當老闆不輕鬆，加盟、房租、手機付款都要學。但別怕，一天一天來，我在隔壁陪你。")+
     '<button class="big-start" onclick="drawCard()">▶ 抽人生卡<small>決定你的小店賣什麼</small></button>'+
     '<div class="next-row"><button class="btn ghost small" onclick="stopSim();renderPathSelect()">← 回老街過日子</button></div>'+
@@ -4850,7 +4852,7 @@ function renderShop(){
       '<button class="opt'+(!SH.duo?" sel":"")+'" onclick="SH.duo=false;sndClick();renderShop()"><b>單人經營</b><span>一個人顧店，慢慢來，客人會等你。</span></button>'+
       '<button class="opt'+(SH.duo?" sel":"")+'" onclick="SH.duo=true;sndClick();renderShop()"><b>雙人・青銀共創</b><span>阿嬤做餐點，孫子阿傑收錢收桌。訂單會有提示。</span></button>'+
     '</div>'+
-    '<p class="desc">銀髮創業：抽人生卡決定開哪種店，老街有 10 種店。銀髮就業：選上班地點，看班表打卡。</p>'+
+    '<p class="desc">銀髮創業 25 種店、銀髮就業 25 種工作、多元化收入 25 種、青銀共創 25 種，全部隨機抽一種。</p>'+
     '<div class="next-row"><button class="btn ghost small" onclick="renderHub()">回老街</button><span class="spacer"></span><button class="btn yellow" onclick="drawCard()">下一步 →</button></div>'+
     '</div></div></div>';
   }else if(SH.phase==="card"){
@@ -4918,8 +4920,9 @@ function renderShop(){
       if(SH.salaryApplied!==SH.day){SH.salaryApplied=SH.day;S.money+=payTotal;JOB.totalSalary+=salary;JOB.totalTips+=SH.dayTips+(JOB.tipAdj||0);JOB.lastShift={place:jp2.name,payLabel:jp2.payLabel,day:SH.day,revenue:SH.dayEarned,wage:salary,tips:SH.dayTips+(JOB.tipAdj||0),served:SH.dayServed,lost:SH.dayLost};addMemory("🧾","在"+jp2.name+"上完第 "+SH.day+" 天班，薪水加小費 NT$"+payTotal+"。");}
       body=stageHTML("shop",{title:jp2.name,color:s5.color,items:s5.items,label:jp2.name,people:[[S.role,322,248,122],[jp2.bossId,466,258,106,jp2.boss]]},"打卡下班・第 "+SH.day+"／3 天")+
       '<div class="panel"><span class="quest">銀髮就業・薪水結算</span><h2>打卡下班，今天辛苦了</h2>'+
+      '<p class="money-big">今天做 '+jp2.hours+' 小時・2026 時薪 NT$ '+jp2.hourly+'<small>（劇情設定）</small></p>'+
       '<div class="ledger">'+
-      '<div><span>店裡收入</span><b>NT$ '+SH.dayEarned+'</b></div>'+
+      '<div><span>店裡今日營收</span><b>NT$ '+SH.dayEarned+'</b></div>'+
       '<div><span>薪水（'+esc(jp2.payLabel)+'）</span><b>NT$ '+salary+'</b></div>'+
       '<div><span>小費</span><b>NT$ '+(SH.dayTips+(JOB.tipAdj||0))+'</b></div>'+
       '<div class="total"><span>今天領到</span><b>NT$ '+payTotal+'</b></div></div>'+
@@ -4938,8 +4941,9 @@ function renderShop(){
     };
     body=stageHTML("shop",{title:SH.shopName||s5.name,color:s5.color,items:s5.items,label:SH.shopName||s5.name,people:[[S.role,322,248,122],["azhu",466,258,106,"阿珠姨"]]},"打烊結算・第 "+SH.day+"／3 天")+
     '<div class="panel"><span class="quest">銀髮創業・打烊結算</span><h2>第 '+SH.day+' 天打烊了，老闆算帳</h2>'+
+    '<p class="money-big">今日營收 NT$ '+SH.dayEarned+'<small>（劇情設定）</small></p>'+
     '<div class="ledger">'+
-    '<div><span>收入</span><b>NT$ '+SH.dayEarned+'</b></div>'+
+    '<div><span>今日營收</span><b>NT$ '+SH.dayEarned+'</b></div>'+
     (SH.flags.returning?'<div><span>回頭客獎勵</span><b>NT$ 80</b></div>':"")+
     (SH.dayBonus?'<div><span>其他收入</span><b>NT$ '+SH.dayBonus+'</b></div>':"")+
     '<div><span>今日成本（備料＋租金'+(SH.loc?"・"+esc(SH.loc.name):"")+'）</span><b class="minus">－NT$ '+SH.dayCost+'</b></div>'+
@@ -4962,7 +4966,7 @@ function renderShop(){
     var s4=SH.shop, stars=SH.perfect>=12?"★★★":SH.perfect>=8?"★★☆":"★☆☆";
     body=stageHTML("shop",{title:SH.shopName||s4.name,color:s4.color,items:s4.items,label:SH.shopName||s4.name,people:[[S.role,322,248,122],["azhu",466,258,106,"阿珠姨"],["atu",196,264,96,"阿土伯"]]},"三天經營完成")+
     '<div class="panel"><span class="quest">銀髮創業・三天完成</span><h2>「'+esc(SH.shopName||s4.name)+'」，三天'+(SH.totalProfit>=0?'大成功':'辛苦了')+' '+stars+'</h2>'+
-    '<div class="ledger"><div><span>總收入</span><b>NT$ '+(SH.totalProfit+SH.totalCost)+'</b></div><div><span>總成本</span><b class="minus">－NT$ '+SH.totalCost+'</b></div><div class="total"><span>總利潤</span><b>'+(SH.totalProfit<0?'－':'')+'NT$ '+Math.abs(SH.totalProfit)+'</b></div></div>'+'<p class="desc" style="margin-top:12px">你服務了 <b>'+SH.served+'</b> 位客人，完美出餐 <b>'+SH.perfect+'</b> 次。阿土伯學會視訊、小安的阿嬤也想出來走走——一間小店，暖了整條街。自己當老闆，有風險，也有成就。</p>'+
+    '<div class="ledger"><div><span>三天總營收</span><b>NT$ '+(SH.totalProfit+SH.totalCost)+'</b></div><div><span>總成本</span><b class="minus">－NT$ '+SH.totalCost+'</b></div><div class="total"><span>總利潤</span><b>'+(SH.totalProfit<0?'－':'')+'NT$ '+Math.abs(SH.totalProfit)+'</b></div></div>'+'<p class="desc" style="margin-top:12px">你服務了 <b>'+SH.served+'</b> 位客人，完美出餐 <b>'+SH.perfect+'</b> 次。阿土伯學會視訊、小安的阿嬤也想出來走走——一間小店，暖了整條街。自己當老闆，有風險，也有成就。</p>'+
     '<button class="more-row" style="margin-top:12px" onclick="renderEarnBoard()"><span><b>第二人生多元收入・任務板</b><span>經驗有價，慢慢賺・除了開店，還有教做菜、導覽、接案</span></span><span class="go">去看看</span></button>'+
     '<div class="next-row"><button class="btn ghost" onclick="startShopSetup(\'創業\')">再抽一張人生卡</button><button class="btn ghost" onclick="renderPathSelect()">回老街過日子</button><span class="spacer"></span><button class="btn" onclick="renderHub()">回老街 →</button></div>'+
     '<div class="brand-foot">新甲子 AFTER 60+｜跨世代互動品牌</div></div></div>';
@@ -5259,7 +5263,7 @@ function simHTML(){
   (SIM.popup?'<div class="sim-popup pop-in">'+esc(SIM.popup)+'</div>':"")+
   '<div class="panel"><div class="sim-bar"><span class="chip got">打烊倒數 <span id="sim-timeleft">'+Math.ceil(SIM.timeLeft)+' 秒</span></span>'+
   '<div class="time-track"><i id="sim-time" style="width:'+(SIM.timeLeft/SIM.dayLen*100)+'%"></i></div>'+
-  '<span class="chip">'+(SH.path==="就業"?"店裡營收":"今日收入")+' NT$ '+SH.dayEarned+'</span>'+(SH.path==="就業"?'<span class="chip got">'+esc(JOB_PLACES[JOB.place].payLabel)+'・小費 NT$ '+SH.dayTips+'</span>':'<span class="chip">今日成本 NT$ '+(SH.dayCost+(SH.loc&&SH.rentPaid!==SH.day?SH.loc.rent:0))+'</span>')+'<span class="chip">已服務 '+SH.dayServed+'</span><span class="chip">連續出餐 x'+SIM.combo+'</span></div>'+
+  '<span class="chip">'+(SH.path==="就業"?"店裡今日營收":"今日營收")+' NT$ '+SH.dayEarned+'</span>'+(SH.path==="就業"?'<span class="chip got">'+esc(JOB_PLACES[JOB.place].payLabel)+'・小費 NT$ '+SH.dayTips+'</span>':'<span class="chip">今日成本 NT$ '+(SH.dayCost+(SH.loc&&SH.rentPaid!==SH.day?SH.loc.rent:0))+'</span>')+'<span class="chip">已服務 '+SH.dayServed+'</span><span class="chip">連續出餐 x'+SIM.combo+'</span></div>'+
   '<div class="feedback" style="margin-top:10px">'+esc(SIM.hint)+'</div>'+
   '<div class="tables">'+tables+'</div>'+queueHTML+
   '<div class="stations">'+stationBtn("main",s.items[0],s.main,"主餐・煎台")+stationBtn("drink",s.items[1],s.drink,"飲料・茶桶")+stationBtn("up",s.items[2],s.up,"升級菜色")+'</div>'+
@@ -5486,7 +5490,7 @@ var CO_TASKS=[
   choices:coChoices("快閃店排起長隊，招牌賣光了。扣除成本後照約定分帳，你領到主廚那一份，還被邀下次再來。","生意很好，但成本沒先算清楚，分帳有點爭議。下次先寫好成本與分帳，會更順。")}
 ];
 var CO_IMG={cotable:IMG.coTable,copackage:IMG.coPackage,covideo:IMG.coVideo,coguide:IMG.coGuide,cohandmade:IMG.coHandmade,cotech:IMG.coTech,cocolive:IMG.coColive,cofarm:IMG.coFarmbox,comemory:IMG.coMemory,copopup:IMG.coPopup};
-/* ===== 一技之長：老一輩的 15 種手藝，進多元收入（接案）＋青銀共創（教年輕人），綜合進老街生活、一次一個機會 ===== */
+/* ===== 一技之長 15 種＋多元化收入 10 類＝25 種；教年輕人 15 種＋青銀共創 10 類＝25 種。實際隨機池各正好 25 種 ===== */
 var CRAFTS=[
  {id:"repair",title:"修鞋・修傘・修鐘錶",place:"老街騎樓・修理攤",who:"atu",scene:"street",pay:500,img:IMG.earnGig,
   task:"鄰居拿來破鞋、壞傘和停走的鐘。",text:"鞋還能穿，傘還能撐，丟掉可惜。",
@@ -5547,27 +5551,7 @@ var CRAFTS=[
  {id:"ceremony",title:"婚喪喜慶主持・擇日",place:"活動中心",who:"lizhang",scene:"center",pay:900,img:IMG.homeLiving,
   task:"幫鄰居主持喜宴，挑好日子辦入厝。",text:"你講話穩重，大家都信任你。",
   good:"先問清楚流程，再主持",fb:"喜宴熱鬧順利，好日子也挑好了。",rush:"流程沒問清，差點叫錯名字。下次先問。",
-  young:"顧流程表、放音樂",warn:"禮金帳目公開，不經手大筆錢。"},
- {id:"pottery",title:"陶藝・捏陶燒窯",place:"老街・陶藝坊",who:"xiaoan",scene:"street",pay:800,img:IMG.coHandmade,
-  task:"鄰居想做一個碗，送給孫子當禮物。",text:"土要慢慢揉，心要慢慢靜。",
-  good:"先揉土，再慢慢捏",fb:"碗燒好了，歪歪的卻最有味道。",rush:"土沒揉好，燒出來裂了。下次慢慢揉。",
-  young:"拍照、顧窯溫紀錄",warn:"先收費保證接案，不轉帳・打 165。"},
- {id:"knit",title:"毛線編織・勾針",place:"活動中心",who:"auntie",scene:"center",pay:500,img:IMG.coHandmade,
-  task:"冬天到了，圍巾和毛帽訂單來了。",text:"一針一線，都是心意。",
-  good:"先量尺寸，配好顏色",fb:"圍巾暖暖的，客人馬上圍上拍照。",rush:"沒量就織，太短了。下次先量好。",
-  young:"配色拍照、接預訂",warn:"先收費保證接案，不轉帳・打 165。"},
- {id:"bike",title:"修理腳踏車",place:"老街・腳踏車行",who:"aming",scene:"street",pay:600,img:IMG.earnGig,
-  task:"破胎、掉鏈、煞車不靈的車排一排。",text:"車子修好，又能騎去市場了。",
-  good:"先檢查，再換零件",fb:"胎補好了、鏈條順了。車主騎著笑。",rush:"沒檢查就換，煞車還是不靈。下次先查。",
-  young:"訂零件、記維修單",warn:"煞車安全最重要，不懂不硬修。"},
- {id:"tofu",title:"做豆腐・豆漿豆花",place:"市場邊・豆腐攤",who:"azhu",scene:"market",pay:700,img:IMG.earnMarket,
-  task:"清晨磨豆，做豆腐、豆漿和豆花。",text:"豆香飄出來，客人就來了。",
-  good:"豆子泡夠，火候顧好",fb:"豆腐嫩、豆漿香，一早就賣完。",rush:"豆子沒泡夠，豆腐粗粗的。下次早點泡。",
-  young:"顧攤收銀、接預訂",warn:"食品衛生：器具洗淨、日期標清楚。"},
- {id:"sign",title:"手寫招牌・店面字",place:"老街騎樓",who:"miaogong",scene:"street",pay:800,img:IMG.earnTeacher,
-  task:"新店開張，老闆請你寫招牌字。",text:"字寫得穩，店就站得穩。",
-  good:"先試寫，再上板",fb:"招牌掛上去，整條街都說好看。",rush:"直接上板，字歪了。下次先試寫。",
-  young:"量尺寸、拍照宣傳",warn:"先收費保證接案，不轉帳・打 165。"}
+  young:"顧流程表、放音樂",warn:"禮金帳目公開，不經手大筆錢。"}
 ];
 EARN_TASKS=CRAFTS.map(function(c){
   return {id:"craft-"+c.id,craft:true,title:c.title,place:c.place,who:c.who,scene:c.scene,pay:c.pay,
@@ -5593,6 +5577,12 @@ function coNext(){for(var i=0;i<CO_TASKS.length;i++){if(!EARN.coDone[CO_TASKS[i]
 function coDoneCount(){return CO_TASKS.filter(function(t){return EARN.coDone[t.id]}).length;}
 function earnNext(){for(var i=0;i<EARN_TASKS.length;i++){if(!EARN.done[EARN_TASKS[i].id])return EARN_TASKS[i];}return null;}
 function earnDoneCount(){return EARN_TASKS.filter(function(t){return EARN.done[t.id]}).length;}
+function earnDetail(t,co){
+  var hrs=t.pay>=900?4:t.pay>=700?3:2;
+  if(co){var total=Math.round(t.pay/0.6/10)*10;
+    return '<p class="money-big">教學 '+hrs+' 小時・分潤 長輩 60%／年輕人 40%<br>你領 NT$ '+t.pay+'（總額約 NT$ '+total+'）<small>（劇情設定）</small></p>';}
+  return '<p class="money-big">接案 NT$ '+t.pay+'・約 '+hrs+' 小時<small>（劇情設定）</small></p>';
+}
 function renderEarnBoard(){
   stopSim();S.screen="earn";EARN.current=null;EARN.fb=null;
   var next=earnNext(),done=earnDoneCount();
@@ -5602,7 +5592,7 @@ function renderEarnBoard(){
   }).join("")+'</div>':"";
   var main="";
   if(next){
-    main='<span class="quest">第二人生多元收入・經驗有價，慢慢賺・一次推薦一個</span><h2>今天推薦：'+esc(next.title)+'</h2><img class="banner-img" src="'+EARN_IMG[next.id]+'" alt="'+esc(next.title)+'的寫實圖片">'+
+    main='<span class="quest">多元化收入・25 種・一次推薦一個</span><h2>今天推薦：'+esc(next.title)+'</h2><img class="banner-img" src="'+EARN_IMG[next.id]+'" alt="'+esc(next.title)+'的寫實圖片">'+earnDetail(next,false)+
     dialogueHTML("lizhang","我是銀髮人才服務據點的里長。我們先盤點你的經驗，再一次推薦一個任務，不用一次看十種。現實資源可詢問 55Plus 就業促進措施、職務再設計、傳承專業技術經驗補助方向；遊戲金額是劇情設定。")+
     '<div class="ledger" style="margin-top:12px">'+
     '<div><span>適合誰</span><b style="white-space:normal;text-align:right">'+esc(next.fit)+'</b></div>'+
@@ -5613,8 +5603,8 @@ function renderEarnBoard(){
     '<div class="howto"><b>防詐提醒：</b>'+esc(next.warn)+'</div>'+
     '<button class="big-start" onclick="startEarnTask()">▶ 接這個任務<small>下一步：看任務內容，選一個做法</small></button>';
   }else{
-    main='<span class="quest">任務板・全部完成</span><h2>多元收入，你都試過了</h2>'+
-    '<p class="desc">修鞋木工、裁縫書法、園藝推拿、戲曲燈籠等 20 種一技之長，加上經驗傳承、導覽、接案、市集、部分工時、陪伴、聲音內容、空間活化、寵物植物照顧、社區合作社——第二人生賺錢，不只有創業和就業。累計領到 <b>NT$ '+EARN.total+'</b>（劇情設定）。</p>'+
+    main='<span class="quest">任務板・全部完成</span><h2>多元化收入 25 種，你都試過了</h2>'+
+    '<p class="money-big">累計領到 NT$ '+EARN.total+'<small>（劇情設定）</small></p>'+
     '<button class="big-start" onclick="EARN.done={};EARN.earned={};EARN.total=0;EARN.showAll=false;renderEarnBoard()">▶ 再走一次任務板<small>從第一個推薦任務重新開始</small></button>';
   }
   var coN=coNext(),coDone=coDoneCount();
@@ -5623,21 +5613,21 @@ function renderEarnBoard(){
     return '<button class="more-row" disabled style="opacity:'+(EARN.coDone[t.id]||(coN&&t.id===coN.id)?"1":".55")+'"><img class="earn-thumb" src="'+CO_IMG[t.id]+'" alt="'+esc(t.title)+'的寫實圖片"><span><b>'+esc(t.title)+'</b><span>長輩：'+esc(t.elder)+'｜年輕人：'+esc(t.young)+'</span><span>'+esc(t.split)+'</span></span><span class="go">'+st+'</span></button>';
   }).join("")+'</div>':"";
   var coHTML='<div style="margin-top:26px;border-top:3px dashed var(--line);padding-top:18px">'+
-    '<span class="quest">跨世代共創收入</span><h2>青銀一起做、一起分潤</h2>'+
+    '<span class="quest">青銀共創・25 種</span><h2>青銀一起做、一起分潤</h2>'+
     '<p class="desc">長輩出手藝與經驗，年輕人出設計、科技與行銷。一次推薦一個，逐步解鎖；分潤與合約先寫清楚、帳目公開，金額與比例是劇情設定。</p>';
   if(coN){
-    coHTML+='<h3 style="font-size:22px;margin:10px 0 6px">今天推薦：'+esc(coN.title)+'</h3><img class="banner-img" src="'+CO_IMG[coN.id]+'" alt="'+esc(coN.title)+'的寫實圖片">'+
+    coHTML+='<h3 style="font-size:22px;margin:10px 0 6px">今天推薦：'+esc(coN.title)+'</h3><img class="banner-img" src="'+CO_IMG[coN.id]+'" alt="'+esc(coN.title)+'的寫實圖片">'+earnDetail(coN,true)+
     '<div class="ledger" style="margin-top:12px">'+
     '<div><span>長輩負責</span><b style="white-space:normal;text-align:right">'+esc(coN.elder)+'</b></div>'+
     '<div><span>年輕人負責</span><b style="white-space:normal;text-align:right">'+esc(coN.young)+'</b></div>'+
-    '<div><span>收入怎麼分</span><b style="white-space:normal;text-align:right">'+esc(coN.split)+'・約領 NT$ '+coN.pay+'</b></div>'+
+    '<div><span>分潤比例</span><b style="white-space:normal;text-align:right">長輩 60%・年輕人 40%・你領 NT$ '+coN.pay+'</b></div>'+
     '<div><span>適合誰</span><b style="white-space:normal;text-align:right">'+esc(coN.fit)+'</b></div>'+
     '<div><span>體力負擔</span><b style="white-space:normal;text-align:right">'+esc(coN.effort)+'</b></div>'+
     '<div><span>小任務</span><b style="white-space:normal;text-align:right">'+esc(coN.task)+'</b></div></div>'+
     '<div class="howto"><b>防詐／權益提醒：</b>'+esc(coN.warn)+'</div>'+
     '<button class="big-start" onclick="startCoTask()">▶ 接這個共創任務<small>下一步：看任務內容，選一個做法</small></button>';
   }else{
-    coHTML+='<p class="desc">跨世代共創收入，你都試過了：教年輕人 20 種一技之長，加上共煮餐桌、老味道新包裝、教學影音、共創導覽、手作品牌、陪伴科技測試、共居互助、農產訂閱箱、家族記憶保存、青銀快閃店。累計領到 <b>NT$ '+EARN.coTotal+'</b>（劇情設定）。</p>'+
+    coHTML+='<p class="money-big">青銀共創 25 種，你都試過了<br>累計領到 NT$ '+EARN.coTotal+'<small>（劇情設定）</small></p>'+
     '<button class="big-start" onclick="EARN.coDone={};EARN.coEarned={};EARN.coTotal=0;EARN.coShowAll=false;renderEarnBoard()">▶ 再走一次共創任務板<small>從第一個推薦任務重新開始</small></button>';
   }
   coHTML+='<div class="progress-line"><span class="chip got">共創已完成 '+coDone+'／'+CO_TASKS.length+'</span><span class="chip">共創累計 NT$ '+EARN.coTotal+'</span><span class="chip">分潤寫清楚・帳目公開・不轉帳・打 165</span></div>'+
@@ -5672,7 +5662,7 @@ function renderCraftTask(t){
     (EARN.fb?'<div class="feedback craft-fb">'+esc(EARN.fb)+'</div>'+
       '<p class="craft-pay">領到 NT$ '+EARN.lastPay+'</p>'+
       '<button class="big-start" onclick="renderEarnBoard()">▶ 下一個機會<small>一次一個，慢慢來</small></button>'
-    :'<p class="craft-pay">做完領 NT$ '+t.pay+'<small>（劇情設定）</small></p>'+
+    :earnDetail(t,co)+
       '<div class="choices">'+t.choices.map(function(c,i){return '<button class="choice" onclick="earnChoice('+i+')">'+esc(c.t)+'</button>'}).join("")+'</div>'+
       '<p class="craft-warn">防詐・安全：'+esc(t.warn)+'</p>')+
     '<div class="next-row"><button class="btn ghost small" onclick="renderHub()">回老街</button></div>'+
@@ -5685,8 +5675,8 @@ function renderEarnTask(){
   show(hudHTML(EARN.fb?"看結果，按紅色大按鈕看下一個推薦":"選一個做法，完成小任務")+
     '<div class="stage-card"><div class="panel"><span class="quest">'+(EARN.kind==="co"?"跨世代共創收入":"第二人生多元收入・經驗有價，慢慢賺")+'・'+esc(t.income)+'</span><h2>'+esc(t.title)+'</h2>'+
     '<img class="banner-img" src="'+(EARN.kind==="co"?CO_IMG[t.id]:EARN_IMG[t.id])+'" alt="'+esc(t.title)+'的寫實圖片">'+
-    '<p class="desc">'+esc(t.task)+'</p>'+
-    (t.elder?'<div class="ledger" style="margin-bottom:12px"><div><span>長輩負責</span><b style="white-space:normal;text-align:right">'+esc(t.elder)+'</b></div><div><span>年輕人負責</span><b style="white-space:normal;text-align:right">'+esc(t.young)+'</b></div><div><span>收入怎麼分</span><b style="white-space:normal;text-align:right">'+esc(t.split)+'</b></div><div><span>適合誰／體力</span><b style="white-space:normal;text-align:right">'+esc(t.fit)+'・'+esc(t.effort)+'</b></div></div>':"")+
+    '<p class="desc">'+esc(t.task)+'</p>'+earnDetail(t,EARN.kind==="co")+
+    (t.elder?'<div class="ledger" style="margin-bottom:12px"><div><span>長輩負責</span><b style="white-space:normal;text-align:right">'+esc(t.elder)+'</b></div><div><span>年輕人負責</span><b style="white-space:normal;text-align:right">'+esc(t.young)+'</b></div><div><span>分潤比例</span><b style="white-space:normal;text-align:right">長輩 60%・年輕人 40%（劇情設定）</b></div><div><span>適合誰／體力</span><b style="white-space:normal;text-align:right">'+esc(t.fit)+'・'+esc(t.effort)+'</b></div></div>':"")+
     dialogueHTML(t.who,t.text)+
     '<div class="howto"><b>防詐提醒：</b>'+esc(t.warn)+'</div>'+
     (EARN.fb?'<div class="feedback">'+esc(EARN.fb)+'</div>'+
@@ -5713,9 +5703,9 @@ function earnChoice(i){
 
 /* ================= 銀髮就業：選地點・班表・薪水 ================= */
 var JOB_PLACES={
- breakfast:{name:"早安早餐店店員",loc:"新甲子老街・早安早餐店",boss:"阿珠姨",bossId:"azhu",mate:"年輕同事小哲、孫子阿傑",shift:"上午班 06:00－10:00",rest:"08:30 休息 15 分鐘",mode:"fp",scene:"breakfast",img:IMG.jobBreakfast,alt:"阿嬤站在早餐店煎台前煎蛋餅，旁邊有奶茶杯",wage:760,payLabel:"時薪 NT$ 190 × 4 小時",effort:"中：站煎台，可輪流休息",skill:"煎台手感、手機點餐、行動支付",fit:"手巧、早起、喜歡跟客人聊天的人",desc:"3D 第一人稱，走進店、站到櫃檯後面的煎台，親手煎蛋餅、做奶茶、煎蘿蔔糕，出餐結帳、收盤擦桌。",say:"我去市場補貨，店交給你。被嫌慢、久站腰痠、手機點餐，畫面會停下來陪你選。休息時間到了，也要坐下來喝水。"},
- grocery:{name:"巷口柑仔店店員",loc:"老街巷口・柑仔店",boss:"柑仔店老闆伯",bossId:"brother",mate:"鄰居阿姨",shift:"上午班 08:00－12:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:8,scene:"shop",img:IMG.jobGrocery,alt:"阿嬤站在柑仔店櫃檯後，面前有彈珠汽水與糖果罐",wage:720,payLabel:"時薪 NT$ 180 × 4 小時",effort:"輕：多半坐著收銀，體力較輕",skill:"收銀找錢、補貨、跟老鄰居聊天",fit:"喜歡慢慢做、記得鄰居口味的人",desc:"收銀補貨、拿彈珠汽水與古早味糖果，跟老鄰居聊天。客人坐下點東西，你照單準備、出餐結帳、收桌。",say:"店裡慢慢來就好，鄰居都認識你。收銀找錢看清楚，累了就坐下來休息。"},
- guide:{name:"老街導覽員",loc:"甲子宮廟口與新甲子老街",boss:"廟公",bossId:"miaogong",mate:"大學生小安",shift:"上午一場 09:00－11:00",rest:"路線中排休息點",mode:"task",scene:"temple",img:IMG.jobGuide,alt:"阿公在廟口老街向遊客與年輕人說故事導覽",wage:700,payLabel:"每場 NT$ 700（導覽鐘點）",effort:"中：走短路線，多休息",skill:"文化解說、說故事、帶隊走讀",fit:"在老街住很久、愛聊天、記得故事的人",desc:"甲子宮與老街文化解說、說故事，帶小安與遊客走讀。不知道的不要亂編，誠實最重要。",say:"你小時候在廟口玩大的，這些故事課本沒有。你來說，最有味道。",tasks:[
+ breakfast:{name:"早安早餐店店員",loc:"新甲子老街・早安早餐店",boss:"阿珠姨",bossId:"azhu",mate:"年輕同事小哲、孫子阿傑",shift:"上午班 06:00－10:00",rest:"08:30 休息 15 分鐘",mode:"fp",scene:"breakfast",img:IMG.jobBreakfast,alt:"阿嬤站在早餐店煎台前煎蛋餅，旁邊有奶茶杯",wage:784,hours:4,hourly:196,payLabel:"2026 時薪 NT$ 196 × 每天 4 小時",effort:"中：站煎台，可輪流休息",skill:"煎台手感、手機點餐、行動支付",fit:"手巧、早起、喜歡跟客人聊天的人",desc:"3D 第一人稱，走進店、站到櫃檯後面的煎台，親手煎蛋餅、做奶茶、煎蘿蔔糕，出餐結帳、收盤擦桌。",say:"我去市場補貨，店交給你。被嫌慢、久站腰痠、手機點餐，畫面會停下來陪你選。休息時間到了，也要坐下來喝水。"},
+ grocery:{name:"巷口柑仔店店員",loc:"老街巷口・柑仔店",boss:"柑仔店老闆伯",bossId:"brother",mate:"鄰居阿姨",shift:"上午班 08:00－12:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:8,scene:"shop",img:IMG.jobGrocery,alt:"阿嬤站在柑仔店櫃檯後，面前有彈珠汽水與糖果罐",wage:784,hours:4,hourly:196,payLabel:"2026 時薪 NT$ 196 × 每天 4 小時",effort:"輕：多半坐著收銀，體力較輕",skill:"收銀找錢、補貨、跟老鄰居聊天",fit:"喜歡慢慢做、記得鄰居口味的人",desc:"收銀補貨、拿彈珠汽水與古早味糖果，跟老鄰居聊天。客人坐下點東西，你照單準備、出餐結帳、收桌。",say:"店裡慢慢來就好，鄰居都認識你。收銀找錢看清楚，累了就坐下來休息。"},
+ guide:{name:"老街導覽員",loc:"甲子宮廟口與新甲子老街",boss:"廟公",bossId:"miaogong",mate:"大學生小安",shift:"上午一場 09:00－11:00",rest:"路線中排休息點",mode:"task",scene:"temple",img:IMG.jobGuide,alt:"阿公在廟口老街向遊客與年輕人說故事導覽",wage:700,hours:2,hourly:350,payLabel:"2026 時薪 NT$ 350 × 每天 2 小時（導覽鐘點）",effort:"中：走短路線，多休息",skill:"文化解說、說故事、帶隊走讀",fit:"在老街住很久、愛聊天、記得故事的人",desc:"甲子宮與老街文化解說、說故事，帶小安與遊客走讀。不知道的不要亂編，誠實最重要。",say:"你小時候在廟口玩大的，這些故事課本沒有。你來說，最有味道。",tasks:[
   {title:"第一站：甲子宮廟口",who:"xiaoan",text:"小安帶著遊客來了：「阿嬤，先講廟口的故事好不好？大家想聽以前廟會有多熱鬧。」",choices:[
    {t:"講廟會與榕樹下的故事，排休息點",sub:"照顧體力，也照顧聽眾",tip:60,fb:"遊客聽得入迷，還問下次能不能再來。小安說你講得比課本精彩。",fx:{happy:12,social:14,energy:-6},skill:"team"},
    {t:"邊走邊想，講到哪算哪",tip:30,fb:"故事精彩，但路線有點亂。下次先排好三個故事點。",fx:{happy:10,social:10,energy:-7}},
@@ -5723,25 +5713,25 @@ var JOB_PLACES={
   {title:"第二站：老街走讀",who:"atu",text:"走到老街，阿土伯也加入：「這間店以前是……」遊客拿起手機想拍照。",choices:[
    {t:"請阿土伯一起說老店故事",sub:"常客也是活歷史",tip:60,fb:"兩個人一搭一唱，遊客笑聲不斷。導覽結束，大家一起在廟口合照。",fx:{happy:14,social:14,energy:-6},mem:["🎤","帶老街導覽，跟阿土伯一起說老店故事。"]},
    {t:"自己講完，不讓別人插話",tip:30,fb:"講得很完整，但少了人情味。下次邀鄰居一起說，更熱鬧。",fx:{happy:8,social:8,energy:-7}}]}]},
- sausage:{name:"烤香腸攤助手",loc:"市場口・阿明伯香腸攤",boss:"阿明伯",bossId:"aming",mate:"年輕同事小哲",shift:"上午班 09:00－13:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:1,scene:"market",img:IMG.jobSausage,alt:"阿公在香腸攤烤香腸，旁邊有蒜頭與機車",wage:800,payLabel:"日薪 NT$ 800",effort:"中：站攤位，可坐著備料",skill:"烤香腸、切蒜頭、找錢",fit:"喜歡熱鬧、手腳俐落的人",desc:"阿明伯腰痛，拜託你幫忙顧攤。烤香腸、切蒜頭、倒紅茶、大腸包小腸，接客出餐、結帳收桌。",say:"我腰痛站不久，攤子拜託你了。薪水照算、小費歸你，休息時間一定要坐下來，不要硬撐。"},
- douhua:{name:"豆花剉冰店店員",loc:"老街中段・豆花剉冰店",boss:"豆花店老闆娘",bossId:"auntie",mate:"年輕同事小哲",shift:"下午班 13:00－17:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:2,scene:"shop",img:IMG.jobDouhua,alt:"阿嬤盛豆花剉冰，加花生與配料",wage:740,payLabel:"時薪 NT$ 185 × 4 小時",effort:"輕到中：盛冰加料，手要穩",skill:"盛豆花、加配料、冰品出餐",fit:"手穩、喜歡甜品與客人聊天的人",desc:"盛豆花、加花生粉圓等配料、剉冰出餐。客人坐下點餐，你照單做、結帳收桌。",say:"豆花要輕輕盛，配料照客人喜好。尖峰時間慢慢來，客人會等。"},
- noodle:{name:"麵攤肉圓攤助手",loc:"市場旁・麵攤肉圓攤",boss:"麵攤老闆大哥",bossId:"shuijian",mate:"年輕同事小哲",shift:"上午班 10:00－14:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:3,scene:"market",img:IMG.jobNoodle,alt:"阿公在麵攤煮麵，蒸氣中端湯與肉圓",wage:850,payLabel:"日薪 NT$ 850",effort:"中到高：端湯小心燙，尖峰忙",skill:"煮麵、端湯、防燙傷、尖峰催單應對",fit:"動作穩、能應付尖峰的人",desc:"煮陽春麵、端餛飩湯與肉圓，小心燙傷與尖峰催單。先跟客人說明順序，再照單出餐。",say:"湯很燙，端的時候慢慢走。客人催就先說明順序，安全第一。"},
- market:{name:"甲子市場攤位助手",loc:"甲子市場・蔬菜攤",boss:"市場攤主阿姨",bossId:"auntie",mate:"市場鄰居",shift:"清晨班 06:00－10:00",rest:"班中休息一次",mode:"task",scene:"market",img:IMG.jobMarket,alt:"阿嬤在傳統市場秤青菜，旁邊有菜籃",wage:800,payLabel:"日薪 NT$ 800",effort:"中：早起、秤重包裝",skill:"秤重包裝、叫賣、找錢、防假鈔與詐騙",fit:"早起、會挑菜、聲音宏亮的人",desc:"秤重包裝、叫賣、找錢，也要防假鈔與詐騙。大鈔先看清楚，找錢慢慢算。",say:"市場早上最熱鬧，你幫我秤菜包裝。收到大鈔先看清楚，不要急。",tasks:[
+ sausage:{name:"烤香腸攤助手",loc:"市場口・阿明伯香腸攤",boss:"阿明伯",bossId:"aming",mate:"年輕同事小哲",shift:"上午班 09:00－13:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:1,scene:"market",img:IMG.jobSausage,alt:"阿公在香腸攤烤香腸，旁邊有蒜頭與機車",wage:800,hours:4,hourly:200,payLabel:"2026 時薪 NT$ 200 × 每天 4 小時",effort:"中：站攤位，可坐著備料",skill:"烤香腸、切蒜頭、找錢",fit:"喜歡熱鬧、手腳俐落的人",desc:"阿明伯腰痛，拜託你幫忙顧攤。烤香腸、切蒜頭、倒紅茶、大腸包小腸，接客出餐、結帳收桌。",say:"我腰痛站不久，攤子拜託你了。薪水照算、小費歸你，休息時間一定要坐下來，不要硬撐。"},
+ douhua:{name:"豆花剉冰店店員",loc:"老街中段・豆花剉冰店",boss:"豆花店老闆娘",bossId:"auntie",mate:"年輕同事小哲",shift:"下午班 13:00－17:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:2,scene:"shop",img:IMG.jobDouhua,alt:"阿嬤盛豆花剉冰，加花生與配料",wage:800,hours:4,hourly:200,payLabel:"2026 時薪 NT$ 200 × 每天 4 小時",effort:"輕到中：盛冰加料，手要穩",skill:"盛豆花、加配料、冰品出餐",fit:"手穩、喜歡甜品與客人聊天的人",desc:"盛豆花、加花生粉圓等配料、剉冰出餐。客人坐下點餐，你照單做、結帳收桌。",say:"豆花要輕輕盛，配料照客人喜好。尖峰時間慢慢來，客人會等。"},
+ noodle:{name:"麵攤肉圓攤助手",loc:"市場旁・麵攤肉圓攤",boss:"麵攤老闆大哥",bossId:"shuijian",mate:"年輕同事小哲",shift:"上午班 10:00－14:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:3,scene:"market",img:IMG.jobNoodle,alt:"阿公在麵攤煮麵，蒸氣中端湯與肉圓",wage:880,hours:4,hourly:220,payLabel:"2026 時薪 NT$ 220 × 每天 4 小時",effort:"中到高：端湯小心燙，尖峰忙",skill:"煮麵、端湯、防燙傷、尖峰催單應對",fit:"動作穩、能應付尖峰的人",desc:"煮陽春麵、端餛飩湯與肉圓，小心燙傷與尖峰催單。先跟客人說明順序，再照單出餐。",say:"湯很燙，端的時候慢慢走。客人催就先說明順序，安全第一。"},
+ market:{name:"甲子市場攤位助手",loc:"甲子市場・蔬菜攤",boss:"市場攤主阿姨",bossId:"auntie",mate:"市場鄰居",shift:"清晨班 06:00－10:00",rest:"班中休息一次",mode:"task",scene:"market",img:IMG.jobMarket,alt:"阿嬤在傳統市場秤青菜，旁邊有菜籃",wage:800,hours:4,hourly:200,payLabel:"2026 時薪 NT$ 200 × 每天 4 小時",effort:"中：早起、秤重包裝",skill:"秤重包裝、叫賣、找錢、防假鈔與詐騙",fit:"早起、會挑菜、聲音宏亮的人",desc:"秤重包裝、叫賣、找錢，也要防假鈔與詐騙。大鈔先看清楚，找錢慢慢算。",say:"市場早上最熱鬧，你幫我秤菜包裝。收到大鈔先看清楚，不要急。",tasks:[
   {title:"客人買菜，秤重包裝",who:"auntie",text:"客人挑了一把青菜和蘿蔔：「幫我秤一下，再包起來。」後面還有人排隊。",choices:[
    {t:"秤清楚、包裝好，找錢慢慢算",sub:"清楚又安心",tip:50,fb:"客人說你秤得公平，下次還來。市場做生意，信用最重要。",fx:{happy:10,social:10,energy:-6},skill:"team"},
    {t:"趕快包一包，價錢大概就好",tip:20,fb:"客人有點疑慮。下次秤清楚、說清楚，大家都安心。",fx:{happy:6,social:6,energy:-6}}]},
   {title:"收到大鈔，要小心",who:"taxi",text:"客人拿出一張大鈔付小錢，催你快找錢。攤主阿姨提醒過：防假鈔，也防詐騙話術。",choices:[
    {t:"先看清楚鈔票，再找錢",sub:"防假鈔，不被催促",tip:50,fb:"你仔細確認後找錢，客人點點頭。攤主說你很可靠。",fx:{happy:10,social:8,energy:-4},mem:["🧾","在市場幫忙，收到大鈔先看清楚再找錢。"]},
    {t:"被催就趕快找錢",tip:0,fb:"攤主提醒你：越催越要看清楚，假鈔與詐騙都怕你冷靜。",fx:{energy:-5,happy:-2}}]}]},
- night:{name:"甲子夜市小吃攤助手",loc:"甲子夜市・小吃攤",boss:"夜市攤主小哲",bossId:"young",mate:"年輕同事小哲",shift:"傍晚班 17:00－21:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:5,scene:"night",img:IMG.jobNight,alt:"阿公在夜市小吃攤把餐點遞給年輕客人",wage:800,payLabel:"時薪 NT$ 200 × 4 小時",effort:"中：尖峰排隊，晚上工作",skill:"手機點餐、行動支付、尖峰排隊應對",fit:"喜歡年輕客人、願意學手機的人",desc:"年輕客人多，手機點餐與行動支付最常用。尖峰排隊先說明順序，照單做雞蛋糕與紅豆餅。",say:"夜市年輕人多，手機點餐我教你。你負責做餐與招呼，我們分工。"},
- center:{name:"活動中心／圖書館助理",loc:"社區活動中心與圖書館",boss:"里長",bossId:"lizhang",mate:"大學生小安",shift:"部分工時 09:00－12:00",rest:"隨時可坐下休息",mode:"task",scene:"center",img:IMG.jobCenter,alt:"阿嬤在圖書館陪長輩用手機，桌上有書",wage:600,payLabel:"部分工時・每班 NT$ 600",effort:"輕：多半坐著，體力較輕",skill:"整理書籍、活動報名、陪長輩用手機",fit:"喜歡安靜、耐心陪人的人",desc:"整理書籍、活動報名、陪長輩用手機。部分工時配合生活，休息自己安排。",say:"這裡不趕時間，你陪長輩用手機、整理書架。部分工時，配合你的生活。",tasks:[
+ night:{name:"甲子夜市小吃攤助手",loc:"甲子夜市・小吃攤",boss:"夜市攤主小哲",bossId:"young",mate:"年輕同事小哲",shift:"傍晚班 17:00－21:00",rest:"班中休息一次，計時暫停",mode:"sim",shopIdx:5,scene:"night",img:IMG.jobNight,alt:"阿公在夜市小吃攤把餐點遞給年輕客人",wage:800,hours:4,hourly:200,payLabel:"2026 時薪 NT$ 200 × 每天 4 小時",effort:"中：尖峰排隊，晚上工作",skill:"手機點餐、行動支付、尖峰排隊應對",fit:"喜歡年輕客人、願意學手機的人",desc:"年輕客人多，手機點餐與行動支付最常用。尖峰排隊先說明順序，照單做雞蛋糕與紅豆餅。",say:"夜市年輕人多，手機點餐我教你。你負責做餐與招呼，我們分工。"},
+ center:{name:"活動中心／圖書館助理",loc:"社區活動中心與圖書館",boss:"里長",bossId:"lizhang",mate:"大學生小安",shift:"部分工時 09:00－12:00",rest:"隨時可坐下休息",mode:"task",scene:"center",img:IMG.jobCenter,alt:"阿嬤在圖書館陪長輩用手機，桌上有書",wage:600,hours:3,hourly:200,payLabel:"2026 時薪 NT$ 200 × 每天 3 小時",effort:"輕：多半坐著，體力較輕",skill:"整理書籍、活動報名、陪長輩用手機",fit:"喜歡安靜、耐心陪人的人",desc:"整理書籍、活動報名、陪長輩用手機。部分工時配合生活，休息自己安排。",say:"這裡不趕時間，你陪長輩用手機、整理書架。部分工時，配合你的生活。",tasks:[
   {title:"陪長輩用手機",who:"atu",text:"阿土伯拿著手機來：「我想跟孫子視訊，可是我又忘記按哪裡了。」",choices:[
    {t:"一步一步陪他按，不搶手機",sub:"陪伴比代做更重要",tip:40,fb:"畫面接通了，阿土伯笑得好大聲。他說下次要自己試試看。",fx:{happy:14,social:14,energy:-3},skill:"phone",mem:["📱","在活動中心陪阿土伯學視訊，成功接通孫子。"]},
    {t:"直接幫他按好",tip:20,fb:"這次通了，但他還是學不會。下次陪他一步一步來。",fx:{happy:8,social:8,energy:-3}}]},
   {title:"整理書籍與活動報名",who:"xiaoan",text:"小安說：「下午有青銀共創活動，報名表在這裡，書架也要整理。」",choices:[
    {t:"先整理書架，再核對報名表",sub:"有條理，慢慢來",tip:40,fb:"書架整齊了，報名名單也清楚。里長說有你在，活動中心很穩。",fx:{happy:10,social:10,energy:-4},skill:"team"},
    {t:"全部堆在一起之後再說",tip:10,fb:"後來找名單花了點時間。下次先分類，會輕鬆很多。",fx:{energy:-5}}]}]},
- care:{name:"社區陪伴員",loc:"社區據點・陪診與課後陪伴",boss:"據點里長",bossId:"lizhang",mate:"女兒阿玲、年輕同事",shift:"上午班 09:00－12:00",rest:"陪伴空檔可休息",mode:"task",scene:"hospital",img:IMG.jobCare,alt:"阿嬤陪阿公在診所外散步，手拿筆記本",wage:700,payLabel:"鐘點・每班 NT$ 700",effort:"輕到中：陪伴為主，不做照護",skill:"陪診、跑腿、課後陪伴、陪學視訊",fit:"有耐心、喜歡陪人聊天的人",desc:"陪診跑腿、課後陪伴、陪阿土伯學視訊。邊界清楚：居服／照服需培訓與資格，洗澡換藥要轉介專業人員。",say:"陪伴是陪他掛號、聽醫生說話、提醒吃藥。真正的照護工作，要有培訓與資格的人來做。",tasks:[
+ care:{name:"社區陪伴員",loc:"社區據點・陪診與課後陪伴",boss:"據點里長",bossId:"lizhang",mate:"女兒阿玲、年輕同事",shift:"上午班 09:00－12:00",rest:"陪伴空檔可休息",mode:"task",scene:"hospital",img:IMG.jobCare,alt:"阿嬤陪阿公在診所外散步，手拿筆記本",wage:720,hours:3,hourly:240,payLabel:"2026 時薪 NT$ 240 × 每天 3 小時",effort:"輕到中：陪伴為主，不做照護",skill:"陪診、跑腿、課後陪伴、陪學視訊",fit:"有耐心、喜歡陪人聊天的人",desc:"陪診跑腿、課後陪伴、陪阿土伯學視訊。邊界清楚：居服／照服需培訓與資格，洗澡換藥要轉介專業人員。",say:"陪伴是陪他掛號、聽醫生說話、提醒吃藥。真正的照護工作，要有培訓與資格的人來做。",tasks:[
   {title:"陪阿土伯回診",who:"atu",text:"阿土伯要去醫院回診，家人不在身邊：「你陪我去好不好？我怕聽不懂醫生說什麼。」",choices:[
    {t:"陪診陪聊，醫囑寫下來給家人",sub:"陪伴做得好，邊界也清楚",tip:50,fb:"阿伯安心看完診，家人打電話謝謝你。",fx:{happy:14,social:14,energy:-5},mem:["🤲","陪阿土伯回診，把醫生交代的事寫給家人。"]},
    {t:"鄰居要你幫忙洗澡換藥，你答應了",tip:10,fb:"里長提醒你：居服／照服需培訓與資格，這類照護要轉介專業人員。你改成陪伴與提醒，安全又安心。",fx:{social:8,energy:-6}}]},
@@ -5751,39 +5741,39 @@ var JOB_PLACES={
 };
 var JOB_RECOMMENDED=["breakfast","grocery","guide"];
 var JOB_ORDER=["breakfast","sausage","douhua","noodle","grocery","market","night","center","guide","care"];
-function jobCard(k){
-  var j=JOB_PLACES[k],sel=JOB.place===k;
-  return '<button class="job-card'+(sel?" sel":"")+'" onclick="JOB.place=\''+k+'\';sndClick();renderJobSelect(true)" aria-pressed="'+sel+'">'+
-  (JOB_RECOMMENDED.indexOf(k)>=0?'<span class="path-badge">推薦</span>':"")+'<span class="path-sel">✓ 選這份</span>'+
-  '<img src="'+j.img+'" alt="'+esc(j.alt)+'"><span class="jc-txt"><h3>'+esc(j.name)+'</h3>'+
+function jobCard(k,label){
+  var j=JOB_PLACES[k],name=label||j.name,sel=JOB.place===k&&(JOB.kindLabel||j.name)===name;
+  return '<button class="job-card'+(sel?" sel":"")+'" onclick="JOB.place=\''+k+'\';JOB.kindLabel=\''+name+'\';sndClick();renderJobSelect(true)" aria-pressed="'+sel+'">'+
+  (!label&&JOB_RECOMMENDED.indexOf(k)>=0?'<span class="path-badge">推薦</span>':"")+'<span class="path-sel">✓ 選這份</span>'+
+  '<img src="'+j.img+'" alt="'+esc(j.alt)+'"><span class="jc-txt"><h3>'+esc(name)+'</h3>'+
+  '<span class="jc-line" style="font-size:19px;font-weight:900;color:#b2341e">2026 時薪 NT$ '+j.hourly+'・每天 '+j.hours+' 小時・共 NT$ '+j.wage+'</span>'+
   '<span class="jc-line"><b>地點</b> '+esc(j.loc)+'・<b>帶你的人</b> '+esc(j.boss)+'</span>'+
-  '<span class="jc-line"><b>薪水</b> '+esc(j.payLabel)+'・<b>體力</b> '+esc(j.effort)+'</span>'+
-  '<span class="jc-line"><b>要學</b> '+esc(j.skill)+'</span>'+
-  '<span class="jc-line"><b>適合</b> '+esc(j.fit)+'</span></span></button>';
+  '<span class="jc-line"><b>體力</b> '+esc(j.effort)+'・<b>適合</b> '+esc(j.fit)+'</span></span></button>';
 }
 function jobResetIfDone(){if(JOB.done){JOB.done=false;JOB.day=1;JOB.totalSalary=0;JOB.totalTips=0;JOB.tomorrow="";}}
 function renderJobSelect(keep){
   stopSim();S.path="job";jobResetIfDone();S.screen="jobselect";
-  var keys=JOB.showAll?JOB_ORDER:JOB_RECOMMENDED;
+  var cards=JOB.showAll?JOB_KINDS.map(function(kd){return jobCard(kd[1],kd[0]);}).join(""):JOB_RECOMMENDED.map(function(k){return jobCard(k);}).join("");
   var cur=JOB_PLACES[JOB.place];
   show(hudHTML("選一份工作，再按下面紅色大按鈕")+
-    '<div class="stage-card"><div class="panel"><span class="quest">銀髮就業・第 '+JOB.day+'／3 天・10 種工作</span><h2>'+esc(S.name)+'，想做哪一份工作？</h2>'+
-    '<p class="desc">先給你 3 種推薦工作，不用一次看十種。選一份就好，收入比較穩定，有班表、休息與固定薪水，金額是劇情設定。</p>'+
-    '<div class="job-grid">'+keys.map(jobCard).join("")+'</div>'+
-    (JOB.showAll?"":'<button class="more-toggle" onclick="JOB.showAll=true;sndClick();renderJobSelect(true)">看全部 10 種工作 ▾</button>')+
+    '<div class="stage-card"><div class="panel"><span class="quest">銀髮就業・25 種工作・第 '+JOB.day+'／3 天</span><h2>'+esc(S.name)+'，想做哪一份工作？</h2>'+
+    '<p class="money-big">2026 時薪 NT$ 196 起・每天 2－4 小時<small>（2026 最低時薪 NT$ 196；金額是劇情設定）</small></p><p class="desc">先推薦 3 種，不用一次看 25 種。</p>'+
+    '<div class="job-grid">'+cards+'</div>'+
+    (JOB.showAll?"":'<button class="more-toggle" onclick="JOB.showAll=true;sndClick();renderJobSelect(true)">看全部 25 種工作 ▾</button>')+
     (JOB.showAll?'<button class="more-toggle" onclick="JOB.showAll=false;sndClick();renderJobSelect(true)">只看 3 種推薦工作 ▴</button>':"")+
     skillChips()+
-    '<button class="big-start path-start" onclick="renderJobBriefing()">▶ 就做「'+esc(cur.name)+'」<small>下一步：看班表、薪水與休息，再打卡上班</small></button>'+
+    '<button class="big-start path-start" onclick="renderJobBriefing()">▶ 就做「'+esc(JOB.kindLabel||cur.name)+'」<small>下一步：看班表、薪水與休息，再打卡上班</small></button>'+
     '<div class="next-row"><button class="btn ghost small" onclick="renderPathSelect()">← 回老街過日子</button><span class="spacer"></span><button class="btn ghost small" onclick="renderHub()">回老街</button></div>'+
     '<div class="brand-foot">新甲子 AFTER 60+｜跨世代互動品牌</div></div></div>',keep);
-  var hs=$("hud-sub");if(hs)hs.textContent="銀髮就業・選工作（10 種）";
+  var hs=$("hud-sub");if(hs)hs.textContent="銀髮就業・選工作（25 種）";
 }
 function renderJobBriefing(){
   stopSim();S.path="job";S.screen="jobbrief";
   var j=JOB_PLACES[JOB.place];
   show(hudHTML("看完班表，按紅色大按鈕打卡上班")+
-    '<div class="stage-card"><div class="panel"><span class="quest">銀髮就業・第 '+JOB.day+'／3 天</span><h2>'+esc(j.name)+'・今天的班表</h2>'+
+    '<div class="stage-card"><div class="panel"><span class="quest">銀髮就業・第 '+JOB.day+'／3 天</span><h2>'+esc(JOB.kindLabel||j.name)+'・今天的班表</h2>'+
     '<img class="banner-img" src="'+j.img+'" alt="'+esc(j.alt)+'">'+
+    '<p class="money-big">2026 時薪 NT$ '+j.hourly+'・每天 '+j.hours+' 小時・共 NT$ '+j.wage+'<small>（劇情設定）</small></p>'+
     (JOB.tomorrow?'<div class="feedback">'+esc(JOB.tomorrow)+'</div>':"")+
     '<div class="ledger">'+
     '<div><span>工作地點</span><b>'+esc(j.loc)+'</b></div>'+
@@ -5801,14 +5791,14 @@ function renderJobBriefing(){
     '<div class="progress-line"><span class="chip got">累計薪水＋小費 NT$ '+(JOB.totalSalary+JOB.totalTips)+'</span></div>'+
     '<button class="big-start" onclick="clockInJob()">▶ 打卡上班<small>'+(j.mode==="fp"?"走進店、站到櫃檯後面煎台，再開始經營":j.mode==="sim"?"站到工作位置，接客人、做餐、出餐結帳":"站到工作位置，照提示完成服務任務")+'</small></button>'+
     '<div class="next-row"><button class="btn ghost small" onclick="renderJobSelect()">← 下一份工作</button><span class="spacer"></span><button class="btn ghost small" onclick="renderPathSelect()">回老街過日子</button></div></div></div>');
-  var hs=$("hud-sub");if(hs)hs.textContent="銀髮就業・"+j.name+"・第 "+JOB.day+"／3 天";
+  var hs=$("hud-sub");if(hs)hs.textContent="銀髮就業・"+(JOB.kindLabel||j.name)+"・第 "+JOB.day+"／3 天";
 }
 function clockInJob(){
   JOB.tomorrow="";JOB.payAdj=0;JOB.tipAdj=0;sndClockIn();
   var j=JOB_PLACES[JOB.place];
   if(j.mode==="fp"){startFP();return;}
   if(j.mode==="task"){startJobTask();return;}
-  SH={path:"就業",duo:false,shop:SHOPS[j.shopIdx],shopName:j.name,loc:null,prep:null,day:JOB.day,phase:"event",events:[],evIdx:0,fb:null,cust:0,order:null,tray:[],earned:0,served:0,perfect:0,upg:{tables:3,speed:1,patience:0,helper:false,dish:false},dayEarned:0,dayServed:0,dayLost:0,dayPerfect:0,dayCost:0,dayBonus:0,dayTips:0,totalCost:0,totalProfit:0,flags:{},tomorrow:"",rentPaid:0,ledgerDay:0,salaryApplied:0,rep:50};
+  SH={path:"就業",duo:false,shop:SHOPS[j.shopIdx],shopName:JOB.kindLabel||j.name,loc:null,prep:null,day:JOB.day,phase:"event",events:[],evIdx:0,fb:null,cust:0,order:null,tray:[],earned:0,served:0,perfect:0,upg:{tables:3,speed:1,patience:0,helper:false,dish:false},dayEarned:0,dayServed:0,dayLost:0,dayPerfect:0,dayCost:0,dayBonus:0,dayTips:0,totalCost:0,totalProfit:0,flags:{},tomorrow:"",rentPaid:0,ledgerDay:0,salaryApplied:0,rep:50};
   shopDayStart();
 }
 var JT=null;
@@ -5866,6 +5856,7 @@ function renderJobSettle(){
   show(hudHTML("看薪水結算，再按紅色大按鈕")+
     '<div class="stage-card"><div class="panel"><span class="quest">銀髮就業・薪水結算・第 '+ls.day+'／3 天</span><h2>打卡下班，今天辛苦了</h2>'+
     '<img class="banner-img" src="'+j.img+'" alt="'+esc(j.alt)+'">'+
+    '<p class="money-big">今天做 '+j.hours+' 小時・2026 時薪 NT$ '+j.hourly+'<small>（劇情設定）</small></p>'+
     '<div class="ledger">'+
     (ls.revenue>0?'<div><span>店裡收入</span><b>NT$ '+ls.revenue+'</b></div>':"")+
     '<div><span>薪水（'+esc(ls.payLabel||j.payLabel)+'）</span><b>NT$ '+ls.wage+'</b></div>'+
@@ -5892,7 +5883,7 @@ function renderJobEnd(){
     stageHTML("temple",{label:"甲子宮廟口",people:[[S.role,322,242,122],["azhu",466,254,106,"阿珠姨"],["atu",196,264,96,"阿土伯"]]},"三天上班完成")+
     '<div class="panel"><span class="quest">銀髮就業・三天完成</span><h2>'+esc(S.name)+'，你被老街需要著</h2>'+
     '<div class="ledger"><div><span>薪水</span><b>NT$ '+JOB.totalSalary+'</b></div><div><span>小費</span><b>NT$ '+JOB.totalTips+'</b></div><div class="total"><span>總收入</span><b>NT$ '+(JOB.totalSalary+JOB.totalTips)+'</b></div></div>'+
-    '<p class="desc" style="margin-top:12px">在'+j.name+'上班三天，你學會了新技能，也讓年輕同事學會看客人臉色。年紀不是問題，經驗就是價值。</p>'+skillChips()+
+    '<p class="desc" style="margin-top:12px">在'+(JOB.kindLabel||j.name)+'上班三天，你學會了新技能，也讓年輕同事學會看客人臉色。年紀不是問題，經驗就是價值。</p>'+skillChips()+
     '<button class="big-start" onclick="JOB.done=false;JOB.day=1;JOB.totalSalary=0;JOB.totalTips=0;renderJobSelect()">▶ 再上三天班<small>換地點也可以，技能會保留</small></button>'+
     '<button class="more-row" style="margin-top:12px" onclick="renderEarnBoard()"><span><b>第二人生多元收入・任務板</b><span>經驗有價，慢慢賺・除了上班，還有教做菜、導覽、接案</span></span><span class="go">去看看</span></button>'+
     '<div class="next-row"><button class="btn ghost" onclick="renderPathSelect()">回老街過日子</button><span class="spacer"></span><button class="btn" onclick="renderHub()">回老街 →</button></div>'+
@@ -8228,7 +8219,7 @@ function fpEndDay(){
   $("fp-end-lost").textContent=FP.lost;
   $("fp-end-title").textContent=FP.served>=8?"生意興隆的一天":FP.served>=4?"忙碌又踏實的早上":"慢慢來，手感會回來";
   $("fp-end-text").textContent=(S.path==="job"
-    ?"阿珠姨回來了：「"+S.name+"，今天辛苦了。」店裡營收 NT$"+FP.money+" 是老闆的；你的薪水時薪 NT$"+JOB.hourly+" × "+JOB.hours+" 小時＝NT$"+FP.wage+"，小費 NT$"+(FP.tips||0)+" 都歸你。技能："+SKILL_META.map(function(m){return m[1]+"★".repeat(JOB.skills[m[0]])}).join("、")+"。"
+    ?"阿珠姨回來了：「"+S.name+"，今天辛苦了。」店裡今日營收 NT$"+FP.money+" 是老闆的；你的薪水 2026 時薪 NT$"+JOB.hourly+" × "+JOB.hours+" 小時＝NT$"+FP.wage+"，小費 NT$"+(FP.tips||0)+" 都歸你。技能："+SKILL_META.map(function(m){return m[1]+"★".repeat(JOB.skills[m[0]])}).join("、")+"。"
     :"阿珠姨回來了：「"+S.name+"，今天辛苦了。老街有你，客人都有口福。」收入已經放進你的錢包。")+"\n換位思考：站一班煎台、被客人催、被嫌慢——這就是長輩上班的一天。回家陪阿公阿嬤吃早餐時，記得這份辛苦。";
   $("fp-wrap").classList.add("fp-pre");
   $("fp-end").classList.remove("hidden");
@@ -8552,7 +8543,7 @@ function startFP(fromTitle){
     JOB.place="breakfast";
     $("fp-start-k").textContent="銀髮就業・早安早餐店・第 "+JOB.day+"／3 天";
     $("fp-start-title").textContent="今天，站到煎台後面上班";
-    $("fp-start-say").textContent=S.name+"，今天上午班 06:00－10:00，時薪 NT$"+JOB.hourly+"，08:30 休息 15 分鐘。我去市場補貨，店交給你。上班遇到大小事，畫面會停下來陪你選，不用怕。";
+    $("fp-start-say").textContent=S.name+"，今天上午班 06:00－10:00，2026 時薪 NT$"+JOB.hourly+"・每天 "+JOB.hours+" 小時，08:30 休息 15 分鐘。我去市場補貨，店交給你。上班遇到大小事，畫面會停下來陪你選，不用怕。";
     $("fp-start-btn").innerHTML="▶ 打卡上班<small>先走進店、站到櫃檯後面煎台，再按開始經營</small>";
   }else{
     $("fp-start-k").textContent="3D 第一人稱・早安早餐店";
@@ -8865,7 +8856,7 @@ function speakLine(who,btn){
 var SAVE_KEY="ama-save-v1",_saveT=null;
 function saveData(){
   return {v:1,at:Date.now(),role:S.role,name:S.name,money:S.money,needs:S.needs,memories:S.memories,clues:S.clues,hearts:S.hearts,scamDone:S.scamDone||{},lifeDone:S.lifeDone||{},emoDone:S.emoDone||{},springDone:S.springDone||{},famDone:S.famDone||{},eraDone:S.eraDone||{},agongDone:S.agongDone||{},homeDone:S.homeDone||{},path:S.path,pathChoice:S.pathChoice,duo:!!S.duo,npcMet:S.npcMet||{},npcTalk:S.npcTalk||0,oppIdx:S.oppIdx||0,npcQuestDone:!!S.npcQuestDone,npcMemory:S.npcMemory||{},dayTime:S.dayTime||0,weather:S.weather||"sunny",phoneBadge:S.phoneBadge||0,jobCursor:S.jobCursor,opening:S.opening||null,body:S.body||null,countyName:S.county?S.county.name:null,neighborQueue:S.neighborQueue||null,scamQueue:S.scamQueue||null,bodyStage:S.bodyStage||0,
-    job:{place:JOB.place,day:JOB.day,totalSalary:JOB.totalSalary,totalTips:JOB.totalTips,skills:JOB.skills,bossRel:JOB.bossRel,rating:JOB.rating,done:JOB.done},
+    job:{place:JOB.place,kindLabel:JOB.kindLabel,day:JOB.day,totalSalary:JOB.totalSalary,totalTips:JOB.totalTips,skills:JOB.skills,bossRel:JOB.bossRel,rating:JOB.rating,done:JOB.done},
     earn:{done:EARN.done,earned:EARN.earned,total:EARN.total,coDone:EARN.coDone,coEarned:EARN.coEarned,coTotal:EARN.coTotal},
     week:{day:W.day},story:{ch:ST.ch,score:ST.score}};
 }
@@ -8894,7 +8885,7 @@ function continueGame(){
   if(d.countyName&&window.COUNTIES){var _c=COUNTIES.filter(function(c){return c.name===d.countyName;})[0];if(_c){S.county=_c;S._countyKeep=true;}}
   if(S.opening&&S.opening.shopLocId&&window.BIZ_LOCS)S.openingShopLoc=BIZ_LOCS.filter(function(l){return l.id===S.opening.shopLocId;})[0]||null;
   if(S.opening&&S.opening.kind&&window.SHOPS)S.openingShopKind=SHOPS.filter(function(sh){return sh.name===S.opening.kind;})[0]||null;
-  if(d.job){JOB.place=d.job.place||JOB.place;JOB.day=d.job.day||1;JOB.totalSalary=d.job.totalSalary||0;JOB.totalTips=d.job.totalTips||0;if(d.job.skills)JOB.skills=d.job.skills;JOB.bossRel=d.job.bossRel==null?50:d.job.bossRel;JOB.rating=d.job.rating==null?50:d.job.rating;JOB.done=!!d.job.done;}
+  if(d.job){JOB.place=d.job.place||JOB.place;JOB.kindLabel=d.job.kindLabel||JOB.kindLabel;JOB.day=d.job.day||1;JOB.totalSalary=d.job.totalSalary||0;JOB.totalTips=d.job.totalTips||0;if(d.job.skills)JOB.skills=d.job.skills;JOB.bossRel=d.job.bossRel==null?50:d.job.bossRel;JOB.rating=d.job.rating==null?50:d.job.rating;JOB.done=!!d.job.done;}
   if(d.earn){EARN.done=d.earn.done||{};EARN.earned=d.earn.earned||{};EARN.total=d.earn.total||0;EARN.coDone=d.earn.coDone||{};EARN.coEarned=d.earn.coEarned||{};EARN.coTotal=d.earn.coTotal||0;}
   if(d.week&&d.week.day)W.day=d.week.day;
   if(d.story){ST.ch=d.story.ch||0;ST.score=d.story.score||0;}
@@ -8920,8 +8911,8 @@ var ACHIEVEMENTS=[
  {name:"家庭課題畢業",desc:"完成退休家庭篇：偏心催婚、遺囑安養、黃昏戀",test:function(){return caseDoneCount('fam')>=FAMILY2_CASES.length;}},
  {name:"陪阿公走一段",desc:"完成阿公文雄專屬劇情",test:function(){return caseDoneCount('agong')>=AGONG_CASES.length;}},
  {name:"阮兜逐角落",desc:"探索阿公阿嬤的家全部物件",test:function(){return homeDoneCount()>=homeTotal();}},
- {name:"多元收入達人",desc:"完成第二人生多元收入全部任務（含 15 種一技之長）",test:function(){return Object.keys(EARN.done).length>=EARN_TASKS.length;}},
- {name:"青銀共創全完成",desc:"完成跨世代共創收入全部任務（含教年輕人 15 種手藝）",test:function(){return Object.keys(EARN.coDone).length>=CO_TASKS.length;}}
+ {name:"多元收入達人",desc:"完成多元化收入全部 25 種",test:function(){return Object.keys(EARN.done).length>=EARN_TASKS.length;}},
+ {name:"青銀共創全完成",desc:"完成青銀共創全部 25 種",test:function(){return Object.keys(EARN.coDone).length>=CO_TASKS.length;}}
 ];
 /* --- 揪家人一起玩：開一桌 / 邀請卡 / 通關小吃（不用房號） --- */
 var PATTERN_ITEMS=[
@@ -10860,9 +10851,7 @@ function routeKinds(routeId){
   if(routeId==="biz")return SHOPS.map(function(sh){return {label:sh.name,shop:sh};});
   if(routeId==="job")return JOB_KINDS.map(function(k){return {label:k[0],place:k[1]};});
   var tasks=(routeId==="earn"?EARN_TASKS:CO_TASKS);
-  var base=tasks.filter(function(t){return !t.craft;});
-  var craft=tasks.filter(function(t){return t.craft;}).slice(0,15);
-  return base.concat(craft).map(function(t){return {label:t.title,task:t};});
+  return tasks.map(function(t){return {label:t.title,task:t};});
 }
 function pickOne(pool){return pool[Math.floor(Math.random()*pool.length)];}
 function shuffledIdx(n){var a=[];for(var i=0;i<n;i++)a.push(i);for(var j=n-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t;}return a;}
@@ -10884,7 +10873,7 @@ function renderRandomOpening(){
   DRAW={county:county,route:route,kind:kind,body:body,family:family,pension:pension,term:term,shopLoc:shopLoc};
   var rows=[
     ["縣市",county.name+"・"+county.street,"先吃"+county.food+"，去"+county.place+"走走"],
-    ["人生",route.label+"・"+kind.label,route.line+"（25種隨機抽一種）"],
+    ["人生",route.label+"・"+kind.label,route.line+"・25種隨機抽一種"+({biz:"・今日營收打烊結算",job:"・2026時薪 NT$196 起",earn:"・接案金額先看清楚",co:"・教學時數與分潤先講好"}[route.id]||"")],
     ["身體",body.label,body.line],
     ["家庭",family.label,family.line],
     ["退休金",pension.label,pension.line],
@@ -10934,6 +10923,7 @@ function confirmRandomOpening(){
   S.openingShopLoc=d.route.id==="biz"?d.shopLoc:null;
   S.openingShopKind=d.route.id==="biz"?d.kind.shop:null;S._shopKindUsed=false;
   S.openingJobPlace=d.route.id==="job"?d.kind.place:null;S._jobKindUsed=false;
+  if(d.route.id==="job"){JOB.place=d.kind.place;JOB.kindLabel=d.kind.label;}
   S.opening={county:d.county.name,route:d.route.id,kind:d.kind.label,bodyId:d.body.id,familyId:d.family.id,
     pensionId:d.pension.id,term:d.term[0],shopLocId:d.route.id==="biz"?d.shopLoc.id:null};
   S.money=Math.max(200,S.money+(d.pension.delta||0)+(d.family.delta||0));
