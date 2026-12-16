@@ -790,6 +790,21 @@
       @media (prefers-reduced-motion: reduce) {
         #briefOverlay .briefTrack { transition: none; }
       }
+      /* ===== v43: 介紹頁合併卡定版（Lin 圈選截圖）— 大標題刪除、副標置頂；
+         「這次的你」人生卡＋四條隨機路＋「特別的路」合併成同一張卡，分享鈕在卡片最下面；
+         8 張輪播大卡與圓點拿掉，整頁一屏看完 ===== */
+      #briefOverlay .briefScroll { overflow-y: auto; flex: 1 1 auto; }
+      #briefOverlay .briefPaths { margin-top: 10px; border-top: 1.5px dashed rgba(30, 91, 55, .35); padding-top: 9px; display: grid; gap: 5px; }
+      #briefOverlay .briefPathsH { font-size: 12px; font-weight: 900; letter-spacing: .22em; color: #1e5b37; margin: 0 0 2px; }
+      #briefOverlay .bpRow { display: flex; gap: 8px; align-items: baseline; font-size: 14.5px; line-height: 1.45; }
+      #briefOverlay .bpK { flex: none; min-width: 78px; font-weight: 900; color: #1e5b37; }
+      #briefOverlay .bpV { font-weight: 700; color: #4a3421; }
+      #briefOverlay .briefSpecRow { display: flex; gap: 10px; align-items: center; margin-top: 11px; background: linear-gradient(135deg, #fff6da 0%, #ffe7bd 100%); border: 2px solid #d98a1f; border-radius: 14px; padding: 9px 12px; }
+      #briefOverlay .briefSpecRow .bIcon { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #1e5b37; color: #ffffff; display: flex; align-items: center; justify-content: center; }
+      #briefOverlay .briefSpecRow .bIcon svg { width: 19px; height: 19px; display: block; }
+      #briefOverlay .briefSpecH { font-size: 15.5px; font-weight: 900; color: #1e5b37; margin: 0; line-height: 1.3; }
+      #briefOverlay .briefSpecP { font-size: 13.5px; font-weight: 600; color: #5a4230; margin: 1px 0 0; line-height: 1.45; }
+      #briefOverlay .briefLifeCard .miniShareBtn { display: block; width: 100%; margin-top: 12px; text-align: center; }
     
       /* ===== v33 每日循環包裝：回家結算＋人生分享卡＋第一天引導 ===== */
       .settleCard { text-align: left; max-width: 430px; }
@@ -890,6 +905,62 @@
         .scSpark, .cardStars, .scAvatarWrap:before, .shareCard.play, #cardOverlay .card.play, .settleCard.play .settleRow { animation: none !important; }
       }
 
+      /* ===== v44: 開局抽卡隨機轉盤＋介紹頁手遊可愛風（Lin：沒有隨機轉盤／介紹頁不像手遊可愛版）
+         轉盤：彩色分格＋金色外環＋紅橘指針，結果一律用 drawLife/drawPaths 已抽定的同一組（不重抽）。
+         介紹頁：比照分享卡/藍天結算同一套——天空藍漸層、白邊金環、紅橘緞帶、星星閃光、白格、橘金立體鈕，
+         拿掉米白文件感底色與深綠描邊；內容結構（副標/這次的你/這次的路/特別的路/分享鈕/開始鈕）不變。 ===== */
+      #wheelOverlay { z-index: 260; background: rgba(38, 30, 66, .55); }
+      .wheelCard { position: relative; width: 100%; max-width: 400px; text-align: center; color: #43300a; border-radius: 28px; padding: 20px 20px 16px; background: linear-gradient(168deg, #63baff 0%, #a5dcff 30%, #ffedb5 66%, #ffb35c 100%); border: 4px solid #fff; box-shadow: 0 0 0 4px #f2a81c, 0 22px 48px rgba(25,35,90,.55); overflow: hidden; animation: gamePopIn .45s cubic-bezier(.2,1.5,.4,1) backwards; }
+      .wheelCard:before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 95% 40% at 50% 0%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%); pointer-events: none; }
+      .wheelTitle { position: relative; z-index: 2; font-size: 25px; font-weight: 900; color: #fff; letter-spacing: 2px; margin: 8px 0 2px; text-shadow: 2.5px 0 0 #c2512f, -2.5px 0 0 #c2512f, 0 2.5px 0 #c2512f, 0 -2.5px 0 #c2512f, 2px 2px 0 #c2512f, -2px 2px 0 #c2512f, 2px -2px 0 #c2512f, -2px -2px 0 #c2512f, 0 9px 16px rgba(140,50,0,.35); }
+      .wheelWrap { position: relative; width: 168px; height: 168px; margin: 12px auto 2px; z-index: 2; }
+      .wheelSpin { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#ff6b5e 0deg 45deg, #ffc93c 45deg 90deg, #4fc96f 90deg 135deg, #38b6ff 135deg 180deg, #b78bff 180deg 225deg, #ff8ac2 225deg 270deg, #ff9f43 270deg 315deg, #4fd8c4 315deg 360deg); border: 7px solid #fff; box-shadow: 0 0 0 5px #f2a81c, inset 0 0 0 3px rgba(255,255,255,.55), 0 12px 26px rgba(120,50,0,.35); }
+      .wheelSpin:after { content: "🎲"; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle, #fffbe9 0%, #ffe9a8 80%, #ffd76e 100%); border: 3.5px solid #fff; box-shadow: 0 0 0 3px #f2a81c, 0 5px 12px rgba(140,70,0,.3); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+      .wheelSpin.spinning { animation: wheelSpinAnim .9s cubic-bezier(.15,.6,.35,1) both; }
+      @keyframes wheelSpinAnim { from { transform: rotate(0deg); } to { transform: rotate(720deg); } }
+      .wheelSpin.done { animation: wheelWiggle .5s ease; }
+      @keyframes wheelWiggle { 0% { transform: scale(1); } 30% { transform: scale(1.07) rotate(2deg); } 60% { transform: scale(.98) rotate(-2deg); } 100% { transform: scale(1); } }
+      .wheelPointer { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); z-index: 3; width: 0; height: 0; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 21px solid #f2512f; filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 3px 3px rgba(140,40,0,.4)); }
+      .wheelStage { position: relative; z-index: 2; font-size: 15.5px; font-weight: 900; color: #a03d08; margin: 7px 0 8px; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+      .wheelRows { position: relative; z-index: 2; display: grid; gap: 6px; }
+      .wheelRow { display: flex; align-items: center; gap: 9px; background: linear-gradient(90deg, rgba(255,255,255,.5), rgba(255,255,255,.28)); border: 2px solid rgba(255,255,255,.75); border-radius: 14px; padding: 5px 7px 5px 11px; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+      .wheelRow.on { background: linear-gradient(90deg, rgba(255,255,255,.97), rgba(255,255,255,.6)); box-shadow: inset 0 0 0 2px #f2a81c, 0 4px 12px rgba(160,90,0,.25); transform: scale(1.02); }
+      .wheelK { flex: none; font-size: 13.5px; font-weight: 900; color: #c2512f; letter-spacing: .05em; white-space: nowrap; }
+      .wheelWin { flex: 1; min-width: 0; background: rgba(255,251,233,.92); border-radius: 10px; padding: 6px 9px; overflow: hidden; box-shadow: inset 0 2px 5px rgba(160,90,0,.18); text-align: left; }
+      .wheelText { display: block; font-size: 15.5px; font-weight: 800; color: #6b4a12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .wheelText.landed { color: #b3541e; animation: settlePop .4s cubic-bezier(.2,1.6,.4,1) backwards; }
+      .wheelSkip { position: relative; z-index: 2; margin-top: 12px; background: rgba(255,255,255,.88); color: #a03d08; border: 2.5px solid #fff; box-shadow: 0 3px 0 #d98a1f, 0 6px 12px rgba(140,70,0,.25); border-radius: 999px; font-family: inherit; font-size: 14.5px; font-weight: 900; padding: 8px 22px; cursor: pointer; }
+      .wheelSkip:active { transform: translateY(2px); box-shadow: 0 1px 0 #d98a1f; }
+      @media (prefers-reduced-motion: reduce) { .wheelCard, .wheelSpin.spinning, .wheelSpin.done, .wheelText.landed { animation: none !important; } }
+      /* --- 介紹頁合併卡換手遊可愛風（只換視覺，結構不動） --- */
+      #briefOverlay { background: rgba(38, 30, 66, .45); }
+      #briefOverlay .briefVeil { background: rgba(43, 26, 8, .16); }
+      #briefOverlay .briefCard { background: linear-gradient(168deg, #63baff 0%, #a5dcff 30%, #ffedb5 68%, #ffb35c 100%); border: 4px solid #fff; box-shadow: 0 0 0 4px #f2a81c, 0 22px 48px rgba(25,35,90,.5); border-radius: 28px; color: #43300a; animation: gamePopIn .45s cubic-bezier(.2,1.5,.4,1) backwards; }
+      #briefOverlay .briefCard:before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 95% 40% at 50% 0%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%); pointer-events: none; }
+      #briefOverlay .briefRibbon { align-self: center; position: relative; z-index: 2; margin-bottom: 9px; }
+      #briefOverlay .briefSub, #briefOverlay .briefScroll, #briefOverlay .briefBtn { position: relative; z-index: 2; }
+      #briefOverlay .briefSub { color: #fff; font-size: 17.5px; font-weight: 900; letter-spacing: .08em; text-shadow: 2px 0 0 #c2512f, -2px 0 0 #c2512f, 0 2px 0 #c2512f, 0 -2px 0 #c2512f, 1.5px 1.5px 0 #c2512f, -1.5px 1.5px 0 #c2512f, 1.5px -1.5px 0 #c2512f, -1.5px -1.5px 0 #c2512f, 0 6px 12px rgba(140,50,0,.35); }
+      #briefOverlay .scSpark.bs1 { top: 58px; left: 12px; font-size: 20px; }
+      #briefOverlay .scSpark.bs2 { top: 128px; right: 12px; font-size: 16px; animation-delay: .5s; }
+      #briefOverlay .scSpark.bs3 { bottom: 128px; left: 10px; font-size: 15px; animation-delay: .9s; }
+      #briefOverlay .scSpark.bs4 { bottom: 76px; right: 14px; font-size: 19px; animation-delay: .3s; }
+      #briefOverlay .briefLifeCard { background: linear-gradient(180deg, rgba(255,255,255,.74), rgba(255,255,255,.46)); border: 3px solid #fff; box-shadow: inset 0 0 0 2px rgba(242,168,28,.55), 0 10px 22px rgba(140,80,0,.22); border-radius: 22px; padding: 14px 15px 13px; }
+      #briefOverlay .briefLifeH { color: #c2512f; }
+      #briefOverlay .briefLifeName { color: #fff; font-size: 26px; letter-spacing: 1px; text-shadow: 2.5px 0 0 #c2512f, -2.5px 0 0 #c2512f, 0 2.5px 0 #c2512f, 0 -2.5px 0 #c2512f, 2px 2px 0 #c2512f, -2px 2px 0 #c2512f, 2px -2px 0 #c2512f, -2px -2px 0 #c2512f, 0 8px 14px rgba(140,50,0,.35); }
+      #briefOverlay .briefLifeFrom { color: #7a3c07; }
+      #briefOverlay .briefLifeStory { color: #5b3405; background: linear-gradient(180deg, #fffaf0, #ffe9bd); border: 2.5px dashed #f2a81c; border-radius: 14px; padding: 9px 12px; margin-top: 7px; box-shadow: 0 4px 10px rgba(160,90,0,.13); }
+      #briefOverlay .briefPaths { border-top: 2px dashed rgba(201, 120, 10, .55); }
+      #briefOverlay .briefPathsH { color: #c2512f; }
+      #briefOverlay .bpRow { background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(255,255,255,.45)); border: 2px solid #fff; border-radius: 12px; padding: 7px 11px; box-shadow: 0 2px 5px rgba(160,90,0,.13); align-items: center; }
+      #briefOverlay .bpK { color: #c2512f; min-width: 84px; }
+      #briefOverlay .bpV { color: #4a2f08; }
+      #briefOverlay .briefSpecRow { background: linear-gradient(135deg, #ffe27a, #ffb52e); border: 2.5px solid #fff; box-shadow: 0 4px 0 #d98a1f, 0 8px 16px rgba(160,90,0,.25); border-radius: 16px; }
+      #briefOverlay .briefSpecRow .bIcon { background: linear-gradient(180deg, #ff8a5c, #f2512f); box-shadow: 0 3px 0 #c23a1e; }
+      #briefOverlay .briefSpecH { color: #7a2400; }
+      #briefOverlay .briefSpecP { color: #6b3410; }
+      #briefOverlay .briefBtn { background: linear-gradient(180deg, #ffc93c, #ff9f1a); border: 3px solid #fff; color: #5b2d00; box-shadow: 0 5px 0 #d97a06, 0 12px 22px rgba(120,50,0,.35), inset 0 0 0 2px rgba(224,138,0,.65); text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+      #briefOverlay .briefBtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #d97a06, 0 6px 12px rgba(120,50,0,.3), inset 0 0 0 2px rgba(224,138,0,.65); }
+
       /* ===== v35: 人物落地感＋手遊感動作（主角／NPC／遠端玩家共用 .char） =====
          腳下橢圓影（柔邊、中心對齊腳底線）、待機 2 秒呼吸浮動、走路雙步彈跳＋左右輕擺、
          影子與身體同週期同步縮放；停步由 JS 加 .settling 播一次收勢，不瞬間定格。 */
@@ -938,10 +1009,10 @@
       @media (prefers-reduced-motion: reduce) {
         .char .shadow, .char.walking .shadow, .char.settling .shadow { animation: none !important; }
       }
-      /* ===== v36: 進遊戲改橫式版面＋任務面板合併簡化 =====
-         開場／選角／介紹頁維持直式不動；body.playing（state.started=true）後切成邏輯橫式版面：
-         直式手機把 #playRoot 與遊戲中 overlay 整體旋轉 90 度成橫向全螢幕，電腦橫式直接套用同一套版面；
-         離開回開場（started=false）自動恢復直式。
+      /* ===== v36: 進遊戲版面＋任務面板合併簡化（v43 改直式，見 v43 註記） =====
+         開場／選角／介紹頁維持直式不動；body.playing（state.started=true）後套用遊玩版面：
+         v36 原設計為旋轉 90 度橫式，v43 已改為直式原生呈現（旋轉規則全數移除）；
+         離開回開場（started=false）自動恢復開場版面。
          任務面板合併：主線一行＋「每日／好感／圖鑑／錢包」小字一行（#metaRow）常駐顯示；
          支線細節與任務總覽／賺錢路線按鈕收進 #sideBox，點開（objToggle 或點面板）才展開；
          左下角舊狀態列 #statusChip 整個移除，數據改寫進 #metaRow，遊戲畫面變大。 */
@@ -955,9 +1026,9 @@
       #objective.collapsed #objChap { display: inline; }
       #objective.collapsed .txt { white-space: normal; overflow: visible; text-overflow: clip; }
       /* 遊玩中橫式版面：任務面板左上／搖桿左下／互動鈕右下／聊天右下收合 */
-      body.playing #objective { top: 10px; right: auto; max-width: min(460px, 54%); max-height: 82%; }
+      body.playing #objective { top: 10px; right: auto; max-width: min(420px, 60%); max-height: 82%; }
       body.playing #joy { left: 16px; right: auto; }
-      body.playing #chat { position: absolute; left: auto; right: 12px; bottom: calc(12px + var(--safe-b)); width: min(400px, 44%); }
+      body.playing #chat { position: absolute; left: auto; right: 12px; bottom: calc(12px + var(--safe-b)); width: min(300px, calc(100% - 152px)); }
       body.playing #talkBtn { left: auto !important; right: 16px; top: auto !important; bottom: calc(72px + var(--safe-b)); transform: none; }
       body.playing #dlg { width: min(640px, 60%); bottom: 16px; }
       body.playing #spawnHint { top: 76px; }
@@ -965,7 +1036,7 @@
          只作用於 body.playing＋.collapsed：主線目標一行小字（過長省略號）＋錢包小字＋展開鈕，
          寬度約畫面 36%、高度約一行；每日／好感／圖鑑那行收合時藏起來，點展開才全部顯示。
          展開狀態與直式開場／選角／介紹頁完全不動，數據與展開邏輯未改。 */
-      body.playing #objective.collapsed { display: flex; align-items: center; gap: 8px; max-width: 36%; padding: 6px 8px 6px 12px; }
+      body.playing #objective.collapsed { display: flex; align-items: center; gap: 8px; max-width: 60%; padding: 6px 8px 6px 12px; }
       body.playing #objective.collapsed .objHead { display: contents; }
       body.playing #objective.collapsed .objHead > span { display: none; }
       body.playing #objective.collapsed #objToggle { order: 3; width: 30px; height: 30px; margin: 0; font-size: 17px; }
@@ -975,11 +1046,9 @@
       body.playing #objective.collapsed #metaRow .mFix:not(:last-child) { display: none; }
       body.playing #objective.collapsed #metaRow .mFix:last-child { font-size: 0; }
       body.playing #objective.collapsed #metaWallet { font-size: 12.5px; }
-      /* 直式手機進遊戲：舞台（#playRoot）與遊戲中 overlay 旋轉 90 度成橫式全螢幕 */
-      @media (orientation: portrait) {
-        body.playing #playRoot { position: fixed; left: 0; top: 0; z-index: 5; width: 100dvh; height: 100dvw; transform-origin: 0 0; transform: translate(100dvw, 0) rotate(90deg); }
-        body.playing .overlay { inset: auto; left: 0; top: 0; width: 100dvh; height: 100dvw; transform-origin: 0 0; transform: translate(100dvw, 0) rotate(90deg); }
-      }
+      /* ===== v43: 全部遊戲畫面統一改直式（Lin 定版，推翻 v36 橫式遊玩） =====
+         v36 的 90 度旋轉規則已移除：遊玩全程直式原生呈現，#playRoot 與 overlay 不再旋轉；
+         電腦寬螢幕把舞台置中成直式欄寬（見下方 v43 區塊），手機直式即正式體驗。 */
       /* ===== v39: 手遊式劇情模式（Lin 核准） =====
          進入正式對話（playSeq）時 body 加 .inStory：任務面板／搖桿／聊天／圖示鈕列／互動鈕／出生提示
          全部淡出隱藏，畫面只剩場景、人物與對話框；對話結束自動移除 .inStory 恢復。
@@ -1045,6 +1114,32 @@
       #dlg .text { font-size: 22px; line-height: 1.5; min-height: 66px; margin-top: 8px; }
       body.playing #dlg { min-height: 128px; }
       body.playing #dlg .text { font-size: 22px; padding-right: 148px; }
+      /* ===== v43: 直式統一版面補強 =====
+         劇情對話框在直式遊玩時高約畫面 1/4（22px／2 行分段／大圖名牌沿用 v39・v41）；
+         電腦寬螢幕把遊玩舞台置中成直式欄寬，鏡頭以欄寬計算、不破版。 */
+      body.playing #dlg { min-height: min(25dvh, 280px); }
+      /* 直式窄屏：收合窄條再略縮到 56%，避開右上圖示鈕列，不擋畫面中央 */
+      body.playing #objective.collapsed { max-width: 56%; }
+      @media (min-width: 900px) {
+        #playRoot { width: min(480px, 100%); margin-left: auto; margin-right: auto; box-shadow: 0 0 44px rgba(90, 55, 10, .25); }
+      }
+      /* ===== v45: 直式輕量版面定版（發布版補強） =====
+         全部遊戲畫面統一改直式後，遊玩版面不再沿用橫式假設：
+         直式時任務面板移到右上圖示鈕列下方（不再與圖示鈕同列重疊），
+         收合窄條可橫跨整行、展開面板滿寬可讀；劇情對話框維持約畫面 25% 高，
+         但文字不再被橫式版預留的右側按鈕空間擠成窄欄，選項鈕改回框內流動排列；
+         搖桿左下、聊天右下且預設收合，單手可玩。橫式（電腦寬螢幕）維持既有版面不動。 */
+      @media (orientation: portrait) {
+        body.playing #objective { top: 60px; left: 10px; right: 10px; max-height: 62dvh; }
+        body.playing #objective.collapsed { max-width: calc(100% - 20px); }
+        body.playing #objective:not(.collapsed) { max-width: calc(100% - 20px); }
+        body.playing #spawnHint { top: 122px; }
+        body.playing #dlg .text { padding-right: 0; }
+        body.playing #dlg .acts { position: static; margin-top: 8px; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+        body.playing #dlgFace { width: 84px; height: 84px; }
+        body.playing #dlg.hasFace { padding-left: 110px; }
+        body.playing #dlg.hasFace #dlgNameRow { left: 104px; }
+      }
     </style>
   </head>
   <body>
@@ -1258,7 +1353,8 @@
       <img class="briefBg" src="assets/opening_anim.webp" alt="" draggable="false" />
       <div class="briefVeil" aria-hidden="true"></div>
       <div class="card briefCard">
-        <h1 class="briefTitle">這是一款讓年輕人，瞭解阿公、阿嬤生活的遊戲</h1>
+        <span class="scSpark bs1">✦</span><span class="scSpark bs2">✦</span><span class="scSpark bs3">✦</span><span class="scSpark bs4">✦</span>
+        <span class="scRibbon briefRibbon">阿嬤的第二人生</span>
         <p class="briefSub">退休之後，不是故事的結束，是第二人生的開始。</p>
         <div class="briefScroll">
           <div class="briefLifeCard" id="briefLifeCard">
@@ -1266,55 +1362,39 @@
             <p class="briefLifeName" id="briefLifeName"></p>
             <p class="briefLifeFrom" id="briefLifeFrom"></p>
             <p class="briefLifeStory" id="briefLifeStory"></p>
-            <button class="miniShareBtn" id="briefShareBtn" type="button">📸 這是我的人生卡・截圖分享</button>
-          </div>
-          <div class="briefStage" id="briefStage">
-            <div class="briefTrack" id="briefTrack">
-              <div class="briefSlide">
-                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 5.2 4h13.6L20 7.5"/><path d="M4 7.5h16"/><path d="M4 7.5c0 1.5 1.2 2.6 2.7 2.6 1 0 1.9-.5 2.3-1.3.4.8 1.3 1.3 2.3 1.3s1.9-.5 2.4-1.3c.4.8 1.3 1.3 2.3 1.3 1.5 0 2.7-1.1 2.7-2.6"/><path d="M5.5 11.5V20h13v-8.5"/><path d="M9.5 20v-4.5h5V20"/></svg></span>
-                <h3>銀髮創業</h3>
-                <p>自己開店當老闆</p>
-              </div>
-              <div class="briefSlide">
-                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M2.5 12.5h19"/></svg></span>
-                <h3>銀髮就業</h3>
-                <p>再去上班，被刁難也要撐住</p>
-              </div>
-              <div class="briefSlide">
-                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7A2.5 2.5 0 0 1 6 4.5h12.5v2"/><path d="M3.5 7v10A2.5 2.5 0 0 0 6 19.5h14.5v-11H6A2.5 2.5 0 0 1 3.5 7Z"/><circle cx="16.5" cy="14" r="1.2"/></svg></span>
-                <h3>多元化收入</h3>
-                <p>接案、擺攤，多一種收入</p>
-              </div>
-              <div class="briefSlide">
-                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20v-1.2A4.8 4.8 0 0 1 8.3 14h1.4a4.8 4.8 0 0 1 4.8 4.8V20"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M17.8 14.3a4.8 4.8 0 0 1 2.7 4.5V20"/></svg></span>
-                <h3>青銀共創</h3>
-                <p>跟年輕人一起做一件事</p>
-              </div>
-              <div class="briefSlide">
-                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.4v5.4c0 4.5-2.9 7.6-7 9.2-4.1-1.6-7-4.7-7-9.2V5.4Z"/><path d="M9.2 11.6l2 2 3.6-3.8"/></svg></span>
-                <h3>防詐騙</h3>
-                <p>守住一輩子的積蓄</p>
-              </div>
-              <div class="briefSlide">
-                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.8 12 4l8 6.8"/><path d="M6 9.3V20h12V9.3"/><path d="M10 20v-4.5h4V20"/></svg></span>
-                <h3>子女與婆媳相處</h3>
-                <p>家人之間的心結</p>
-              </div>
-              <div class="briefSlide">
-                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg></span>
-                <h3>做志工、做義工</h3>
-                <p>把時間給需要的人</p>
-              </div>
-              <div class="briefSlide special">
-                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/><path d="M4 12h3.5l1.5-2.5 2.5 5 1.5-2.5H20"/></svg></span>
-                <h3>特別的路</h3>
-                <p>身體不好、不能賺錢的長輩，日子怎麼過</p>
+            <div class="briefPaths" id="briefPaths"></div>
+            <div class="briefSpecRow">
+              <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/><path d="M4 12h3.5l1.5-2.5 2.5 5 1.5-2.5H20"/></svg></span>
+              <div>
+                <p class="briefSpecH">特別的路</p>
+                <p class="briefSpecP">身體不好、不能賺錢的長輩，日子怎麼過</p>
               </div>
             </div>
+            <button class="miniShareBtn" id="briefShareBtn" type="button">📸 這是我的人生・截圖分享</button>
           </div>
-          <div class="briefDots" id="briefDots"></div>
         </div>
         <button class="big briefBtn" id="briefStartBtn" type="button">開始第二人生</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="wheelOverlay">
+      <span class="scSpark s1">✦</span><span class="scSpark s2">✦</span><span class="scSpark s3">✦</span><span class="scSpark s4">✦</span>
+      <div class="wheelCard">
+        <span class="scRibbon">命運轉盤</span>
+        <p class="wheelTitle" id="wheelTitle">抽你的第二人生</p>
+        <div class="wheelWrap">
+          <div class="wheelPointer" aria-hidden="true"></div>
+          <div class="wheelSpin" id="wheelSpin" aria-hidden="true"></div>
+        </div>
+        <p class="wheelStage" id="wheelStageLabel">抽你的第二人生…</p>
+        <div class="wheelRows">
+          <div class="wheelRow" id="wheelRowLife"><span class="wheelK">👤 身分</span><span class="wheelWin"><span class="wheelText" id="wheelLifeText">？？？</span></span></div>
+          <div class="wheelRow" id="wheelRowStartup"><span class="wheelK">🏪 創業</span><span class="wheelWin"><span class="wheelText" id="wheelStartupText">？？？</span></span></div>
+          <div class="wheelRow" id="wheelRowJob"><span class="wheelK">💼 就業</span><span class="wheelWin"><span class="wheelText" id="wheelJobText">？？？</span></span></div>
+          <div class="wheelRow" id="wheelRowMulti"><span class="wheelK">🎨 多元化收入</span><span class="wheelWin"><span class="wheelText" id="wheelMultiText">？？？</span></span></div>
+          <div class="wheelRow" id="wheelRowCoop"><span class="wheelK">🤝 青銀共創</span><span class="wheelWin"><span class="wheelText" id="wheelCoopText">？？？</span></span></div>
+        </div>
+        <button class="wheelSkip" id="wheelSkipBtn" type="button">跳過 ▸ 直接看結果</button>
       </div>
     </div>
 
@@ -1656,8 +1736,8 @@
 
     var STAGES = ["0","0b","1","2","3","3b","4","4b","5","6","6b","7","done"];
     var OBJECTIVES = {
-      "0":  ["序章", "在家裡醒來，退休的第一天"],
-      "0b": ["序章", "到客廳撕下日曆，畫個笑臉"],
+      "0":  ["序章", "在廟口廣場開始，退休的第一天"],
+      "0b": ["序章", "在廣場撕下日曆，畫個笑臉"],
       "1":  ["序章", "去甲子宮廟口，跟廟公報喜"],
       "2":  ["第 1 章", "去早安早餐店，看看阿珠姨怎麼了"],
       "3":  ["第 1 章", "傍晚去夜市，找阿明伯聊聊"],
@@ -1727,6 +1807,26 @@
       if (!lf) return "";
       return "身分是" + lf.role + "，來自" + lf.origin + (lf.place ? "，現在住在" + lf.place : "") + "。";
     }
+    /* v43: 這次的路 — 開新局抽 500 人生時，同步從四條賺錢路線的機會池各抽 1 種，
+       跟人生一起存進存檔（life 同層的 paths 欄位）；續玩讀回不重抽、舊存檔自動補抽。
+       只影響開局抽定與介紹頁卡面顯示，遊戲內每日機會池邏輯不動。 */
+    var paths = null;
+    var pendingPaths = null;
+    var PATH_LABELS = [["startup", "創業"], ["job", "就業"], ["multi", "多元化收入"], ["coop", "青銀共創"]];
+    function drawPaths() {
+      function pick(pool) { return pool[Math.floor(Math.random() * pool.length)].t; }
+      return { startup: pick(EARN_STARTUP), job: pick(EARN_JOB), multi: pick(EARN_MULTI), coop: pick(EARN_COOP) };
+    }
+    function renderBriefPaths(p) {
+      var box = $("briefPaths");
+      if (!box) return;
+      if (!p) { box.innerHTML = ""; return; }
+      var h = '<p class="briefPathsH">這次的路</p>';
+      for (var i = 0; i < PATH_LABELS.length; i++) {
+        h += '<div class="bpRow"><span class="bpK">' + PATH_LABELS[i][1] + '</span><span class="bpV">' + (p[PATH_LABELS[i][0]] || "") + '</span></div>';
+      }
+      box.innerHTML = h;
+    }
     function displayName(route, nm) {
       if (/阿嬤$|阿公$/.test(nm)) return nm;
       return nm + (route === "M" ? "阿公" : "阿嬤");
@@ -1738,7 +1838,7 @@
     var objCollapsed = true;
     function save() {
       if (!state.started) return;
-      try { localStorage.setItem(SAVE_KEY, JSON.stringify({ wv: 2, name: state.name, route: state.route, stage: state.stage, choices: state.choices, x: Math.round(player.x), y: Math.round(player.y), scene: scene, daily: daily, aff: aff, codex: codexGot, title: titleEarned, side: side, spec: spec, earn: earn, objCollapsed: objCollapsed, life: life, dayLog: dayLog, guide: guide })); } catch (e) {}
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify({ wv: 2, name: state.name, route: state.route, stage: state.stage, choices: state.choices, x: Math.round(player.x), y: Math.round(player.y), scene: scene, daily: daily, aff: aff, codex: codexGot, title: titleEarned, side: side, spec: spec, earn: earn, objCollapsed: objCollapsed, life: life, paths: paths, dayLog: dayLog, guide: guide })); } catch (e) {}
     }
     function applyObjCollapsed() {
       var p = $("objective"); if (!p) return;
@@ -1812,8 +1912,8 @@
 
     /* ================= build world ================= */
     var stageEl = $("stage"), wrapEl = $("gameWrap");
-    /* v36: 把遊戲舞台與聊天面板包進 #playRoot，進遊戲後（body.playing）直式手機整體旋轉 90 度成橫式；
-       開場／選角／介紹頁不在遊玩狀態，不受影響。rotActive() 供指標座標換算判斷是否處於旋轉狀態。 */
+    /* v36→v43: 把遊戲舞台與聊天面板包進 #playRoot；v43 起全部畫面統一改直式，
+       不再旋轉，指標／搖桿座標直接使用未旋轉的版面座標（舊 rotActive 換算已移除）。 */
     (function wrapPlayRoot() {
       var gw = $("gameWrap"), ch = $("chat");
       if (!gw || !ch || gw.parentNode.id === "playRoot") return;
@@ -1823,9 +1923,6 @@
       root.appendChild(gw);
       root.appendChild(ch);
     })();
-    function rotActive() {
-      return document.body.classList.contains("playing") && !!(window.matchMedia && window.matchMedia("(orientation: portrait)").matches);
-    }
     var obstacles = [];
     (function buildWorld() {
       stageEl.innerHTML = "";
@@ -1902,8 +1999,8 @@
 
     /* ================= 出生點（定案）：甲子宮廟口前廣場 =================
        所有新玩家同一個出生點：廟口廣場（廟公所在廟埕南側空地）。
-       序章在家裡進行（醒來、撕日曆），序章完成出門後才傳送來這裡；
-       重開／繼續遊戲也回到這裡（序章未完成的主線步驟除外，仍留在家裡）。
+       v43 定版：新玩家選角＋介紹頁完成後直接下放廣場，序章對話改在廣場開場呈現，
+       不再先出現在家裡；重開／繼續遊戲也回到這裡（舊存檔序章未完成的主線步驟除外，仍留在家裡）。
        多人連線時出生點同為此廣場：templeSpawn() 在廣場範圍內小幅隨機散開，
        每位玩家呼叫都會得到不同的落點，不會完全疊在同一格。 */
     /* v38: 落點改到廟門正對面、廟埕廣場正中央（舊座標 (450,1300) ×1.3）；
@@ -2129,7 +2226,7 @@
     }
     var view = { s: 1, ox: 0, oy: 0 };
     function fitView() {
-      /* v36: 改用 clientWidth/clientHeight（版面邏輯尺寸）；旋轉狀態下 getBoundingClientRect 是未旋轉的外框，會算錯鏡頭 */
+      /* v36→v43: 改用 clientWidth/clientHeight（版面邏輯尺寸）計算鏡頭；v43 起不再旋轉，尺寸即實際呈現尺寸 */
       var r = { width: wrapEl.clientWidth || 1, height: wrapEl.clientHeight || 1 };
       /* v10: 小鎮是 2400×1720 的大世界——鏡頭只取一部分、跟著主角捲動（到邊界自動停住），
          不再把整張圖硬縮進一屏；室內維持 1200×860 單人場景、原本的 cover 取景不變 */
@@ -2262,9 +2359,8 @@
     function stagePointer(ev) {
       if (!state.started || dlgOpen) return;
       var r = wrapEl.getBoundingClientRect();
-      /* v36: 旋轉狀態下先把螢幕座標換回舞台的版面座標（lx=螢幕Y、ly=螢幕右緣-X），再套原本的鏡頭換算 */
+      /* v43: 直式原生呈現、不再旋轉，螢幕座標直接套鏡頭換算 */
       var lx = ev.clientX - r.left, ly = ev.clientY - r.top;
-      if (rotActive()) { lx = ev.clientY - r.top; ly = (r.left + r.width) - ev.clientX; }
       var wx = (lx - view.ox) / view.s, wy = (ly - view.oy) / view.s;
       pendingTalk = null; pendingObj = null; pendingEnter = false; pendingExit = false;
       var B = BOUNDS[scene];
@@ -2412,8 +2508,8 @@
       ]
     };
     var OBJECTIVES_M = {
-      "0":  ["序章", "在家裡醒來，退休的第一天"],
-      "0b": ["序章", "到客廳撕下日曆，寫下新的開始"],
+      "0":  ["序章", "在廟口廣場開始，退休的第一天"],
+      "0b": ["序章", "在廣場撕下日曆，寫下新的開始"],
       "1":  ["序章", "去甲子宮廟口，找老朋友阿土伯"],
       "2":  ["第 1 章", "去早安早餐店，阿珠姨出事了"],
       "3":  ["第 1 章", "傍晚去夜市，找阿明伯聊聊"],
@@ -2855,7 +2951,83 @@
       briefAuto = setInterval(function () { briefIdx = (briefIdx + 1) % briefCount; briefRender(); }, 2500);
     }
     function briefAutoStop() { if (briefAuto) { clearInterval(briefAuto); briefAuto = null; } }
-    function startBriefFx() { briefIdx = 0; briefRender(); briefAutoStart(); }
+    /* ===== v44: 開局抽卡隨機轉盤（Lin：沒有隨機轉盤） =====
+       選角完成先進轉盤：身分在人生池候選間滾動減速、停在 drawLife 已抽定的那筆；
+       再依序抽創業→就業→多元化收入→青銀共創（老虎機滾動窗），全部停好才進介紹頁。
+       結果一律用 pendingLife/pendingPaths 本人，不重抽；點畫面可跳過；續玩/舊存檔補抽不播。 */
+    var wheelTimers = [];
+    var wheelState = null;
+    function wheelLater(fn, ms) { wheelTimers.push(setTimeout(fn, ms)); }
+    function wheelClearTimers() { for (var i = 0; i < wheelTimers.length; i++) clearTimeout(wheelTimers[i]); wheelTimers = []; }
+    function sfxTick() { if (!ac() || muted || !sfxOn) return; tone(92, AC.currentTime, 0.045, "square", 0.045); }
+    function sfxLand() { if (!ac() || muted || !sfxOn) return; var t = AC.currentTime; tone(79, t, 0.12, "triangle", 0.13); tone(91, t + 0.08, 0.24, "triangle", 0.12); }
+    function slotRoll(el, pool, finalText, dur, done) {
+      var start = Date.now();
+      (function frame() {
+        if (!wheelState) return;
+        var p = (Date.now() - start) / dur;
+        if (p >= 1) { el.textContent = finalText; el.classList.add("landed"); sfxLand(); done(); return; }
+        var item = pool[Math.floor(Math.random() * pool.length)];
+        el.textContent = typeof item === "string" ? item : (item.role || item.t);
+        if (Math.random() < 0.8) sfxTick();
+        wheelLater(frame, 45 + Math.pow(p, 2.2) * 330);
+      })();
+    }
+    function startDrawWheel(route, onDone) {
+      var pool = route === "M" ? LIFE_POOL_M : LIFE_POOL_F;
+      var lifeItems = [];
+      for (var i = 0; i < pool.length; i++) lifeItems.push({ role: pool[i][0] });
+      var steps = [
+        { pool: lifeItems, finalText: pendingLife.role, el: $("wheelLifeText"), row: $("wheelRowLife") },
+        { pool: EARN_STARTUP, finalText: pendingPaths.startup, el: $("wheelStartupText"), row: $("wheelRowStartup") },
+        { pool: EARN_JOB, finalText: pendingPaths.job, el: $("wheelJobText"), row: $("wheelRowJob") },
+        { pool: EARN_MULTI, finalText: pendingPaths.multi, el: $("wheelMultiText"), row: $("wheelRowMulti") },
+        { pool: EARN_COOP, finalText: pendingPaths.coop, el: $("wheelCoopText"), row: $("wheelRowCoop") }
+      ];
+      wheelState = { steps: steps, onDone: onDone, finished: false };
+      for (var j = 0; j < steps.length; j++) { steps[j].el.textContent = "？？？"; steps[j].el.classList.remove("landed"); steps[j].row.classList.remove("on"); }
+      var spin = $("wheelSpin");
+      spin.classList.remove("spinning"); spin.classList.remove("done");
+      $("wheelStageLabel").textContent = "抽你的第二人生…";
+      $("wheelOverlay").classList.remove("hidden");
+      if (typeof sfxCard === "function") sfxCard();
+      runWheelStep(0);
+    }
+    function runWheelStep(i) {
+      if (!wheelState) return;
+      if (i >= wheelState.steps.length) { finishWheel(false); return; }
+      var s = wheelState.steps[i];
+      for (var j = 0; j < wheelState.steps.length; j++) wheelState.steps[j].row.classList.remove("on");
+      s.row.classList.add("on");
+      $("wheelStageLabel").textContent = i === 0 ? "先抽你的身分…" : (i === 1 ? "再抽你的四條路…" : "繼續抽…");
+      var spin = $("wheelSpin");
+      spin.classList.remove("done"); spin.classList.remove("spinning");
+      void spin.offsetWidth;
+      spin.style.animationDuration = (i === 0 ? 1.15 : 0.85) + "s";
+      spin.classList.add("spinning");
+      slotRoll(s.el, s.pool, s.finalText, i === 0 ? 1150 : 850, function () {
+        spin.classList.remove("spinning");
+        spin.classList.add("done");
+        wheelLater(function () { runWheelStep(i + 1); }, 220);
+      });
+    }
+    function finishWheel(skipped) {
+      if (!wheelState || wheelState.finished) return;
+      wheelState.finished = true;
+      wheelClearTimers();
+      var ws = wheelState; wheelState = null;
+      for (var j = 0; j < ws.steps.length; j++) { ws.steps[j].el.textContent = ws.steps[j].finalText; ws.steps[j].el.classList.add("landed"); ws.steps[j].row.classList.remove("on"); }
+      var spin = $("wheelSpin");
+      spin.classList.remove("spinning"); spin.classList.add("done");
+      $("wheelOverlay").classList.add("hidden");
+      if (!skipped && typeof sfxCelebrate === "function") sfxCelebrate();
+      ws.onDone();
+    }
+    $("wheelSkipBtn").addEventListener("click", function (e) { e.stopPropagation(); finishWheel(true); });
+    $("wheelOverlay").addEventListener("click", function () { finishWheel(true); });
+
+    /* v43: 輪播已移除（介紹頁改合併卡一屏看完），startBriefFx/stopBriefFx 保留介面但不再啟動輪播 */
+    function startBriefFx() { briefAutoStop(); }
     function stopBriefFx() { briefAutoStop(); }
     (function initBriefCarousel() {
       var dots = $("briefDots"), stage = $("briefStage"), tr = $("briefTrack");
@@ -2896,15 +3068,21 @@
     $("enterTownBtn").addEventListener("click", function () {
       if (!selRoute) { pickRoute("F"); return; }
       var nm = $("selNameInput").value.trim() || (selRoute === "F" ? "秀英" : "阿公");
-      /* 開新局才抽：依玩家選的性別從對應人生池隨機抽 1 筆當這次的背景 */
+      /* 開新局才抽：依玩家選的性別從對應人生池隨機抽 1 筆當這次的背景，
+         並同步從四條路線機會池各抽 1 種當「這次的路」 */
       pendingLife = drawLife(selRoute);
+      pendingPaths = drawPaths();
       pendingStart = { route: selRoute, name: nm };
-      $("briefLifeName").textContent = displayName(selRoute, nm);
-      $("briefLifeFrom").textContent = lifeFromText(pendingLife);
-      $("briefLifeStory").textContent = pendingLife.story;
       $("selectOverlay").classList.add("hidden");
-      $("briefOverlay").classList.remove("hidden");
-      startBriefFx();
+      /* v44: 先播隨機轉盤（結果就是上面抽好的同一組），全部停好才進介紹頁合併卡 */
+      startDrawWheel(selRoute, function () {
+        $("briefLifeName").textContent = displayName(selRoute, nm);
+        $("briefLifeFrom").textContent = lifeFromText(pendingLife);
+        $("briefLifeStory").textContent = pendingLife.story;
+        renderBriefPaths(pendingPaths);
+        $("briefOverlay").classList.remove("hidden");
+        startBriefFx();
+      });
     });
     $("briefStartBtn").addEventListener("click", function () {
       if (!pendingStart) return;
@@ -2924,6 +3102,10 @@
       if (resume && saveData && saveData.life) life = saveData.life;
       else if (!resume && pendingLife) { life = pendingLife; pendingLife = null; }
       else life = drawLife(route);
+      /* 這次的路：規則同人生 — 續玩讀回同一組、舊存檔沒 paths 就補抽一次、開新局用選角時抽好的那組 */
+      if (resume && saveData && saveData.paths) paths = saveData.paths;
+      else if (!resume && pendingPaths) { paths = pendingPaths; pendingPaths = null; }
+      else paths = drawPaths();
       var isResume = resume && saveData && saveData.stage && saveData.stage !== "0";
       if (isResume) {
         state.stage = saveData.stage;
@@ -2958,9 +3140,17 @@
       homeTriggered = stageIdx(state.stage) > stageIdx("3b");
       setPlayerAppearance();
       plazaIntroDone = false; pendingPlazaHint = false;
-      if (!isResume || state.stage === "0b" || (saveData && saveData.scene === "home")) {
+      if (!isResume) {
+        /* v43 定版：新玩家直接下放廟口廣場正前方中央，不再先出現在家裡；
+           序章對話改在廣場開場呈現（下方 intro→introB 連播），家裡保留、之後可回家 */
+        var nsp = templeSpawn();
+        switchScene("town");
+        player.x = nsp.x; player.y = nsp.y;
+        placeChar(player.el, player.x, player.y);
+        plazaIntroDone = true;
+      } else if (state.stage === "0b" || (saveData && saveData.scene === "home")) {
+        /* 舊存檔序章進行中（0b）或上次離開時在家：沿用原落點，不受新開局規則影響 */
         switchScene("home");
-        if (!isResume) { player.x = 330; player.y = 700; placeChar(player.el, player.x, player.y); }
       }
       /* 繼續／重開：序章（stage 0／0b）未完成時留在家裡繼續序章；
          其餘進度一律回到出生點廟口廣場（廣場範圍內隨機散開），不沿用上次離開的位置 */
@@ -2980,7 +3170,20 @@
       if (pendingPlazaHint) { pendingPlazaHint = false; showSpawnHint(); sysMsg("小鎮探索從廟口廣場開始——你回到廟口廣場了。"); }
       if (daily.questId && !daily.done) { var dq0 = questById(daily.questId); if (dq0) sysMsg("今天一件事：" + dq0.text + "（跟著藍色箭頭走）"); }
       save();
-      if (!isResume) { setMusic(state.route === "M" ? "routeM" : "routeF"); playSeq(curStory().intro, function () { advanceStage(); }); }
+      if (!isResume) {
+        setMusic(state.route === "M" ? "routeM" : "routeF");
+        /* 序章改在廣場開場：intro 播完直接接 introB（原在家撕日曆的段落，台詞照舊搬到廣場呈現），
+           兩段播完 stage 推到 1，接著顯示廣場提示並啟動第一天新手引導（從廣場出發去找阿珠姨） */
+        playSeq(curStory().intro, function () {
+          advanceStage();
+          playSeq(curStory().introB, function () {
+            advanceStage();
+            showSpawnHint();
+            sysMsg("小鎮探索從廟口廣場開始——大家都在廟口集合，先去跟廟公報喜吧！");
+            startGuide();
+          });
+        });
+      }
       else updateMusic();
     }
 
@@ -4305,9 +4508,8 @@
       function handle(e) {
         var r = base.getBoundingClientRect();
         var sx = e.clientX - (r.left + r.width / 2), sy = e.clientY - (r.top + r.height / 2);
-        /* v36: 旋轉狀態下把螢幕方向換回舞台版面方向（版面X=螢幕Y、版面Y=-螢幕X），搖桿推向才跟畫面一致 */
+        /* v43: 直式原生呈現、不再旋轉，搖桿方向直接對應畫面方向 */
         var dx = sx, dy = sy;
-        if (rotActive()) { dx = sy; dy = -sx; }
         var max = r.width / 2 - 6, d = Math.hypot(dx, dy);
         if (d > max) { dx = dx / d * max; dy = dy / d * max; d = max; }
         if (d < 7) { joyVec.x = 0; joyVec.y = 0; } else { joyVec.x = dx / max; joyVec.y = dy / max; }
@@ -4327,7 +4529,7 @@
     function updateStatusChip() {
       var joyEl = $("joy");
       if (joyEl) joyEl.style.display = (state.started && !dlgOpen) ? "block" : "none";
-      /* v36: 進遊戲→body.playing（橫式版面／直式自動旋轉）；回開場→移除恢復直式 */
+      /* v36→v43: 進遊戲→body.playing（直式輕量版面）；回開場→移除 playing 恢復開場版面 */
       var playing = !!state.started;
       if (document.body.classList.contains("playing") !== playing) {
         document.body.classList.toggle("playing", playing);
