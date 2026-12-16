@@ -127,8 +127,8 @@
       #dlg button { font-size: 18px; font-weight: 800; border-radius: 12px; border: 2.5px solid #d98a1f; background: #f2b13c; color: #5b3405; padding: 10px 16px; cursor: pointer; min-height: 48px; text-align: center; }
       #dlg button.choice { background: #fff4d9; text-align: left; }
       #dlg button:hover { filter: brightness(1.06); }
-      #dlg .nextRow { display: flex; justify-content: flex-end; }
-      #dlg .nextRow button { min-width: 130px; }
+      /* v47: 「下一步」鈕樣式已隨按鈕移除；#dlgActs 恆為空，隱藏避免佔位 */
+      #dlg .acts:empty { display: none; }
 
       /* ---------- overlays ---------- */
       .overlay { position: fixed; inset: 0; background: rgba(59,38,16,.55); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
@@ -1067,8 +1067,6 @@
         padding: 18px 20px 30px 20px; border-radius: 20px; cursor: pointer;
       }
       body.playing #dlg { width: min(880px, 94%); bottom: 12px; min-height: 112px; padding-top: 14px; padding-bottom: 26px; }
-      body.playing #dlg .acts { position: absolute; right: 16px; bottom: 24px; margin-top: 0; }
-      body.playing #dlg .acts button { min-height: 42px; padding: 7px 14px; font-size: 16px; }
       body.playing #dlgFace { width: 92px; height: 92px; left: 12px; bottom: 10px; }
       body.playing #dlg.hasFace { padding-left: 122px; }
       body.playing #dlg.hasFace #dlgNameRow { left: 116px; }
@@ -1113,7 +1111,9 @@
          對話框高度配合兩行文字加高，不壓到左側人物大圖與上方名牌。 */
       #dlg .text { font-size: 22px; line-height: 1.5; min-height: 66px; margin-top: 8px; }
       body.playing #dlg { min-height: 128px; }
-      body.playing #dlg .text { font-size: 22px; padding-right: 148px; }
+      /* v47: 「下一步」鈕移除後，橫式原本預留的右側 148px 按鈕空間還給文字；
+         splitDlgPages 讀即時 computed padding 量測，會自動同步用滿寬 */
+      body.playing #dlg .text { font-size: 22px; }
       /* ===== v43: 直式統一版面補強 =====
          劇情對話框在直式遊玩時高約畫面 1/4（22px／2 行分段／大圖名牌沿用 v39・v41）；
          電腦寬螢幕把遊玩舞台置中成直式欄寬，鏡頭以欄寬計算、不破版。 */
@@ -1135,10 +1135,23 @@
         body.playing #objective:not(.collapsed) { max-width: calc(100% - 20px); }
         body.playing #spawnHint { top: 122px; }
         body.playing #dlg .text { padding-right: 0; }
-        body.playing #dlg .acts { position: static; margin-top: 8px; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
         body.playing #dlgFace { width: 84px; height: 84px; }
         body.playing #dlg.hasFace { padding-left: 110px; }
         body.playing #dlg.hasFace #dlgNameRow { left: 104px; }
+      }
+      /* ===== v46: 對話斷行改整句為單位（Lin 看廣場開場截圖指示：要維持整行） =====
+         分段邏輯改由 splitDlgPages 以完整句子／子句為單位組行、頁內以 \n 明確斷行，
+         故 .text 改 pre-wrap 讓指定斷行生效，瀏覽器不再自行把句尾擠成孤行。
+         直式版面：對話框加寬、左右 padding 縮小，旁白（無大圖）文字用滿寬；
+         有大圖時改成大圖跨在框的上緣、名牌移到大圖旁（不再佔一整欄左 padding），
+         文字同樣滿寬，短句能整行放下；有大圖時上方 padding 加高，避免文字碰到大圖。
+         （v47 更新：「下一步」鈕已整個移除，橫式 v41 的 padding-right 預留也一併還給文字。） */
+      #dlg .text { white-space: pre-wrap; }
+      @media (orientation: portrait) {
+        body.playing #dlg { width: calc(100% - 14px); padding-left: 16px; padding-right: 16px; }
+        body.playing #dlgFace { top: -30px; bottom: auto; left: 14px; width: 76px; height: 76px; }
+        body.playing #dlg.hasFace { padding-left: 16px; padding-top: 50px; }
+        body.playing #dlg.hasFace #dlgNameRow { left: 100px; }
       }
     </style>
   </head>
@@ -2531,8 +2544,8 @@
     /* v39: 手遊式劇情模式——打字機逐字出字、說話者大圖、選項中央大按鈕 */
     var typeTimer = null, typeFull = "", typeDone = true;
     function stopType() { if (typeTimer) { clearInterval(typeTimer); typeTimer = null; } }
-    /* v41: 長句分段——依對話框實際寬度量測，在標點處把一句台詞切成每段最多 2 行，
-       一段一段呈現（打字機行為不變：逐字出、點一下出整段、再點進下一段／下一句） */
+    /* v41→v46: 長句分段——一段一段呈現（打字機行為不變：逐字出、點一下出整段、
+       再點進下一段／下一句）；分段規則 v46 改為整句為單位，見 splitDlgPages 上方說明 */
     var typePages = [], typePageIdx = 0;
     function dlgMeasureEl() {
       var m = document.getElementById("dlgMeasure");
@@ -2544,6 +2557,11 @@
       }
       return m;
     }
+    /* v46→v48: 分段改「整句為單位」（Lin 指示：短句要維持整行）＋v48 頁內平衡（開頭短子句不獨行，見函式尾段）——先把台詞切成完整句子
+       （。！？為界），能在一行放完的句子絕不切開、整行呈現；放不下一行的長句才在
+       標點（，、；：）處切成子句，每個子句仍是完整單位；子句還是太長才等分硬切，
+       並避免尾段只剩 1–2 字的孤行。單位依序裝進行（同一行可放多個完整單位、絕不拆單位），
+       每 2 行一頁、頁內以 \n 明確斷行，瀏覽器不再自行把句尾擠到下一行。打字機行為不變。 */
     function splitDlgPages(full) {
       var txt = $("dlgText"), cs = getComputedStyle(txt);
       var w = txt.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
@@ -2552,38 +2570,96 @@
       m.style.width = w + "px";
       m.style.font = cs.font;
       m.style.letterSpacing = cs.letterSpacing;
-      m.style.wordBreak = cs.wordBreak;
-      m.style.overflowWrap = cs.overflowWrap;
       var lineH = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
-      var maxH = lineH * 2 + 2;
-      function fits(s) { m.textContent = s; return m.scrollHeight <= maxH; }
-      if (fits(full)) return [full];
-      var chunks = [], cur = "";
-      for (var i = 0; i < full.length; i++) {
-        cur += full[i];
-        if ("，。！？；、…—」』）".indexOf(full[i]) >= 0) { chunks.push(cur); cur = ""; }
+      function fitsLine(s) {
+        m.style.whiteSpace = "nowrap";
+        m.textContent = s;
+        return m.scrollWidth <= w + 1;
       }
-      if (cur) chunks.push(cur);
-      function hardSplit(s) {
-        var out = [];
-        while (s && !fits(s)) {
-          var lo = 1, hi = s.length;
-          while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (fits(s.slice(0, mid))) lo = mid; else hi = mid - 1; }
-          out.push(s.slice(0, lo)); s = s.slice(lo);
+      function wrappedLines(s) {
+        m.style.whiteSpace = "normal";
+        m.style.wordBreak = cs.wordBreak;
+        m.style.overflowWrap = cs.overflowWrap;
+        m.textContent = s;
+        return Math.max(1, Math.round(m.scrollHeight / lineH));
+      }
+      if (fitsLine(full)) return [full];
+      /* 在指定標點後斷開，結尾的 」』） 等收尾符號跟著前一段 */
+      function splitBy(text, enders) {
+        var out = [], cur = "";
+        for (var i = 0; i < text.length; i++) {
+          cur += text[i];
+          if (enders.indexOf(text[i]) >= 0) {
+            while (i + 1 < text.length && "」』）”’".indexOf(text[i + 1]) >= 0) { cur += text[i + 1]; i++; }
+            out.push(cur); cur = "";
+          }
         }
-        if (s) out.push(s);
+        if (cur) out.push(cur);
         return out;
       }
-      var pages = [], page = "";
-      chunks.forEach(function (c) {
-        if (fits(page + c)) { page += c; return; }
-        if (page) { pages.push(page); page = ""; }
-        if (fits(c)) { page = c; return; }
-        var parts = hardSplit(c);
-        for (var k = 0; k < parts.length - 1; k++) pages.push(parts[k]);
-        page = parts[parts.length - 1];
+      /* 等分硬切：依需要的行數平均分，尾段只剩 1–2 字時把最後兩段重新均分，避免孤行 */
+      function hardSplit(s) {
+        var n = wrappedLines(s);
+        if (n <= 1) return [s];
+        var per = Math.ceil(s.length / n), out = [], i = 0;
+        while (i < s.length) { out.push(s.slice(i, i + per)); i += per; }
+        if (out.length > 1 && out[out.length - 1].length <= 2) {
+          var tail = out[out.length - 2] + out[out.length - 1];
+          var half = Math.ceil(tail.length / 2);
+          out[out.length - 2] = tail.slice(0, half);
+          out[out.length - 1] = tail.slice(half);
+        }
+        return out;
+      }
+      /* 組出「單位」：每個單位保證能在一行內放完，且是完整句子或子句 */
+      var units = [];
+      splitBy(full, "。！？").forEach(function (sent) {
+        if (fitsLine(sent)) { units.push(sent); return; }
+        splitBy(sent, "，、；：").forEach(function (cl) {
+          if (fitsLine(cl)) { units.push(cl); return; }
+          hardSplit(cl).forEach(function (p) { units.push(p); });
+        });
       });
-      if (page) pages.push(page);
+      /* 單位裝行：同一行可放多個完整單位，但絕不拆開單位 */
+      var lines = [], curLine = "";
+      units.forEach(function (u) {
+        if (!curLine) { curLine = u; return; }
+        if (fitsLine(curLine + u)) { curLine += u; return; }
+        lines.push(curLine); curLine = u;
+      });
+      if (curLine) lines.push(curLine);
+      /* v48: 頁內平衡（Lin 選定：開頭短子句不要自己占一行）——裝行後若一頁的兩行裡
+         有一行是「半行不到、又以子句標點（，、；：）結尾」的懸空短子句（例如「隔天，」
+         「跟你們說，」被後面的長子句擠到獨行），把整頁文字合起來重新均分成兩行：
+         斷點取量測寬度最接近對半的位置、落在標點後再加分，兩行都必須放得下、
+         不以收尾標點開頭；均分後短子句會跟後文併在同一行。只改斷行，不改任何文字。 */
+      function rawW(s) { m.style.width = "auto"; m.style.whiteSpace = "nowrap"; m.textContent = s; return m.scrollWidth; }
+      function rebalancePair(a, b) {
+        var wa = rawW(a), wb = rawW(b);
+        var shortA = wa <= w * 0.5 && /[，、；：]$/.test(a);
+        var shortB = wb <= w * 0.5 && /[，、；：]$/.test(b);
+        if (!shortA && !shortB) return null;
+        if (Math.abs(wa - wb) < w * 0.25) return null;
+        var full2 = a + b, best = -1, bestScore = Infinity;
+        for (var k = 2; k < full2.length - 1; k++) {
+          var Lft = full2.slice(0, k), Rgt = full2.slice(k);
+          if (/^[，。！？、；：…」』）]/.test(Rgt)) continue;
+          if (/[「『（]$/.test(Lft)) continue;
+          var lw = rawW(Lft); if (lw > w) continue;
+          var rw = rawW(Rgt); if (rw > w) continue;
+          var score = Math.abs(lw - rw) - (/[，、；：。！？]$/.test(Lft) ? w * 0.12 : 0);
+          if (score < bestScore) { bestScore = score; best = k; }
+        }
+        if (best < 0) return null;
+        return [full2.slice(0, best), full2.slice(best)];
+      }
+      /* 每 2 行一頁，頁內用 \n 明確斷行；組頁前先做頁內平衡 */
+      var pages = [];
+      for (var k = 0; k < lines.length; k += 2) {
+        var pair = lines.slice(k, k + 2);
+        if (pair.length === 2) { var rb = rebalancePair(pair[0], pair[1]); if (rb) pair = rb; }
+        pages.push(pair.join("\n"));
+      }
       return pages.length ? pages : [full];
     }
     function finishType() {
@@ -2687,8 +2763,9 @@
       if (talkEl) talkEl.classList.add("talking");
       $("dlgHearts").textContent = hid && AFFINITY[hid] ? heartsStr(affOf(hid).pts) : "";
       sfxBlipFor(node.s);
-      acts.innerHTML = '<div class="nextRow"><button type="button" id="dlgNext">下一步</button></div>';
-      $("dlgNext").addEventListener("click", function (ev) { ev.stopPropagation(); dlgAdvance(); });
+      /* v47: 「下一步」鈕整個移除（Lin 指示：下一步刪掉，留點一下繼續就好）——
+         推進只靠點對話框（下方 #dlg click → dlgAdvance），右下 dlgHint 小提示保留 */
+      acts.innerHTML = "";
       startType(fillName(node.t));
     }
     /* v39: 點對話框任意處——打字中先出整句、出完再點進下一句 */
