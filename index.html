@@ -22,8 +22,8 @@
 
       /* ---------- game area ---------- */
       #gameWrap { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: linear-gradient(180deg,#8fd4f2,#cdeecf); }
-      #stage { position: absolute; left: 0; top: 0; width: 2400px; height: 1720px; transform-origin: 0 0;
-        background: linear-gradient(180deg,#9fdcf5 0 184px,#bfe6b6 184px 420px,#f7ead0 420px 1192px,#f3e3bd 1192px 1612px,#a8cf8d 1612px 1632px,#f3e3bd 1632px 1720px);
+      #stage { position: absolute; left: 0; top: 0; width: 3120px; height: 2236px; transform-origin: 0 0;
+        background: linear-gradient(180deg,#9fdcf5 0 239px,#bfe6b6 239px 546px,#f7ead0 546px 1550px,#f3e3bd 1550px 2096px,#a8cf8d 2096px 2122px,#f3e3bd 2122px 2236px);
         touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
       /* v11: 街道與河濱同步換算到 2400×1720 新座標（舊值 ×2）——橫街全幅 2400、縱街加寬至 208 並南延到河岸、河道移到底部 1632 起、貼齊地圖下緣 */
       .pathH { position: absolute; left: 0; top: 1192px; width: 2400px; height: 132px; background: #eee0ba; border-top: 6px dashed rgba(160,120,60,.35); border-bottom: 6px dashed rgba(160,120,60,.35); }
@@ -59,7 +59,7 @@
 
       /* ---------- characters ---------- */
       .char { position: absolute; left: 0; top: 0; width: 46px; pointer-events: none; will-change: transform; }
-      .char .tag { position: absolute; left: 50%; transform: translateX(-50%); top: -24px; background: rgba(255,253,246,.95); border: 2px solid #d9b36a; color: #6b4423; font-size: 12.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 5px rgba(90,55,10,.2); }
+      .char .tag { position: absolute; left: 50%; transform: translateX(-50%); top: -30px; background: rgba(255,253,246,.95); border: 2px solid #d9b36a; color: #6b4423; font-size: 15px; font-weight: 700; padding: 1px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 5px rgba(90,55,10,.2); }
       .char.me .tag { background: #f2b13c; border-color: #d98a1f; color: #5b3405; }
       .char .shadow { position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%); width: 34px; height: 9px; background: rgba(80,50,10,.25); border-radius: 50%; }
       .char .body { animation: breathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
@@ -226,8 +226,8 @@
     
       /* ===== v2: illustrated sprites + opening video + title contrast ===== */
       .char { width: auto !important; }
-      .char .body img.spr { height: 102px; width: auto; display: block; }
-      .char.big .body img.spr { height: 116px; }
+      .char .body img.spr { height: 128px; width: auto; display: block; }
+      .char.big .body img.spr { height: 145px; }
       .char.walking .body img.spr { animation: sprStep .3s ease-in-out infinite; transform-origin: 50% 100%; }
       @keyframes sprStep { 0% { margin-top: 0; } 50% { margin-top: -3px; } 100% { margin-top: 0; } }
       .char.talking .body { animation: talkNod .55s ease-in-out infinite !important; }
@@ -325,6 +325,39 @@
       .earnRow .d { font-size: 14px; margin: 3px 0 8px; }
       .earnRow button { background: #f2b13c; border: 2px solid #d98a1f; color: #5b3405; font-weight: 900; border-radius: 999px; padding: 7px 22px; font-size: 15px; cursor: pointer; min-height: 40px; }
       .earnRow button:disabled { background: #e5ddcb; border-color: #cfc4a8; color: #8d8271; cursor: default; }
+      /* 賺錢路線 v 新流程：四個大方向大鈕 → 一次一張機會卡 → 結算畫面 */
+      .earnBigGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+      .earnBigBtn { border: 3px solid #d98a1f; background: linear-gradient(180deg,#ffd97a,#f2b13c); color: #5b3405; border-radius: 18px; padding: 20px 8px 16px; cursor: pointer; min-height: 108px; box-shadow: 0 5px 0 #c47b14, 0 10px 18px rgba(120,70,0,.22); }
+      .earnBigBtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #c47b14; }
+      .earnBigBtn .ic { font-size: 34px; line-height: 1; display: block; }
+      .earnBigBtn .nm { font-size: 21px; font-weight: 900; display: block; margin-top: 7px; }
+      .earnBigBtn .st { font-size: 13px; font-weight: 700; color: #8a5a10; display: block; margin-top: 3px; }
+      .earnBigBtn:disabled { background: #e9e2cf; border-color: #cfc4a8; color: #8d8271; box-shadow: none; cursor: default; }
+      .earnBigBtn:disabled .st { color: #8d8271; }
+      .oppCard { text-align: left; }
+      .oppRoute { text-align: center; font-weight: 900; color: #b3762a; font-size: 15px; letter-spacing: 2px; }
+      .oppTitle { text-align: center; font-size: 25px; font-weight: 900; color: #5b3405; margin: 4px 0 2px; }
+      .oppNpc { text-align: center; font-size: 14.5px; color: #7a6248; margin-bottom: 10px; }
+      .oppRows { border: 2px solid #ecd9ae; background: #fffdf6; border-radius: 14px; padding: 12px 14px; }
+      .oppRow { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1.5px dashed #ecd9ae; font-size: 16px; line-height: 1.5; }
+      .oppRow:last-child { border-bottom: none; }
+      .oppRow .k { flex: 0 0 74px; font-weight: 900; color: #b3762a; }
+      .oppRow .v { flex: 1; font-weight: 700; color: #4a3418; }
+      .oppRow .v .payBig { font-size: 21px; font-weight: 900; color: #c2512f; }
+      .oppRow .v .sub { display: block; font-size: 13.5px; font-weight: 600; color: #8a7156; margin-top: 2px; }
+      .oppBtns { display: flex; gap: 10px; margin-top: 14px; }
+      .oppBtns .accept { flex: 1.4; font-size: 19px; font-weight: 900; background: #f2b13c; border: 2.5px solid #d98a1f; color: #5b3405; border-radius: 12px; padding: 13px; cursor: pointer; min-height: 54px; }
+      .oppBtns .swap { flex: 1; font-size: 17px; font-weight: 900; background: #fffdf6; border: 2.5px solid #d9b36a; color: #8a5a10; border-radius: 12px; padding: 13px; cursor: pointer; min-height: 54px; }
+      .oppBack { margin-top: 10px; background: none; border: none; color: #9a7a4d; font-size: 14.5px; font-weight: 700; cursor: pointer; width: 100%; padding: 6px; }
+      .doneCard { position: relative; overflow: hidden; }
+      .doneTitle { font-size: 27px; font-weight: 900; color: #5b3405; }
+      .doneOpp { font-size: 17px; font-weight: 800; color: #7a4a21; margin-top: 2px; }
+      .doneDetail { font-size: 14.5px; color: #7a6248; margin-top: 4px; line-height: 1.55; }
+      .doneAmt { font-size: 44px; font-weight: 900; color: #c2512f; margin: 10px 0 2px; }
+      .doneAmt .plus { font-size: 26px; vertical-align: 8px; }
+      .doneWallet { display: inline-block; background: #fdf3e0; border: 2px solid #d9b36a; color: #8a5a10; border-radius: 999px; font-weight: 900; font-size: 16.5px; padding: 7px 18px; margin-top: 8px; position: relative; z-index: 3; }
+      .coinFly { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, #ffe98a, #f2b13c 62%, #d98a1f); border: 2px solid #c47b14; color: #8a5a10; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; z-index: 2; pointer-events: none; opacity: 0; animation: coinFlyUp 1s ease-in forwards; }
+      @keyframes coinFlyUp { 0% { opacity: 0; transform: translateY(0) scale(.65) rotate(0deg); } 15% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; transform: translateY(116px) scale(1) rotate(320deg); } }
       .qRow { border: 2px solid #ecd9ae; border-radius: 12px; padding: 9px 12px; margin: 7px 0; background: #fffdf6; }
       .qRow .t { font-weight: 900; font-size: 16px; color: #7a4a21; }
       .qRow .d { font-size: 14.5px; line-height: 1.55; margin-top: 2px; }
@@ -619,11 +652,399 @@
          每一幀已把「同幀放大模糊鋪滿＋完整原幀置中」合成在檔案裡，不再靠 CSS 疊層（iOS WebView 上疊層曾失效），
          也不再 cover 硬裁左右。picture 依 orientation 切換：直式用直式烘焙檔、橫式維持原 opening_anim.webp。
          直式檔本身就是滿版構圖，cover 顯示不裁主景、全鎮完整入鏡、上下無色帶。 ===== */
+      /* ===== v28: 直式開場換成真直式構圖的新動畫（opening_portrait_anim.webp，640×1134、10fps、100 幀循環）：
+         來源是直式 9:16 生成影片（天空在上、甲子宮與老街在中、阿公阿嬤在前景下方），不是橫式裁切或烘焙補邊，
+         取代 v26 的烘焙版 opening_anim_portrait.webp；poster 同步換 opening_portrait_poster.webp。
+         橫式維持原 opening_anim.webp 不變。 ===== */
+      /* ===== v28b: 直式新動畫裡阿公阿嬤在前景下方、臉約在畫面 76%–88% 高度，原本推到底部的按鈕組會壓到臉。
+         直式改版面：開始／登入按鈕組移到中段老街畫面上方（臉的上方），底部圓鈕列改用 margin-top:auto 固定在最底
+         （只壓到人物下半身、不壓臉）；橫式版面完全不動。 ===== */
+      /* ===== v32: 直式開場動畫換 v2 人物比例修正版（assets 檔名不變、內容已換新：阿公阿嬤在下方中央、
+         頭約 72% 高度、腳到 95%）。直式版面依 Lin 指示再調整（橫式完全不動）：
+         1) 底部四顆圓鈕（設定／客服／公告／信件）改成右下側直排：絕對定位靠右、垂直排列，避開中央人物；
+         2) 開始／訪客／LINE 登入按鈕組往下移，落在人物頭頂上方一帶（約畫面 58%–68% 高度區間），
+            整組寬度收掉右側 72px 讓給圓鈕直排、靠左對齊，並加柔和米白漸層墊底讓按鈕與文字清楚；
+            「繼續上次的進度」連結在按鈕組內，跟著整組一起走。 ===== */
+      /* ===== v33: 直式開場按鈕組依 Lin 指示移到最下面、貼齊畫面底部（取代 v32 的 margin-top:33vh 中段版面；
+         橫式完全不動）：
+         1) .openBtns 改回全寬置中、margin-top:auto 推到卡片最底，並以 margin-bottom:-20px 抵消 .openCard 的
+            20px 底部 padding，讓整組貼齊畫面底邊（底部安全區改由組內 padding-bottom 保留）；
+            順序不變：開始新人生在上、訪客／LINE 登入並排在下、繼續上次的進度連結跟著整組走；
+            人物下半身被按鈕組遮住是 Lin 已接受的取捨。
+         2) .openDock 維持右側直排，但 bottom 抬高到按鈕組頂部之上（按鈕組含繼續連結時高約 204px＋安全區，
+            圓鈕列底部取 232px＋安全區，留約 28px 間距），兩者不重疊。 ===== */
+      /* ===== v42: Lin 實機截圖再修正（只限直式開場，橫式不動）：
+         1) 主按鈕組沒貼底的真正原因：#startOverlay 是 row 向 flex 容器、.openCard 高度只有內容高又被
+            垂直置中，.openBtns 的 margin-top:auto 沒有滿高可以推，整組就停在畫面中間、下方留一大截。
+            改法：直式下 overlay 去掉 16px padding、align-items 改 stretch、.openCard 明確 height:100%，
+            margin-top:auto 才真的把按鈕組推到畫面最底；組內 padding-bottom 保留安全區，
+            「繼續上次的進度」連結在組內跟著貼底，下緣貼齊畫面底緣、中間不留場景空帶。
+         2) 右側圓鈕列改用 top 百分比錨定（取代 v33 的 bottom:232px 錨法）：「設定」鈕落在畫面高度
+            39% 處（規格 38–42% 內），四顆往下排、約在 75.5% 前結束，不壓標題尾巴與廟頂；
+            有存檔時按鈕組（含繼續連結）頂端約在 74.5%，圓鈕列底與實際按鈕本體之間仍留間距、不重疊；
+            間距由 12px 略縮為 8px。 ===== */
+      @media (orientation: portrait) {
+        #startOverlay { padding: 0; align-items: stretch; }
+        #startOverlay .openCard { height: 100%; }
+        #startOverlay .openBtns { margin-top: auto; margin-bottom: -20px; align-self: center; width: 100%; padding: 16px 6px calc(12px + max(env(safe-area-inset-bottom, 0px), 0px)); border-radius: 28px; background: radial-gradient(ellipse 95% 100% at 50% 50%, rgba(255, 250, 235, .42) 0%, rgba(255, 250, 235, .18) 55%, rgba(255, 250, 235, 0) 78%); }
+        #startOverlay .openBtns .openLoginRow { margin-top: 10px; }
+        #startOverlay .openBtns .openLoginRow button { font-size: 16px; letter-spacing: .02em; white-space: nowrap; }
+        #startOverlay .openBtns #openResumeBtn { margin-top: 10px !important; }
+        #startOverlay .openDock { position: absolute; right: calc(10px + max(env(safe-area-inset-right, 0px), 0px)); top: 39%; bottom: auto; flex-direction: column; align-items: center; gap: 8px; margin-top: 0; }
+        #startOverlay .openDock .dockIco { width: 48px; height: 48px; }
+      }
       #openBg .openPic { position: absolute; inset: 0; display: block; }
       #openBg .openPic img { width: 100%; height: 100%; }
       @media (orientation: portrait) {
         #openBg .openAnim, #openBg .openPoster { object-fit: cover; object-position: 50% 50%; }
       }
+      /* ===== v27: 開場改版 — 副標移除、主標改可愛手遊 logo 風（v31 收斂：整排統一暖橘＋深棕雙色、
+         字排整齊不傾斜不跳色、白描邊與柔和立體陰影保留、星星愛心裝飾移除）、
+         開始鈕下方加訪客／LINE 兩顆分開的登入鈕、最底加設定／客服／公告／信件四顆圓形圖示鈕 ===== */
+      #startOverlay .openCard h1.logoTitle { position: relative; display: flex; justify-content: center; align-items: baseline; flex-wrap: nowrap; white-space: nowrap; font-family: "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; font-size: min(88px, 12.5vw) !important; line-height: 1.12 !important; letter-spacing: .02em !important; margin: 1vh 0 8px !important; text-shadow: none !important; }
+      .logoTitle .lg { display: inline-block; font-size: 1em; font-weight: 900; color: #f07d16; text-shadow: 0 -.055em 0 #fff, 0 .055em 0 #fff, -.055em 0 0 #fff, .055em 0 0 #fff, -.042em -.042em 0 #fff, .042em -.042em 0 #fff, -.042em .042em 0 #fff, .042em .042em 0 #fff, -.026em -.05em 0 #fff, .026em -.05em 0 #fff, -.026em .05em 0 #fff, .026em .05em 0 #fff, -.05em -.026em 0 #fff, .05em -.026em 0 #fff, -.05em .026em 0 #fff, .05em .026em 0 #fff, 0 .1em 0 #c85e00, 0 .16em .12em rgba(96, 44, 0, .34); }
+      .logoTitle .lgB { color: #7a4a21; text-shadow: 0 -.055em 0 #fff, 0 .055em 0 #fff, -.055em 0 0 #fff, .055em 0 0 #fff, -.042em -.042em 0 #fff, .042em -.042em 0 #fff, -.042em .042em 0 #fff, .042em .042em 0 #fff, -.026em -.05em 0 #fff, .026em -.05em 0 #fff, -.026em .05em 0 #fff, .026em .05em 0 #fff, -.05em -.026em 0 #fff, .05em -.026em 0 #fff, -.05em .026em 0 #fff, .05em .026em 0 #fff, 0 .1em 0 #57320f, 0 .16em .12em rgba(96, 44, 0, .34); }
+      .logoTitle .lgDot { align-self: center; width: .13em; height: .13em; border-radius: 50%; background: #f07d16; border: .045em solid #fff; box-shadow: 0 .03em .05em rgba(96, 44, 0, .35); margin: 0 .12em; flex: none; }
+      @media (orientation: portrait) {
+        #startOverlay .openCard h1.logoTitle { font-size: min(54px, 12.4vw) !important; }
+      }
+      @media (orientation: landscape) and (max-height: 560px) {
+        #startOverlay .openCard h1.logoTitle { font-size: 58px !important; }
+        .openDock { margin-top: 10px !important; }
+        .dockIco { width: 44px !important; height: 44px !important; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .logoTitle .lg { animation: none !important; }
+      }
+      /* 按鈕組：開始鈕＋登入雙鈕＋繼續連結，整組推到開場下方 */
+      .openBtns { margin-top: auto; display: flex; flex-direction: column; align-items: center; width: 100%; }
+      #startOverlay .openBtns #openStartBtn { margin-top: 0 !important; }
+      .openLoginRow { display: flex; gap: 12px; margin-top: 14px; width: min(440px, 94%); }
+      .openLoginRow button { flex: 1 1 0; min-height: 50px; border-radius: 999px; font-size: 17px; font-weight: 800; font-family: inherit; cursor: pointer; letter-spacing: .04em; }
+      #guestLoginBtn { background: #fffdf6; color: #7a4a21; border: 3px solid #d9b36a; box-shadow: 0 6px 16px rgba(120, 70, 10, .3), inset 0 2px 0 rgba(255, 255, 255, .8); }
+      #lineLoginBtn { background: #06c755; color: #ffffff; border: 3px solid #05a847; box-shadow: 0 6px 16px rgba(0, 110, 45, .35), inset 0 2px 0 rgba(255, 255, 255, .35); text-shadow: 0 1px 2px rgba(0, 80, 30, .45); }
+      #startOverlay .openBtns #openResumeBtn { margin-top: 14px !important; }
+      /* 底部圖示列：四顆彩色圓鈕＋小標籤 */
+      .openDock { display: flex; gap: 22px; justify-content: center; margin-top: 20px; }
+      .dockBtn { background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: inherit; padding: 0; min-width: 54px; }
+      .dockIco { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #ffffff; border: 2.5px solid rgba(255, 255, 255, .85); box-shadow: 0 5px 12px rgba(90, 50, 10, .35), inset 0 2px 0 rgba(255, 255, 255, .35); }
+      .dockIco svg { width: 26px; height: 26px; }
+      #dockSettings .dockIco { background: #4a90d9; }
+      #dockSupport .dockIco { background: #ff8a3d; }
+      #dockNotice .dockIco { background: #9b6dd6; }
+      #dockMail .dockIco { background: #1fb6a6; }
+      .dockLbl { font-size: 12.5px; font-weight: 800; color: #5b3405; text-shadow: 0 1px 0 #fff8ea, 0 0 6px rgba(255, 248, 234, .95); }
+      /* 開場小卡／設定面板（在開場 overlay 內、z-index 高於 openCard） */
+      .openPop { position: fixed; inset: 0; z-index: 320; background: rgba(59, 38, 16, .5); display: flex; align-items: center; justify-content: center; padding: 20px; }
+      .openPopCard { background: #fffdf6; border: 3px solid #e0a83e; border-radius: 20px; padding: 22px 22px 18px; width: min(360px, 92vw); text-align: center; color: #5b3405; box-shadow: 0 14px 34px rgba(80, 45, 5, .4); }
+      .openPopCard h2 { margin: 0 0 10px; font-size: 21px; font-weight: 900; }
+      .openPopCard p { margin: 0 0 16px; font-size: 16px; line-height: 1.55; }
+      .openPopBtn { display: block; width: 100%; min-height: 48px; border-radius: 999px; background: #06c755; color: #ffffff; font-size: 16.5px; font-weight: 800; font-family: inherit; border: none; cursor: pointer; text-decoration: none; line-height: 48px; margin-bottom: 10px; box-sizing: border-box; }
+      .openPopBtn.alt { background: #f2b13c; color: #5b3405; border: 3px solid #d98a1f; line-height: 42px; margin-bottom: 0; }
+      .setRow { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px; font-size: 17px; font-weight: 800; }
+      .setSwitch { width: 58px; height: 32px; border-radius: 999px; background: #e8dcc4; border: 2.5px solid #d9b36a; position: relative; cursor: pointer; padding: 0; flex: 0 0 auto; }
+      .setSwitch i { position: absolute; top: 2px; left: 2px; width: 23px; height: 23px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 5px rgba(0, 0, 0, .25); transition: left .18s ease; }
+      .setSwitch.on { background: #35bd58; border-color: #1f9440; }
+      .setSwitch.on i { left: 28px; }
+      #openToast { position: fixed; left: 50%; top: calc(14px + max(env(safe-area-inset-top, 0px), 0px)); transform: translateX(-50%); z-index: 500; background: rgba(60, 42, 18, .94); color: #ffe9bd; border: 2px solid #d9b36a; border-radius: 999px; padding: 10px 22px; font-size: 16px; font-weight: 800; box-shadow: 0 8px 22px rgba(60, 30, 0, .4); max-width: 92vw; text-align: center; }
+      /* ===== v27b: 選角名牌改橫式定版 — 兩字橫排一列、完整顯示在卡片上方、不被人物頭擋住 ===== */
+      .selPlate { writing-mode: horizontal-tb !important; white-space: nowrap !important; z-index: 6; top: 8px !important; padding: 4px 22px !important; font-size: 18px !important; letter-spacing: .14em; box-shadow: 0 3px 8px rgba(150, 90, 10, .3); }
+      .selOpt { padding-top: 56px !important; }
+      /* ===== v28: 介紹版面簡化定版 — 一屏看完不捲動：七個經歷改緊湊 pill（只留圖示＋四字標題）、
+         特別的路縮成一行、人生卡縮小、開始按鈕固定在底部永遠可見 ===== */
+      #briefOverlay .briefScroll { overflow: visible; flex: none; }
+      #briefOverlay .briefCard { padding: 18px 18px 14px; }
+      #briefOverlay .briefLifeCard { padding: 10px 13px 9px; margin: 0 0 10px; }
+      #briefOverlay .briefLifeH { font-size: 12px; margin: 0 0 2px; }
+      #briefOverlay .briefLifeName { font-size: 19px; margin: 0 0 3px; }
+      #briefOverlay .briefLifeFrom { font-size: 14px; margin: 0 0 2px; line-height: 1.45; }
+      #briefOverlay .briefLifeStory { font-size: 14px; line-height: 1.5; }
+      #briefOverlay .briefLead { font-size: 15.5px; margin: 0 0 8px; }
+      #briefOverlay .briefGrid { gap: 8px; margin: 0 0 10px; }
+      #briefOverlay .briefItem { align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; }
+      #briefOverlay .briefItem h3 { font-size: 15.5px; margin: 0; white-space: nowrap; }
+      #briefOverlay .bIcon { width: 30px; height: 30px; border-radius: 50%; }
+      #briefOverlay .bIcon svg { width: 18px; height: 18px; }
+      #briefOverlay .briefSpecialCard { align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; }
+      #briefOverlay .briefSpecialCard .bIcon { width: 32px; height: 32px; border-radius: 50%; }
+      #briefOverlay .briefSpecialCard .bIcon svg { width: 19px; height: 19px; }
+      #briefOverlay .briefSpecialOne { font-size: 15px; font-weight: 800; color: #1e5b37; line-height: 1.5; margin: 0; }
+      #briefOverlay .briefBtn { margin-top: 12px; }
+      /* ===== v29: 介紹版面改自動輪播定版（取代 v28 的 pill 列）— 標題／副標固定上方、人生卡縮小、
+         中間 8 張大卡輪播（7 個經歷＋特別的路金框卡）、每 2.5 秒自動換、圓點＋左右滑可切、按住暫停；
+         開始按鈕固定下方，整頁一屏不捲動 ===== */
+      #briefOverlay .briefStage { overflow: hidden; border-radius: 20px; touch-action: pan-y; cursor: grab; }
+      #briefOverlay .briefStage:active { cursor: grabbing; }
+      #briefOverlay .briefTrack { display: flex; transition: transform .45s ease; will-change: transform; }
+      #briefOverlay .briefSlide { flex: 0 0 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(255, 255, 255, .88); border: 2px solid #ecdcae; border-radius: 20px; padding: 24px 20px 22px; min-height: 218px; }
+      #briefOverlay .briefSlide .bIcon { width: 66px; height: 66px; border-radius: 20px; background: #fdf0d3; color: #b3762a; }
+      #briefOverlay .briefSlide .bIcon svg { width: 37px; height: 37px; }
+      #briefOverlay .briefSlide h3 { font-size: 23px; font-weight: 900; color: #3d2005; margin: 13px 0 6px; line-height: 1.3; }
+      #briefOverlay .briefSlide p { font-size: 16.5px; font-weight: 600; color: #5a4230; margin: 0; line-height: 1.55; }
+      #briefOverlay .briefSlide.special { background: linear-gradient(135deg, #fff6da 0%, #ffe7bd 100%); border: 2.5px solid #d98a1f; }
+      #briefOverlay .briefSlide.special .bIcon { background: #1e5b37; color: #ffffff; }
+      #briefOverlay .briefSlide.special h3 { color: #1e5b37; }
+      #briefOverlay .briefDots { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 12px; }
+      #briefOverlay .briefDots button { width: 10px; height: 10px; border-radius: 999px; border: none; background: #d9c08a; padding: 0; cursor: pointer; transition: width .3s ease, background .3s ease; min-height: 10px; }
+      #briefOverlay .briefDots button.on { width: 26px; background: #e26200; }
+      @media (prefers-reduced-motion: reduce) {
+        #briefOverlay .briefTrack { transition: none; }
+      }
+    
+      /* ===== v33 每日循環包裝：回家結算＋人生分享卡＋第一天引導 ===== */
+      .settleCard { text-align: left; max-width: 430px; }
+      .settleCard h1 { text-align: center; margin-bottom: 2px; }
+      .settleDate { text-align: center; color: #9a7a4d; font-weight: 800; margin: 0 0 10px; font-size: 14.5px; }
+      .settleRow { display: flex; gap: 10px; padding: 9px 2px; border-bottom: 1.5px dashed #ecd9ae; align-items: flex-start; }
+      .settleRow:last-of-type { border-bottom: none; }
+      .settleRow .ic { flex: none; font-size: 21px; line-height: 1.25; }
+      .settleRow .k { flex: none; width: 74px; font-weight: 900; color: #7a4a21; font-size: 15.5px; padding-top: 2px; }
+      .settleRow .v { flex: 1; font-size: 15.5px; line-height: 1.55; color: #4a3421; font-weight: 600; }
+      .settleRow .v b { color: #c2512f; }
+      .settleRow .v .sub { display: block; font-size: 13.5px; color: #8a6c48; }
+      .shareWrapCard { background: none; box-shadow: none; padding: 0; max-width: 400px; width: 100%; }
+      .shareCard { border-radius: 26px; padding: 26px 24px 20px; text-align: center; color: #fff8ea;
+        background: linear-gradient(160deg, #2e7d4f 0%, #1e5b37 52%, #173f27 100%); border: 3px solid #f2b13c;
+        box-shadow: 0 18px 44px rgba(20,50,25,.5); position: relative; overflow: hidden; }
+      .shareCard:before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 90% 42% at 50% 0%, rgba(255,214,120,.35), rgba(255,214,120,0) 70%); pointer-events: none; }
+      .shareBrand { font-size: 13px; font-weight: 900; letter-spacing: .28em; color: #ffd678; margin: 0 0 4px; }
+      .shareGame { font-size: 15px; font-weight: 800; letter-spacing: .12em; color: #ffeec4; margin: 0 0 12px; }
+      .shareAvatar { width: 118px; height: 118px; object-fit: contain; background: rgba(255,248,234,.14); border: 2.5px solid rgba(255,214,120,.75); border-radius: 50%; padding: 6px; }
+      .shareName { font-size: 31px; font-weight: 900; margin: 10px 0 2px; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+      .shareRole { font-size: 17.5px; font-weight: 800; color: #ffd678; margin: 0 0 14px; }
+      .shareFields { text-align: left; background: rgba(255,248,234,.12); border: 1.5px solid rgba(255,214,120,.4); border-radius: 16px; padding: 12px 16px; margin: 0 0 14px; }
+      .shareFields .fr { display: flex; gap: 10px; padding: 4px 0; font-size: 15.5px; line-height: 1.5; }
+      .shareFields .fk { flex: none; width: 76px; font-weight: 900; color: #ffd678; }
+      .shareStory { font-size: 16.5px; line-height: 1.65; font-weight: 700; margin: 0 0 16px; }
+      .shareHint { font-size: 13.5px; color: #ffe9bb; font-weight: 700; margin: 0; }
+      .shareBtns { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+      .miniShareBtn { display: inline-block; margin-top: 10px; background: #1e5b37; color: #fff8ea; border: 2px solid #f2b13c; border-radius: 999px; font-weight: 900; font-size: 15px; padding: 9px 20px; cursor: pointer; font-family: inherit; }
+      /* ===== v34 手遊風視覺改版：分享卡＋回家結算＋理解/獎勵卡（Lin：綠色沒有手遊感、結算像文件卡） ===== */
+      @keyframes scTwinkle { 0%, 100% { transform: scale(.7) rotate(0deg); opacity: .45; } 50% { transform: scale(1.25) rotate(25deg); opacity: 1; } }
+      @keyframes scHaloSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes gamePopIn { 0% { opacity: 0; transform: translateY(16px) scale(.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes settlePop { 0% { opacity: 0; transform: translateY(14px) scale(.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+      .scSpark { position: absolute; color: #fff; text-shadow: 0 0 10px #ffd23c, 0 0 22px #ffb52e; animation: scTwinkle 1.7s ease-in-out infinite; pointer-events: none; z-index: 3; line-height: 1; }
+      /* --- 共用遊戲主按鈕 --- */
+      #shareCardOverlay .shareBtns .big, #daySettleOverlay .big, #cardOverlay .big { background: linear-gradient(180deg, #ffc93c, #ff9f1a); border: 3px solid #fff; color: #5b2d00; border-radius: 999px; box-shadow: 0 5px 0 #d97a06, 0 12px 22px rgba(0,0,0,.35), inset 0 0 0 2px rgba(224,138,0,.65); text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+      #shareCardOverlay .shareBtns .big:active, #daySettleOverlay .big:active, #cardOverlay .big:active { transform: translateY(3px); box-shadow: 0 2px 0 #d97a06, 0 6px 12px rgba(0,0,0,.3), inset 0 0 0 2px rgba(224,138,0,.65); }
+      .miniShareBtn { background: linear-gradient(180deg, #ffc93c, #ff9f1a); color: #5b2d00; border: 2.5px solid #fff; box-shadow: 0 4px 0 #d97a06, 0 8px 16px rgba(120,60,0,.3); }
+      /* --- 分享卡：抽卡角色卡風 --- */
+      .shareWrapCard { max-height: 94dvh; overflow-y: auto; }
+      .shareCard { border-radius: 28px; padding: 34px 20px 20px; color: #43300a;
+        background: linear-gradient(168deg, #63baff 0%, #a5dcff 30%, #ffedb5 66%, #ffb35c 100%);
+        border: 4px solid #ffffff; box-shadow: 0 0 0 4px #f2a81c, 0 22px 48px rgba(25,35,90,.55); }
+      .shareCard:before { background: radial-gradient(ellipse 95% 40% at 50% 0%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%); }
+      .shareCard.play { animation: gamePopIn .45s cubic-bezier(.2,1.5,.4,1) backwards; }
+      .scSpark.s1 { top: 54px; left: 16px; font-size: 22px; }
+      .scSpark.s2 { top: 96px; right: 14px; font-size: 17px; animation-delay: .5s; }
+      .scSpark.s3 { top: 228px; left: 10px; font-size: 15px; animation-delay: .9s; }
+      .scSpark.s4 { bottom: 88px; right: 16px; font-size: 20px; animation-delay: .3s; }
+      .scRibbon { display: inline-block; position: relative; z-index: 2; background: linear-gradient(180deg, #ff8a5c, #f2512f); color: #fff; font-size: 14.5px; font-weight: 900; letter-spacing: .22em; padding: 7px 24px 7px calc(24px + .22em); border-radius: 999px; border: 2.5px solid #fff; box-shadow: 0 4px 0 #c23a1e, 0 8px 16px rgba(160,40,0,.35); text-shadow: 0 1px 2px rgba(120,20,0,.4); }
+      .shareGame { font-size: 16.5px; font-weight: 900; letter-spacing: .3em; padding-left: .3em; color: #b3541e; margin: 10px 0 2px; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+      .scAvatarWrap { position: relative; width: 158px; height: 158px; margin: 4px auto 0; display: flex; align-items: center; justify-content: center; }
+      .scAvatarWrap:before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(rgba(255,205,50,.55) 0deg 11deg, rgba(255,205,50,0) 11deg 24deg); animation: scHaloSpin 26s linear infinite; }
+      .scAvatarWrap:after { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle, #fffbe9 0%, #ffe9a8 78%, #ffd76e 100%); box-shadow: inset 0 0 0 3px #fff; }
+      .shareAvatar { width: 116px; height: 116px; position: relative; z-index: 1; background: transparent; border: 4px solid #fff; box-shadow: 0 0 0 3px #f2a81c, 0 10px 22px rgba(140,70,0,.35); padding: 4px; }
+      .scStars { color: #ffcf3f; font-size: 23px; letter-spacing: 7px; padding-left: 7px; margin: 4px 0 0; text-shadow: 0 2px 0 #d98a1f, 0 4px 9px rgba(150,80,0,.4); position: relative; z-index: 2; }
+      .shareName { font-size: 35px; color: #fff; margin: 4px 0 6px; letter-spacing: 1px; text-shadow: 2.5px 0 0 #c2512f, -2.5px 0 0 #c2512f, 0 2.5px 0 #c2512f, 0 -2.5px 0 #c2512f, 2px 2px 0 #c2512f, -2px 2px 0 #c2512f, 2px -2px 0 #c2512f, -2px -2px 0 #c2512f, 0 9px 16px rgba(140,50,0,.4); }
+      .shareRole { display: inline-block; font-size: 16px; font-weight: 900; color: #a03d08; background: rgba(255,255,255,.8); border: 2px solid #fff; box-shadow: 0 3px 8px rgba(160,90,0,.25); border-radius: 999px; padding: 4px 18px; margin: 0 0 14px; }
+      .shareFields { background: rgba(255,255,255,.5); border: 2.5px solid #fff; box-shadow: inset 0 0 0 2px rgba(242,168,28,.55), 0 6px 14px rgba(160,90,0,.15); border-radius: 18px; padding: 8px 10px; margin: 0 0 12px; }
+      .shareFields .fr { display: flex; gap: 10px; align-items: center; padding: 8px 10px; margin: 5px 0; font-size: 15.5px; line-height: 1.45; color: #4a2f08; font-weight: 600; background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(255,255,255,.45)); border-radius: 12px; box-shadow: 0 2px 5px rgba(160,90,0,.13); }
+      .shareFields .fk { flex: none; width: 104px; font-weight: 900; color: #c2512f; display: flex; align-items: center; gap: 6px; }
+      .shareFields .fic { font-size: 18px; line-height: 1; }
+      .shareStory { background: linear-gradient(180deg, #fffaf0, #ffe9bd); border: 2.5px dashed #f2a81c; color: #7a3c07; border-radius: 16px; padding: 11px 15px; font-size: 16.5px; line-height: 1.6; font-weight: 800; margin: 0 0 13px; box-shadow: 0 4px 10px rgba(160,90,0,.15); }
+      .shareHint { font-size: 13.5px; color: #8a4d05; font-weight: 800; margin: 0; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+      /* --- 回家結算：遊戲結算畫面風（藍天漸層，與分享卡同一套設計語言；Lin 選定 B 案，取代夜空深藍紫版） --- */
+      .settleCard { position: relative; overflow: hidden; background: linear-gradient(168deg, #63baff 0%, #a5dcff 30%, #ffedb5 66%, #ffb35c 100%); border: 4px solid #fff; box-shadow: 0 0 0 4px #f2a81c, 0 22px 48px rgba(25,35,90,.45); color: #43300a; border-radius: 26px; padding: 20px 20px 16px; }
+      .settleCard:before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 95% 40% at 50% 0%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%); pointer-events: none; }
+      .settleCard .scSpark.ss1 { top: 60px; left: 14px; font-size: 20px; }
+      .settleCard .scSpark.ss2 { top: 108px; right: 12px; font-size: 16px; animation-delay: .6s; }
+      .settleCard .scSpark.ss3 { bottom: 98px; left: 10px; font-size: 15px; animation-delay: .9s; }
+      .settleCard .scSpark.ss4 { bottom: 60px; right: 16px; font-size: 19px; animation-delay: .3s; }
+      .settleEyebrow { display: block; width: fit-content; position: relative; z-index: 2; font-size: 13px; font-weight: 900; color: #fff; letter-spacing: .3em; padding: 5px 18px 5px calc(18px + .3em); margin: 0 auto; background: linear-gradient(180deg, #ff8a5c, #f2512f); border: 2.5px solid #fff; border-radius: 999px; box-shadow: 0 3px 0 #c23a1e, 0 6px 12px rgba(160,40,0,.35); text-shadow: 0 1px 2px rgba(120,20,0,.4); }
+      .settleCard h1 { color: #fff; font-size: 28px; margin: 9px 0 0; letter-spacing: 1px; position: relative; z-index: 2; text-shadow: 2.5px 0 0 #c2512f, -2.5px 0 0 #c2512f, 0 2.5px 0 #c2512f, 0 -2.5px 0 #c2512f, 2px 2px 0 #c2512f, -2px 2px 0 #c2512f, 2px -2px 0 #c2512f, -2px -2px 0 #c2512f, 0 9px 16px rgba(140,50,0,.35); }
+      .settleDate { color: #a03d08; font-weight: 800; margin: 0 0 4px; position: relative; z-index: 2; text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+      #daySettleOverlay .settleCard { max-height: 95dvh; }
+      .settleRow { display: grid; grid-template-columns: 48px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; position: relative; background: linear-gradient(90deg, rgba(255,255,255,.96), rgba(255,255,255,.55)); border: 2px solid #fff; border-radius: 16px; padding: 8px 13px; margin: 6px 0; box-shadow: inset 0 0 0 2px rgba(242,168,28,.4), 0 4px 10px rgba(160,90,0,.18); }
+      .settleCard.play .settleRow { animation: settlePop .45s cubic-bezier(.2,1.6,.4,1) backwards; }
+      .settleCard.play .settleRow:nth-of-type(1) { animation-delay: .05s; }
+      .settleCard.play .settleRow:nth-of-type(2) { animation-delay: .15s; }
+      .settleCard.play .settleRow:nth-of-type(3) { animation-delay: .25s; }
+      .settleCard.play .settleRow:nth-of-type(4) { animation-delay: .35s; }
+      .settleCard.play .settleRow:nth-of-type(5) { animation-delay: .45s; }
+      .settleRow .ic { grid-row: 1 / 3; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 26px; line-height: 1; background: linear-gradient(180deg, #ffe27a, #ffb52e); border: 2px solid #fff; border-radius: 14px; box-shadow: 0 3px 0 #d98a1f; padding: 0; }
+      .settleRow .k { width: auto; font-size: 13px; font-weight: 900; color: #c2512f; letter-spacing: .14em; padding: 0; }
+      .settleRow .v { font-size: 16px; line-height: 1.5; color: #4a2f08; font-weight: 700; }
+      .settleRow .v b { color: #ef9200; font-size: 25px; font-weight: 900; text-shadow: 0 2px 0 rgba(255,255,255,.85), 0 3px 7px rgba(150,80,0,.3); }
+      .settleRow .v .sub { color: #8a6c48; font-size: 13.5px; }
+      /* --- 理解卡／第一天獎勵卡：暖橘慶祝風 --- */
+      #cardOverlay .card { position: relative; background: linear-gradient(165deg, #ffdf8e 0%, #ffb35c 55%, #ff8a5c 100%); border: 4px solid #fff; box-shadow: 0 0 0 4px #f2512f, 0 22px 48px rgba(90,30,0,.5); color: #5b2d00; border-radius: 26px; }
+      #cardOverlay .card.play { animation: gamePopIn .45s cubic-bezier(.2,1.5,.4,1) backwards; }
+      .cardEyebrow { display: inline-block; font-size: 13px; font-weight: 900; color: #fff; letter-spacing: .3em; padding: 5px 18px 5px calc(18px + .3em); background: linear-gradient(180deg, #ff8a5c, #f2512f); border: 2px solid #fff; border-radius: 999px; box-shadow: 0 3px 0 #c23a1e, 0 6px 12px rgba(160,40,0,.35); text-shadow: 0 1px 2px rgba(120,20,0,.4); }
+      .cardStars { color: #fff; font-size: 21px; letter-spacing: 8px; padding-left: 8px; margin-top: 10px; text-shadow: 0 0 10px #ffd23c, 0 2px 0 #d98a1f; animation: scTwinkle 1.7s ease-in-out infinite; }
+      #cardOverlay h1 { font-size: 31px; color: #fff; letter-spacing: 1px; text-shadow: 2.5px 0 0 #c2512f, -2.5px 0 0 #c2512f, 0 2.5px 0 #c2512f, 0 -2.5px 0 #c2512f, 2px 2px 0 #c2512f, -2px 2px 0 #c2512f, 2px -2px 0 #c2512f, -2px -2px 0 #c2512f, 0 9px 16px rgba(140,50,0,.35); }
+      #cardText { font-size: 17px; font-weight: 700; line-height: 1.65; color: #6b3410; background: rgba(255,255,255,.6); border: 2px solid rgba(255,255,255,.95); border-radius: 14px; padding: 13px 15px; box-shadow: 0 4px 10px rgba(160,80,0,.18); }
+      #cardStreak { display: inline-block; background: rgba(255,255,255,.75); border: 2px solid #fff; border-radius: 999px; padding: 5px 16px; box-shadow: 0 3px 8px rgba(160,80,0,.2); }
+      @media (prefers-reduced-motion: reduce) {
+        .scSpark, .cardStars, .scAvatarWrap:before, .shareCard.play, #cardOverlay .card.play, .settleCard.play .settleRow { animation: none !important; }
+      }
+
+      /* ===== v35: 人物落地感＋手遊感動作（主角／NPC／遠端玩家共用 .char） =====
+         腳下橢圓影（柔邊、中心對齊腳底線）、待機 2 秒呼吸浮動、走路雙步彈跳＋左右輕擺、
+         影子與身體同週期同步縮放；停步由 JS 加 .settling 播一次收勢，不瞬間定格。 */
+      .char .shadow {
+        left: 50%; bottom: -6px; width: 76%; height: 12px;
+        transform: translateX(-50%);
+        background: radial-gradient(ellipse at center, rgba(62,36,4,.40) 0%, rgba(62,36,4,.24) 52%, rgba(62,36,4,0) 72%);
+        border-radius: 50%;
+        animation: charShadowIdle 2s ease-in-out infinite;
+        transform-origin: 50% 50%;
+      }
+      #stageHome .char .shadow { height: 16px; bottom: -8px; }
+      .char .body { animation: charIdle 2s ease-in-out infinite; transform-origin: 50% 100%; }
+      @keyframes charIdle {
+        0%, 100% { transform: translateY(0) scaleY(1); }
+        50% { transform: translateY(-1.8px) scaleY(1.012); }
+      }
+      @keyframes charShadowIdle {
+        0%, 100% { transform: translateX(-50%) scaleX(1) scaleY(1); opacity: 1; }
+        50% { transform: translateX(-50%) scaleX(.93) scaleY(.9); opacity: .82; }
+      }
+      .char.walking .body { animation: charWalk .36s ease-in-out infinite; }
+      .char.walking .body img.spr { animation: none !important; }
+      @keyframes charWalk {
+        0% { transform: translateY(0) rotate(-1.3deg); }
+        25% { transform: translateY(-3.2px) rotate(0deg); }
+        50% { transform: translateY(0) rotate(1.3deg); }
+        75% { transform: translateY(-3.2px) rotate(0deg); }
+        100% { transform: translateY(0) rotate(-1.3deg); }
+      }
+      .char.walking .shadow { animation: charShadowWalk .36s ease-in-out infinite; }
+      @keyframes charShadowWalk {
+        0%, 50%, 100% { transform: translateX(-50%) scaleX(1); opacity: 1; }
+        25%, 75% { transform: translateX(-50%) scaleX(.9); opacity: .8; }
+      }
+      .char.settling .body { animation: charSettle .19s ease-out 1; }
+      @keyframes charSettle {
+        0% { transform: translateY(-1.6px) rotate(.7deg); }
+        100% { transform: translateY(0) rotate(0deg); }
+      }
+      .char.settling .shadow { animation: charShadowSettle .19s ease-out 1; }
+      @keyframes charShadowSettle {
+        0% { transform: translateX(-50%) scaleX(.93); opacity: .85; }
+        100% { transform: translateX(-50%) scaleX(1); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .char .shadow, .char.walking .shadow, .char.settling .shadow { animation: none !important; }
+      }
+      /* ===== v36: 進遊戲改橫式版面＋任務面板合併簡化 =====
+         開場／選角／介紹頁維持直式不動；body.playing（state.started=true）後切成邏輯橫式版面：
+         直式手機把 #playRoot 與遊戲中 overlay 整體旋轉 90 度成橫向全螢幕，電腦橫式直接套用同一套版面；
+         離開回開場（started=false）自動恢復直式。
+         任務面板合併：主線一行＋「每日／好感／圖鑑／錢包」小字一行（#metaRow）常駐顯示；
+         支線細節與任務總覽／賺錢路線按鈕收進 #sideBox，點開（objToggle 或點面板）才展開；
+         左下角舊狀態列 #statusChip 整個移除，數據改寫進 #metaRow，遊戲畫面變大。 */
+      #playRoot { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; position: relative; }
+      #metaRow { display: flex; align-items: baseline; gap: 6px; border-top: 2px dashed #e6cf9e; margin-top: 7px; padding-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--hud-sub); white-space: nowrap; overflow: hidden; }
+      #metaRow .mDaily { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--hud-ink); font-weight: 800; }
+      #metaRow .mFix { flex: 0 0 auto; }
+      #metaRow b { color: #c2512f; font-weight: 900; }
+      @media (prefers-color-scheme: dark) { #metaRow { border-top-color: #57432a; } }
+      /* 簡化（收合）時：第幾章照常顯示、目標文字可換行讀完，不再被截成一行 */
+      #objective.collapsed #objChap { display: inline; }
+      #objective.collapsed .txt { white-space: normal; overflow: visible; text-overflow: clip; }
+      /* 遊玩中橫式版面：任務面板左上／搖桿左下／互動鈕右下／聊天右下收合 */
+      body.playing #objective { top: 10px; right: auto; max-width: min(460px, 54%); max-height: 82%; }
+      body.playing #joy { left: 16px; right: auto; }
+      body.playing #chat { position: absolute; left: auto; right: 12px; bottom: calc(12px + var(--safe-b)); width: min(400px, 44%); }
+      body.playing #talkBtn { left: auto !important; right: 16px; top: auto !important; bottom: calc(72px + var(--safe-b)); transform: none; }
+      body.playing #dlg { width: min(640px, 60%); bottom: 16px; }
+      body.playing #spawnHint { top: 76px; }
+      /* ===== v37: 橫式遊玩・收合任務面板縮成單行窄條（Lin 回饋：左上框太大、擋住畫面中間） =====
+         只作用於 body.playing＋.collapsed：主線目標一行小字（過長省略號）＋錢包小字＋展開鈕，
+         寬度約畫面 36%、高度約一行；每日／好感／圖鑑那行收合時藏起來，點展開才全部顯示。
+         展開狀態與直式開場／選角／介紹頁完全不動，數據與展開邏輯未改。 */
+      body.playing #objective.collapsed { display: flex; align-items: center; gap: 8px; max-width: 36%; padding: 6px 8px 6px 12px; }
+      body.playing #objective.collapsed .objHead { display: contents; }
+      body.playing #objective.collapsed .objHead > span { display: none; }
+      body.playing #objective.collapsed #objToggle { order: 3; width: 30px; height: 30px; margin: 0; font-size: 17px; }
+      body.playing #objective.collapsed .txt { order: 1; flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.3; margin-top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      body.playing #objective.collapsed #metaRow { order: 2; flex: 0 0 auto; border-top: none; margin-top: 0; padding-top: 0; }
+      body.playing #objective.collapsed #metaRow .mDaily,
+      body.playing #objective.collapsed #metaRow .mFix:not(:last-child) { display: none; }
+      body.playing #objective.collapsed #metaRow .mFix:last-child { font-size: 0; }
+      body.playing #objective.collapsed #metaWallet { font-size: 12.5px; }
+      /* 直式手機進遊戲：舞台（#playRoot）與遊戲中 overlay 旋轉 90 度成橫式全螢幕 */
+      @media (orientation: portrait) {
+        body.playing #playRoot { position: fixed; left: 0; top: 0; z-index: 5; width: 100dvh; height: 100dvw; transform-origin: 0 0; transform: translate(100dvw, 0) rotate(90deg); }
+        body.playing .overlay { inset: auto; left: 0; top: 0; width: 100dvh; height: 100dvw; transform-origin: 0 0; transform: translate(100dvw, 0) rotate(90deg); }
+      }
+      /* ===== v39: 手遊式劇情模式（Lin 核准） =====
+         進入正式對話（playSeq）時 body 加 .inStory：任務面板／搖桿／聊天／圖示鈕列／互動鈕／出生提示
+         全部淡出隱藏，畫面只剩場景、人物與對話框；對話結束自動移除 .inStory 恢復。
+         對話框改下方橫條式（約畫面高 1/4）：左側說話者人物大圖（既有 sprite 放大、圓形呈現）、
+         名字小牌壓在框上緣、文字打字機逐字出（點一下出整句、再點下一句）。
+         有選項時對話框收起，選項改成畫面中央大按鈕（#choiceCenter）。 */
+      #objective, #hudBar, #joy, #chat, #talkBtn, #spawnHint { transition: opacity .35s ease, visibility .35s ease; }
+      body.inStory #objective, body.inStory #hudBar, body.inStory #joy,
+      body.inStory #chat, body.inStory #talkBtn, body.inStory #spawnHint {
+        opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+      }
+      body.choosing #stage { filter: brightness(.93); }
+      #stage { transition: filter .35s ease; }
+      #dlg {
+        bottom: 10px; width: min(880px, 96%); min-height: 150px; min-height: 25%;
+        padding: 18px 20px 30px 20px; border-radius: 20px; cursor: pointer;
+      }
+      body.playing #dlg { width: min(880px, 94%); bottom: 12px; min-height: 112px; padding-top: 14px; padding-bottom: 26px; }
+      body.playing #dlg .acts { position: absolute; right: 16px; bottom: 24px; margin-top: 0; }
+      body.playing #dlg .acts button { min-height: 42px; padding: 7px 14px; font-size: 16px; }
+      body.playing #dlgFace { width: 92px; height: 92px; left: 12px; bottom: 10px; }
+      body.playing #dlg.hasFace { padding-left: 122px; }
+      body.playing #dlg.hasFace #dlgNameRow { left: 116px; }
+      #dlg.hasFace { padding-left: 152px; }
+      #dlgFace {
+        position: absolute; left: 14px; bottom: 12px; width: 118px; height: 118px;
+        border-radius: 50%; overflow: hidden; display: none;
+        background: radial-gradient(circle at 50% 32%, #fff6da 0%, #f7d98a 78%, #eec25e 100%);
+        border: 3px solid #e0a83e; box-shadow: 0 6px 16px rgba(80,45,5,.35), inset 0 0 0 3px rgba(255,255,255,.55);
+      }
+      #dlg.hasFace #dlgFace { display: block; }
+      #dlgFace img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+      #dlgNameRow { position: absolute; top: -15px; left: 20px; display: flex; align-items: center; z-index: 2; }
+      #dlg.hasFace #dlgNameRow { left: 146px; }
+      #dlg .who { margin-bottom: 0; font-size: 16px; padding: 4px 16px; box-shadow: 0 3px 8px rgba(80,45,5,.3); }
+      #dlg .text { margin-top: 6px; }
+      #dlg .acts { margin-top: 4px; }
+      #dlgHint {
+        position: absolute; right: 16px; bottom: 7px; font-size: 12.5px; font-weight: 700;
+        color: #a5763f; animation: dlgHintBob 1.1s ease-in-out infinite; pointer-events: none;
+      }
+      @keyframes dlgHintBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+      #choiceCenter {
+        position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+        width: min(500px, 88%); display: none; flex-direction: column; gap: 13px; z-index: 95;
+      }
+      #choiceCenter.show { display: flex; }
+      #choiceCenter .ccLabel {
+        text-align: center; color: #fff; font-weight: 800; font-size: 16px; letter-spacing: 2px;
+        text-shadow: 0 2px 8px rgba(60,30,0,.7); margin-bottom: 2px;
+      }
+      #choiceCenter button {
+        font-size: 20px; font-weight: 800; border-radius: 16px; border: 3px solid #d98a1f;
+        background: linear-gradient(180deg, #ffe1a1, #f2b13c); color: #5b3405;
+        padding: 15px 20px; min-height: 58px; cursor: pointer; text-align: center;
+        box-shadow: 0 8px 22px rgba(80,45,5,.45);
+      }
+      #choiceCenter button:hover { filter: brightness(1.06); }
+      /* ===== v41: 對話框文字排版（Lin 指示） =====
+         對白字放大、行高放寬到 1.5、文字區固定保留 2 行高度：一句台詞在框內最多排 2 行，
+         超過的長句由打字機邏輯（splitDlgPages）在標點處分段呈現，不再全部擠成一坨。
+         對話框高度配合兩行文字加高，不壓到左側人物大圖與上方名牌。 */
+      #dlg .text { font-size: 22px; line-height: 1.5; min-height: 66px; margin-top: 8px; }
+      body.playing #dlg { min-height: 128px; }
+      body.playing #dlg .text { font-size: 22px; padding-right: 148px; }
     </style>
   </head>
   <body>
@@ -634,6 +1055,7 @@
       <div id="objective">
         <div class="objHead"><span><span class="cap">主線任務</span><span class="chap" id="objChap"></span></span><button id="objToggle" type="button" aria-expanded="true" aria-label="收合任務面板">－</button></div>
         <div class="txt" id="objTxt">載入中…</div>
+        <div id="metaRow"><span class="mDaily">每日：<span id="metaDaily">—</span></span><span class="mFix">・<b id="metaHearts">♥ 好感 0</b></span><span class="mFix">・<span id="metaCodex">📖 圖鑑 0/16</span></span><span class="mFix">・<b id="metaWallet">💰 0</b></span></div>
         <div id="sideBox">
           <div class="sideHead"><span class="cap side">支線任務</span><span id="sideCount"></span></div>
           <div id="dailyBox"><span class="cap">每日支線・今天一件事</span><span id="dailyStreak"></span><div class="txt" id="dailyTxt">—</div></div>
@@ -649,18 +1071,17 @@
         <button id="sfxBtn" type="button" aria-label="音效：開" title="音效"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></button>
         <button id="resetBtn" type="button" aria-label="重新開始" title="重新開始"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
       </div>
-      <div id="statusChip" style="display:none">
-        <div class="scName" id="scName">秀英</div>
-        <div class="scRow"><span id="scSub">阿嬤</span>・<b id="scHearts">♥ 好感 0</b>・<span id="scCodex">圖鑑 0/16</span>・<b id="scWallet">💰 0</b></div>
-      </div>
       <div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
       <button id="talkBtn" type="button"></button>
       <div id="spawnHint" role="status">小鎮探索從廟口廣場開始</div>
       <div id="dlg">
-        <span class="who" id="dlgWho"></span><span id="dlgHearts"></span>
+        <div id="dlgFace"><img id="dlgFaceImg" alt="" draggable="false"></div>
+        <div id="dlgNameRow"><span class="who" id="dlgWho"></span><span id="dlgHearts"></span></div>
         <div class="text" id="dlgText"></div>
         <div class="acts" id="dlgActs"></div>
+        <div id="dlgHint">▼ 點一下繼續</div>
       </div>
+      <div id="choiceCenter"></div>
     </div>
 
     <div id="chat" class="collapsed">
@@ -685,7 +1106,7 @@
     </div>
 
     <div class="overlay" id="startOverlay">
-      <div id="openBg" aria-hidden="true"><picture class="openPic"><source media="(orientation: portrait)" srcset="assets/opening_poster_portrait.webp" /><img class="openPoster" src="assets/opening_poster.webp" alt="" draggable="false" /></picture><picture class="openPic"><source media="(orientation: portrait)" srcset="assets/opening_anim_portrait.webp" /><img class="openAnim" src="assets/opening_anim.webp" alt="" draggable="false" /></picture></div>
+      <div id="openBg" aria-hidden="true"><picture class="openPic"><source media="(orientation: portrait)" srcset="assets/opening_portrait_poster.webp" /><img class="openPoster" src="assets/opening_poster.webp" alt="" draggable="false" /></picture><picture class="openPic"><source media="(orientation: portrait)" srcset="assets/opening_portrait_anim.webp" /><img class="openAnim" src="assets/opening_anim.webp" alt="" draggable="false" /></picture></div>
       <svg class="openHouses" viewBox="0 0 1200 225" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <pattern id="awnS" width="24" height="12" patternUnits="userSpaceOnUse">
@@ -778,12 +1199,42 @@
         <g fill="#9a6a44"><rect x="321" y="179" width="6" height="17"/><rect x="717" y="181" width="6" height="15"/><rect x="878" y="178" width="6" height="18"/></g>
       </svg>
       <div class="openCard">
-        <h1>阿嬤的第二人生</h1>
-        <p class="tagline">讓年輕人瞭解阿公、阿嬤的生活</p>
-        <button id="openStartBtn" type="button">開始新人生</button>
-        <button id="openResumeBtn" type="button" class="hidden">繼續上次的進度</button>
+        <h1 class="logoTitle" aria-label="阿嬤的第二人生">
+          <span class="lg">阿</span><span class="lg">嬤</span><span class="lg">的</span><span class="lgDot" aria-hidden="true"></span><span class="lg lgB">第</span><span class="lg lgB">二</span><span class="lg lgB">人</span><span class="lg lgB">生</span>
+        </h1>
+        <div class="openBtns">
+          <button id="openStartBtn" type="button">開始新人生</button>
+          <div class="openLoginRow">
+            <button id="guestLoginBtn" type="button">訪客登入</button>
+            <button id="lineLoginBtn" type="button">用 LINE 登入</button>
+          </div>
+          <button id="openResumeBtn" type="button" class="hidden">繼續上次的進度</button>
+        </div>
+        <div class="openDock" role="group" aria-label="開場功能列">
+          <button class="dockBtn" id="dockSettings" type="button" aria-label="設定"><span class="dockIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="dockLbl">設定</span></button>
+          <button class="dockBtn" id="dockSupport" type="button" aria-label="客服"><span class="dockIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/><path d="M21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-5z"/><path d="M3 14v-3a9 9 0 0 1 18 0v3"/></svg></span><span class="dockLbl">客服</span></button>
+          <button class="dockBtn" id="dockNotice" type="button" aria-label="公告"><span class="dockIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span class="dockLbl">公告</span></button>
+          <button class="dockBtn" id="dockMail" type="button" aria-label="信件"><span class="dockIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="dockLbl">信件</span></button>
+        </div>
+      </div>
+      <div class="openPop hidden" id="openPop">
+        <div class="openPopCard">
+          <h2 id="openPopTitle"></h2>
+          <p id="openPopBody"></p>
+          <a id="openPopLink" class="openPopBtn hidden" href="https://line.me/R/ti/p/@silvercare.tw" target="_blank" rel="noopener">打開 LINE 官方帳號</a>
+          <button id="openPopClose" type="button" class="openPopBtn alt">關閉</button>
+        </div>
+      </div>
+      <div class="openPop hidden" id="openSettings">
+        <div class="openPopCard">
+          <h2>設定</h2>
+          <div class="setRow"><span>音樂</span><button id="setMusicBtn" class="setSwitch" type="button" role="switch" aria-checked="true" aria-label="音樂開關"><i></i></button></div>
+          <div class="setRow"><span>音效</span><button id="setSfxBtn" class="setSwitch" type="button" role="switch" aria-checked="true" aria-label="音效開關"><i></i></button></div>
+          <button id="setClose" type="button" class="openPopBtn alt">關閉</button>
+        </div>
       </div>
     </div>
+    <div id="openToast" class="hidden" role="status"></div>
 
     <div class="overlay hidden" id="selectOverlay">
       <div class="card">
@@ -815,45 +1266,53 @@
             <p class="briefLifeName" id="briefLifeName"></p>
             <p class="briefLifeFrom" id="briefLifeFrom"></p>
             <p class="briefLifeStory" id="briefLifeStory"></p>
+            <button class="miniShareBtn" id="briefShareBtn" type="button">📸 這是我的人生卡・截圖分享</button>
           </div>
-          <p class="briefLead">在小鎮裡，你會經歷：</p>
-          <div class="briefGrid">
-            <div class="briefItem">
-              <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 5.2 4h13.6L20 7.5"/><path d="M4 7.5h16"/><path d="M4 7.5c0 1.5 1.2 2.6 2.7 2.6 1 0 1.9-.5 2.3-1.3.4.8 1.3 1.3 2.3 1.3s1.9-.5 2.4-1.3c.4.8 1.3 1.3 2.3 1.3 1.5 0 2.7-1.1 2.7-2.6"/><path d="M5.5 11.5V20h13v-8.5"/><path d="M9.5 20v-4.5h5V20"/></svg></span>
-              <div><h3>銀髮創業</h3><p>自己開店當老闆</p></div>
-            </div>
-            <div class="briefItem">
-              <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M2.5 12.5h19"/></svg></span>
-              <div><h3>銀髮就業</h3><p>再去上班，被刁難也要撐住</p></div>
-            </div>
-            <div class="briefItem">
-              <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7A2.5 2.5 0 0 1 6 4.5h12.5v2"/><path d="M3.5 7v10A2.5 2.5 0 0 0 6 19.5h14.5v-11H6A2.5 2.5 0 0 1 3.5 7Z"/><circle cx="16.5" cy="14" r="1.2"/></svg></span>
-              <div><h3>多元化收入</h3><p>接案、擺攤，多一種收入</p></div>
-            </div>
-            <div class="briefItem">
-              <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20v-1.2A4.8 4.8 0 0 1 8.3 14h1.4a4.8 4.8 0 0 1 4.8 4.8V20"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M17.8 14.3a4.8 4.8 0 0 1 2.7 4.5V20"/></svg></span>
-              <div><h3>青銀共創</h3><p>跟年輕人一起做一件事</p></div>
-            </div>
-            <div class="briefItem">
-              <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.4v5.4c0 4.5-2.9 7.6-7 9.2-4.1-1.6-7-4.7-7-9.2V5.4Z"/><path d="M9.2 11.6l2 2 3.6-3.8"/></svg></span>
-              <div><h3>防詐騙</h3><p>守住一輩子的積蓄</p></div>
-            </div>
-            <div class="briefItem">
-              <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.8 12 4l8 6.8"/><path d="M6 9.3V20h12V9.3"/><path d="M10 20v-4.5h4V20"/></svg></span>
-              <div><h3>子女與婆媳相處</h3><p>家人之間的心結</p></div>
-            </div>
-            <div class="briefItem wide">
-              <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg></span>
-              <div><h3>做志工、做義工</h3><p>把時間給需要的人</p></div>
+          <div class="briefStage" id="briefStage">
+            <div class="briefTrack" id="briefTrack">
+              <div class="briefSlide">
+                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5 5.2 4h13.6L20 7.5"/><path d="M4 7.5h16"/><path d="M4 7.5c0 1.5 1.2 2.6 2.7 2.6 1 0 1.9-.5 2.3-1.3.4.8 1.3 1.3 2.3 1.3s1.9-.5 2.4-1.3c.4.8 1.3 1.3 2.3 1.3 1.5 0 2.7-1.1 2.7-2.6"/><path d="M5.5 11.5V20h13v-8.5"/><path d="M9.5 20v-4.5h5V20"/></svg></span>
+                <h3>銀髮創業</h3>
+                <p>自己開店當老闆</p>
+              </div>
+              <div class="briefSlide">
+                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M2.5 12.5h19"/></svg></span>
+                <h3>銀髮就業</h3>
+                <p>再去上班，被刁難也要撐住</p>
+              </div>
+              <div class="briefSlide">
+                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7A2.5 2.5 0 0 1 6 4.5h12.5v2"/><path d="M3.5 7v10A2.5 2.5 0 0 0 6 19.5h14.5v-11H6A2.5 2.5 0 0 1 3.5 7Z"/><circle cx="16.5" cy="14" r="1.2"/></svg></span>
+                <h3>多元化收入</h3>
+                <p>接案、擺攤，多一種收入</p>
+              </div>
+              <div class="briefSlide">
+                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20v-1.2A4.8 4.8 0 0 1 8.3 14h1.4a4.8 4.8 0 0 1 4.8 4.8V20"/><path d="M15.5 4.7a3.5 3.5 0 0 1 0 6.6"/><path d="M17.8 14.3a4.8 4.8 0 0 1 2.7 4.5V20"/></svg></span>
+                <h3>青銀共創</h3>
+                <p>跟年輕人一起做一件事</p>
+              </div>
+              <div class="briefSlide">
+                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.4v5.4c0 4.5-2.9 7.6-7 9.2-4.1-1.6-7-4.7-7-9.2V5.4Z"/><path d="M9.2 11.6l2 2 3.6-3.8"/></svg></span>
+                <h3>防詐騙</h3>
+                <p>守住一輩子的積蓄</p>
+              </div>
+              <div class="briefSlide">
+                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.8 12 4l8 6.8"/><path d="M6 9.3V20h12V9.3"/><path d="M10 20v-4.5h4V20"/></svg></span>
+                <h3>子女與婆媳相處</h3>
+                <p>家人之間的心結</p>
+              </div>
+              <div class="briefSlide">
+                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></svg></span>
+                <h3>做志工、做義工</h3>
+                <p>把時間給需要的人</p>
+              </div>
+              <div class="briefSlide special">
+                <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/><path d="M4 12h3.5l1.5-2.5 2.5 5 1.5-2.5H20"/></svg></span>
+                <h3>特別的路</h3>
+                <p>身體不好、不能賺錢的長輩，日子怎麼過</p>
+              </div>
             </div>
           </div>
-          <div class="briefSpecialCard">
-            <span class="bIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/><path d="M4 12h3.5l1.5-2.5 2.5 5 1.5-2.5H20"/></svg></span>
-            <div>
-              <p class="briefSpecialH">還有一條特別的路：</p>
-              <p>身體不好、沒辦法賺錢的長輩，日子要怎麼過？<br />在這裡，你會親身走一遍他的生活，找到答案。</p>
-            </div>
-          </div>
+          <div class="briefDots" id="briefDots"></div>
         </div>
         <button class="big briefBtn" id="briefStartBtn" type="button">開始第二人生</button>
       </div>
@@ -874,7 +1333,8 @@
 
     <div class="overlay hidden" id="cardOverlay">
       <div class="card">
-        <p style="font-size:13px;font-weight:800;color:#b3762a;letter-spacing:.15em;margin:0;">今日理解卡</p>
+        <p class="cardEyebrow" style="margin:0;">今日理解卡</p>
+        <div class="cardStars" aria-hidden="true">✦ ★ ✦</div>
         <h1 id="cardTitle"></h1>
         <p id="cardText"></p>
         <p id="cardStreak" style="font-weight:800;color:#c2512f;"></p>
@@ -892,6 +1352,7 @@
           <div class="t" id="codexLifeTitle"></div>
           <div class="d" id="codexLifeText"></div>
         </div>
+        <div style="text-align:center;"><button class="miniShareBtn" id="shareCardBtn" type="button">📸 看我的人生分享卡</button></div>
         <div id="codexList"></div>
         <h2 class="codexH">鄰居好感</h2>
         <div id="affList"></div>
@@ -900,12 +1361,87 @@
     </div>
 
     <div class="overlay hidden" id="earnOverlay">
-      <div class="card" style="text-align:left;">
+      <div class="card">
         <h1 style="text-align:center;">賺錢路線</h1>
         <p id="earnWalletLine" style="text-align:center;font-weight:900;color:#b3762a;font-size:18px;"></p>
-        <p style="text-align:center;">四條路線，每天每條可以接一個機會。<br />機會是隨機的，金額會當場算給你看。</p>
+        <p style="text-align:center;">選一條路線，今天的機會會隨機出現。<br />每天每條路線可以接一個機會。</p>
         <div id="earnList"></div>
         <button class="big" id="earnCloseBtn" type="button">關閉</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="earnCardOverlay">
+      <div class="card oppCard">
+        <div class="oppRoute" id="oppRouteName"></div>
+        <div class="oppTitle" id="oppTitle"></div>
+        <div class="oppNpc" id="oppNpc"></div>
+        <div class="oppRows">
+          <div class="oppRow"><div class="k">做什麼</div><div class="v" id="oppWhat"></div></div>
+          <div class="oppRow"><div class="k">賺多少</div><div class="v" id="oppPay"></div></div>
+          <div class="oppRow"><div class="k">花多久</div><div class="v" id="oppTime"></div></div>
+        </div>
+        <div class="oppBtns">
+          <button type="button" class="swap" id="oppSwapBtn">換一個</button>
+          <button type="button" class="accept" id="oppAcceptBtn">接下來</button>
+        </div>
+        <button type="button" class="oppBack" id="oppBackBtn">← 回去選路線</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="earnDoneOverlay">
+      <div class="card doneCard" id="earnDoneCard">
+        <div class="doneTitle">🎉 完成了！</div>
+        <div class="doneOpp" id="doneOppName"></div>
+        <div class="doneDetail" id="doneDetail"></div>
+        <div class="doneAmt"><span class="plus">+ NT$</span><span id="doneAmtNum">0</span></div>
+        <div class="doneWallet" id="doneWalletLine">💰 錢包 NT$0</div>
+        <button class="big" id="earnDoneBtn" type="button">繼續</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="daySettleOverlay">
+      <div class="card settleCard">
+        <span class="scSpark ss1" aria-hidden="true">✦</span>
+        <span class="scSpark ss2" aria-hidden="true">✦</span>
+        <span class="scSpark ss3" aria-hidden="true">✦</span>
+        <span class="scSpark ss4" aria-hidden="true">✦</span>
+        <p class="settleEyebrow">一天的結算</p>
+        <h1>今天，辛苦了 🌙</h1>
+        <p class="settleDate" id="dsDate"></p>
+        <div class="settleRow"><span class="ic">💰</span><span class="k">今天賺到</span><span class="v" id="dsEarn"></span></div>
+        <div class="settleRow"><span class="ic">♥</span><span class="k">好感變化</span><span class="v" id="dsAff"></span></div>
+        <div class="settleRow"><span class="ic">📖</span><span class="k">圖鑑新增</span><span class="v" id="dsCodex"></span></div>
+        <div class="settleRow"><span class="ic">✅</span><span class="k">每日一件事</span><span class="v" id="dsDaily"></span></div>
+        <div class="settleRow"><span class="ic">🌅</span><span class="k">明日預告</span><span class="v" id="dsTomorrow"></span></div>
+        <button class="big" id="settleOkBtn" type="button">迎接明天 🌅</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="shareCardOverlay">
+      <div class="shareWrapCard">
+        <div class="shareCard" id="shareCard">
+          <span class="scSpark s1" aria-hidden="true">✦</span>
+          <span class="scSpark s2" aria-hidden="true">✦</span>
+          <span class="scSpark s3" aria-hidden="true">✦</span>
+          <span class="scSpark s4" aria-hidden="true">✦</span>
+          <div class="scRibbon">新甲子 AFTER 60+</div>
+          <p class="shareGame">阿嬤的第二人生</p>
+          <div class="scAvatarWrap"><img class="shareAvatar" id="scAvatar" alt="" draggable="false" /></div>
+          <div class="scStars" aria-hidden="true">★★★★★</div>
+          <p class="shareName" id="scCardName"></p>
+          <p class="shareRole" id="scRole"></p>
+          <div class="shareFields">
+            <div class="fr"><span class="fk"><span class="fic">👤</span>身分背景</span><span id="scRoleF"></span></div>
+            <div class="fr"><span class="fk"><span class="fic">🗺️</span>出身地</span><span id="scOrigin"></span></div>
+            <div class="fr"><span class="fk"><span class="fic">🏠</span>現在住在</span><span id="scPlace"></span></div>
+            <div class="fr"><span class="fk"><span class="fic">💬</span>一句故事</span><span id="scStoryF"></span></div>
+          </div>
+          <p class="shareStory" id="scStory"></p>
+          <p class="shareHint">📸 截圖這張卡，分享給朋友——看看他會抽到什麼人生</p>
+        </div>
+        <div class="shareBtns">
+          <button class="big" id="shareCloseBtn" type="button">收好這張卡</button>
+        </div>
       </div>
     </div>
 
@@ -949,34 +1485,34 @@
     var NAME_COLORS = { "阿珠姨":"#d96a1e", "阿土伯":"#2e8f74", "阿玲":"#4a7fb5", "里長":"#3d7a4a", "廟公":"#a03c50", "阿明伯":"#7a5fb0", "水煎包大哥":"#c2512f", "下棋阿伯":"#8a6a35", "經理":"#44506b", "假檢察官":"#666", "小安":"#c9930a", "秀英":"#e86a4e" };
 
     var NPCS = [
-      { id:"miaogong", name:"廟公", x:380, y:1220, hair:"#d9d9d9", style:"short", beard:true, shirt:"#8e3b46", pants:"#5b4a3f",
+      { id:"miaogong", name:"廟公", x:494, y:1586, hair:"#d9d9d9", style:"short", beard:true, shirt:"#8e3b46", pants:"#5b4a3f",
         free:["今天香火旺，神明都有在聽。","心平氣和，路就走得遠。籤詩也這麼說。"],
         priv:["平安就是福。有空來廟裡坐坐，我泡茶給你喝。","籤詩說，今天宜微笑，你做到了。","心裡有事就來拜拜，神明會聽，人也會聽。"] },
-      { id:"atubo", name:"阿土伯", x:790, y:1370, hair:"#e8c96a", style:"cap", shirt:"#3f8f7a", pants:"#6b5136",
+      { id:"atubo", name:"阿土伯", x:1027, y:1781, hair:"#e8c96a", style:"cap", shirt:"#3f8f7a", pants:"#6b5136",
         free:["來來來，陪我下一盤，輸的人請喝茶！","阮老街的人情味，比茶還濃喔。"],
         priv:["有空來廟口陪我下棋，輸的人請喝茶。","我今天贏了兩盤，心情好得不得了，哈哈哈！","人生跟下棋一樣，輸一盤沒關係，有人陪你下完最重要。"] },
-      { id:"chess", name:"下棋阿伯", x:600, y:1230, hair:"#bdbdbd", style:"short", shirt:"#7a5c3e", pants:"#4c4438",
+      { id:"chess", name:"下棋阿伯", x:780, y:1599, hair:"#bdbdbd", style:"short", shirt:"#7a5c3e", pants:"#4c4438",
         free:["這一步棋，我想了三天了。","下棋跟人生一樣，急不得，急了就亂。"],
         priv:["豆花那一味，我到現在還在想。","下次下棋，你來當我的軍師，幫我看路。"] },
-      { id:"azhu", name:"阿珠姨", x:1640, y:1540, hair:"#5b3a29", style:"bun", shirt:"#f2a03c", pants:"#7a4a6b", apron:"#fff6e8",
+      { id:"azhu", name:"阿珠姨", x:2132, y:2002, hair:"#5b3a29", style:"bun", shirt:"#f2a03c", pants:"#7a4a6b", apron:"#fff6e8",
         free:["蛋餅要趁熱吃，冷了就不香了。","明天早餐想吃什麼先跟我說，我幫你留一份。"],
         priv:["你來啦！明天早餐我幫你留一份蛋餅，加蛋不加錢。","跟你說，今天有個客人一口氣買了十個飯糰，嚇死我。","錢的事千萬不要急，慢慢來，先問清楚再說。"] },
-      { id:"lizhang", name:"里長", x:1280, y:1440, hair:"#333333", style:"short", glasses:true, shirt:"#4a7fb5", pants:"#4c4438",
+      { id:"lizhang", name:"里長", x:1664, y:1872, hair:"#333333", style:"short", glasses:true, shirt:"#4a7fb5", pants:"#4c4438",
         free:["里民的事就是我的事，有問題來找我。","接到奇怪的電話，先查證，不用怕。"],
         priv:["里民的事就是我的事，有問題隨時跟我說。","那張假名片我還在查，你放心，大家先不要簽、不要繳錢。"] },
-      { id:"aming", name:"阿明伯", x:2160, y:1620, hair:"#6a4fa3", style:"cap", shirt:"#8a6fc9", pants:"#54443a",
+      { id:"aming", name:"阿明伯", x:2808, y:2106, hair:"#6a4fa3", style:"cap", shirt:"#8a6fc9", pants:"#54443a",
         free:["夜市今晚很熱鬧，來走走啊。","有什麼新鮮事，我都幫你打聽好了。"],
         priv:["夜市有什麼新鮮事，我第一個跟你說。","那支詐騙電話的錄音我還留著，提醒自己，也提醒大家。"] },
-      { id:"shuijian", name:"水煎包大哥", x:1040, y:1600, hair:"#222222", style:"short", shirt:"#f5f2ea", pants:"#5b7fa6", apron:"#d96f4e", big:true,
+      { id:"shuijian", name:"水煎包大哥", x:1352, y:2080, hair:"#222222", style:"short", shirt:"#f5f2ea", pants:"#5b7fa6", apron:"#d96f4e", big:true,
         free:["水煎包要煎到底恰恰，才好吃。","我這攤開十年了，靠的就是實在。"],
         priv:["明天給你留兩顆水煎包，高麗菜餡的。","豆花的事我挺你，好吃就是好吃，免驚。"] },
-      { id:"aling", name:"阿玲", x:1400, y:1590, hair:"#2b2b2b", style:"long", shirt:"#5b8dd9", pants:"#3f4a5a", hidden:true,
+      { id:"aling", name:"阿玲", x:1820, y:2067, hair:"#2b2b2b", style:"long", shirt:"#5b8dd9", pants:"#3f4a5a", hidden:true,
         free:["老街變得好熱鬧，我回來是對的。"],
         priv:["媽，我下週就搬回老街附近住了，你等我。","工作再忙，看到你的訊息就開心。","天冷記得加件外套喔，不要只顧著攤子。"] },
-      { id:"xiaoan", name:"小安", x:1520, y:1460, hair:"#4a3226", style:"long", shirt:"#f2b13c", pants:"#4c5a6b", hidden:true,
+      { id:"xiaoan", name:"小安", x:1976, y:1898, hair:"#4a3226", style:"long", shirt:"#f2b13c", pants:"#4c5a6b", hidden:true,
         free:["我來老街做服務學習，結果變成我被阿公阿嬤照顧。","阿公阿嬤的故事，比課本還精采。"],
         priv:["阿公阿嬤都好厲害，我學到好多。","下次青銀共創，換你教我下棋！","我把老街的故事寫進報告，老師給我很高分喔。"] },
-      { id:"jingli", name:"經理", x:1440, y:1300, hair:"#1a1a1a", style:"short", shirt:"#2e3a55", pants:"#2b2b33", tie:true, hidden:true,
+      { id:"jingli", name:"經理", x:1872, y:1690, hair:"#1a1a1a", style:"short", shirt:"#2e3a55", pants:"#2b2b33", tie:true, hidden:true,
         free:["阿姨，名額真的只剩三個喔，要買要快……"],
         priv:["阿姨，保證金的事，我們私下談就好，不要跟別人說喔。"] }
     ];
@@ -990,131 +1526,131 @@
     }
     var STORY = {
       intro: [
-        L("旁白","清晨五點半，天剛亮，{name}一個翻身就坐了起來，眼睛亮得像要去郊遊的小學生。今天，她退休了！"),
-        L("我","免鬧鐘、免趕車！從今天起，我的時間，全部是我的！"),
-        L("旁白","她打開收音機，音樂一放，邊哼歌邊做早操，動作比公園裡的年輕人還有精神。"),
-        L("旁白","拉開抽屜，她翻出一本舊日記。夾在裡面的，是年輕時寫的夢想清單，最後一項，被紅筆劃掉了。"),
-        L("我","這一項，我當年沒敢做。現在身體還勇、腳還會走，不做，太可惜了！"),
-        L("旁白","她把日記放回抽屜，走到客廳，準備撕下日曆新的一頁。")
+        L("旁白","清晨五點半，{name}翻身坐起。今天，她退休了！"),
+        L("我","免鬧鐘、免趕車！時間全是我的了！"),
+        L("旁白","她開收音機，邊哼歌邊做早操，比年輕人還有精神。"),
+        L("旁白","日記裡夾著夢想清單，最後一項，被紅筆劃掉了。"),
+        L("我","這一項我當年沒敢做。現在身體還勇，不做太可惜！"),
+        L("旁白","她把日記放回抽屜，去客廳撕日曆。")
       ],
       introB: [
-        L("旁白","她走到客廳，用力撕下日曆新的一頁，還在上面畫了一個大大的笑臉。"),
-        L("我","好！第二人生，開工！先去廟口走走，跟大家報喜！")
+        L("旁白","她撕下日曆新的一頁，畫上一個大笑臉。"),
+        L("我","好！第二人生，開工！先去廟口跟大家報喜！")
       ],
       s1: [
-        L("廟公","退休喔？恭喜啦！不過我看你的臉，不像要享福，像要去闖江湖喔。"),
-        L("我","廟公你真會看。你說，人老了，還能開始新的嗎？"),
-        L("廟公","樹根在，春天到了就會發芽。你抽支籤，聽聽神明怎麼說。"),
+        L("廟公","退休喔？恭喜！看你的臉，像要去闖江湖喔。"),
+        L("我","廟公你真會看。人老了，還能重新開始嗎？"),
+        L("廟公","樹根在，春天到就會發芽。抽支籤，聽神明怎麼說。"),
         CH("c1",
           "先去阿珠姨的早餐店，肚子餓了什麼都想不通", "廟口先去阿珠姨的早餐店吃早餐",
-          [ L("阿珠姨","來啦！退休第一天就來報到。免錢，算我請你開啟新人生！"),
-            L("我","你這句話，比蛋餅還補。明天我陪你去市場，順便看看……有沒有我想做的事。"),
-            L("旁白","正說著，阿珠姨的手機響了起來，她的臉色，忽然變了……") ],
+          [ L("阿珠姨","來啦！退休第一天就報到。這份免錢，我請你！"),
+            L("我","你這句話比蛋餅還補。明天陪你去市場，看看我想做什麼。"),
+            L("旁白","正說著，阿珠姨手機響了，她臉色忽然變了……") ],
           "先拜拜求籤，問問神明", "廟口先拜拜求籤，聽神明怎麼說",
-          [ L("旁白","籤筒搖了很久，一支籤掉出來。廟公看了，笑而不語。"),
+          [ L("旁白","籤筒搖很久，掉出一支籤。廟公看了，笑而不語。"),
             L("廟公","這籤只說一句：今天，會有人需要你。"),
             L("我","需要我？誰會需要一個剛退休的人……"),
-            L("旁白","話還沒說完，早餐店那頭，傳來阿珠姨的哭聲。") ])
+            L("旁白","話還沒說完，早餐店傳來阿珠姨的哭聲。") ])
       ],
       s2: [
         L("旁白","阿珠姨握著手機，全身發抖，眼淚一直掉。"),
-        L("阿珠姨","檢察官打來的……他說我的帳戶被拿去洗錢，要我把錢全部匯過去，不准跟任何人講……"),
-        L("假檢察官","記住，這是偵查不公開。你敢告訴家人，就是共犯。"),
+        L("阿珠姨","檢察官打來的……說我帳戶被洗錢，要匯錢，不准跟人講……"),
+        L("假檢察官","記住，偵查不公開。告訴家人，你就是共犯。"),
         L("我","阿珠，你先看著我，慢慢呼吸。錢還沒匯，對不對？"),
         L("阿珠姨","還、還沒……我正要去郵局……"),
-        L("旁白","{name}的心跳得很快。她想起廟公那句話：今天，會有人需要你。"),
+        L("旁白","{name}想起廟公的話：今天，會有人需要你。"),
         CH("c2",
           "打165查證，讓證據說話", "阿珠姨遇上詐騙——打 165 查證",
-          [ L("我","165嗎？我要查一支電話……好，我知道了。阿珠，你聽，是詐騙，號碼是假的。"),
+          [ L("我","165嗎？我要查一支電話……好，是詐騙，號碼是假的。"),
             L("阿珠姨","嗚……我差一點就……好佳在有你先問。") ],
           "先打給阿玲，這種事要讓女兒知道", "阿珠姨遇上詐騙——先打給阿玲",
-          [ L("阿玲","媽媽，你現在還好嗎？你先坐好，不要出門，那是騙人的，我馬上請假回去陪你。"),
+          [ L("阿玲","媽媽，先坐好，不要出門，那是騙人的，我馬上回去陪你。"),
             L("阿珠姨","好……好……媽等你，你慢慢來，路上小心。") ]),
-        L("旁白","掛掉電話，阿珠姨抱著{name}哭。哭完，她擦乾眼淚，親手煎了一份蛋餅。"),
-        L("阿珠姨","這份，加蛋，不收錢。今天要是沒有你，我這間店就沒了。"),
+        L("旁白","阿珠姨抱著{name}哭。哭完，擦乾眼淚，煎了一份蛋餅。"),
+        L("阿珠姨","這份加蛋，不收錢。今天沒你，我這間店就沒了。"),
         L("旁白","記住——不轉帳、先問家人、打 165。")
       ],
       s3: [
-        L("旁白","傍晚的夜市，燈一盞一盞亮起來。阿明伯壓低聲音湊過來。"),
-        L("阿明伯","跟你們說，那個假檢察官，昨天也打給我，連台詞都一模一樣。"),
-        L("我","所以他不是只找阿珠……他在整條老街撒網。"),
-        L("旁白","不轉帳、先問家人、打165。這句話，今晚要在老街傳開。")
+        L("旁白","傍晚夜市亮起燈。阿明伯壓低聲音湊過來。"),
+        L("阿明伯","跟你們說，那假檢察官昨天也打給我，台詞一模一樣。"),
+        L("我","所以他不是只找阿珠……是在整條老街撒網。"),
+        L("旁白","不轉帳、先問家人、打165。今晚要在老街傳開。")
       ],
       s3b: [
-        L("旁白","深夜十一點，{name}還沒睡。白天再熱鬧，回到家，屋子還是安安靜靜，只有電視陪她講話。"),
-        L("旁白","忽然，門外傳來腳步聲。停在她家門口，又慢慢走遠。"),
+        L("旁白","深夜，{name}還沒睡。白天再熱鬧，家裡還是靜靜的。"),
+        L("旁白","忽然，門外有腳步聲。停在門口，又慢慢走遠。"),
         L("我","……是誰？這個時間……"),
-        L("旁白","她握緊手機，心跳漏了一拍。走到門邊，她先開了走廊的燈，才敢開門。門外沒有人，只有一張紙條，壓在門縫底下。"),
-        L("旁白","紙條上只有一行字：「妳劃掉的那一項，還來得及。」沒有署名。"),
+        L("旁白","她握緊手機，先開燈才敢開門。門外沒人，只有一張紙條。"),
+        L("旁白","紙條寫著：「妳劃掉的那一項，還來得及。」沒署名。"),
         L("我","這件事，只有我自己知道……是誰？"),
-        L("旁白","那一夜，她翻來覆去。天亮前，她想起日記裡那張夢想清單，忽然坐了起來。"),
-        L("我","媽媽的豆花……我學過，又放下大半輩子。這次，我想把它撿回來。")
+        L("旁白","那一夜她翻來覆去。天亮前，她想起夢想清單，坐了起來。"),
+        L("我","媽媽的豆花……我學過，又放下大半輩子。這次，我想撿回來。")
       ],
       s4: [
-        L("旁白","隔天，她推著一台二手攤車，停在老街轉角。第一鍋豆花起鍋時，香氣飄了半條街。"),
-        L("水煎包大哥","頭家娘，你這豆花……太甜了一點啦，糖不用錢喔？"),
-        L("旁白","{name}愣住了。是要改掉媽媽的味道，還是守住它？她的心裡，兩個聲音在吵架。"),
+        L("旁白","隔天，她推著二手攤車停在老街轉角。第一鍋豆花，香了半條街。"),
+        L("水煎包大哥","頭家娘，你這豆花太甜了啦，糖不用錢喔？"),
+        L("旁白","{name}愣住了。要改掉媽媽的味道，還是守住它？"),
         CH("c3",
           "改良配方，甜一點淡一點，聽客人的", "豆花改良配方，聽客人的",
-          [ L("水煎包大哥","喔！這樣剛剛好，滑順又不膩。頭家娘，明天留兩碗給我。"),
-            L("我","好！原來改變不可怕，可怕的是不敢開始。") ],
+          [ L("水煎包大哥","喔！這樣剛剛好，滑順不膩。明天留兩碗給我。"),
+            L("我","好！原來改變不可怕，不敢開始才可怕。") ],
           "堅持原味，那是媽媽留給我的", "豆花堅持原味，守住媽媽的味道",
-          [ L("下棋阿伯","就是這個味……我阿母以前買給我吃的，就是這個味。我等幾十年了。"),
-            L("我","你這一句話，我今天做再累都值得。") ]),
-        L("旁白","收攤時，她把第一天賺的錢仔細收進圍裙口袋，沒幾張。{name}卻笑了。"),
-        L("我","少沒關係。我賣的不是豆花，是我自己重新開始的證明。")
+          [ L("下棋阿伯","就是這個味……我阿母以前買給我吃的。我等幾十年了。"),
+            L("我","你這句話，我今天再累都值得。") ]),
+        L("旁白","收攤時，她把錢收進口袋，沒幾張。{name}卻笑了。"),
+        L("我","少沒關係。我賣的不是豆花，是重新開始的證明。")
       ],
       s4b: [
-        L("旁白","下午，阿土伯帶著棋盤來攤子邊坐下，輸了棋還笑得比誰都大聲。"),
-        L("阿土伯","人生跟下棋一樣，輸一盤沒關係，重要的是有人陪你下完。"),
+        L("旁白","下午，阿土伯帶棋盤來攤邊坐，輸了還笑得最大聲。"),
+        L("阿土伯","人生跟下棋一樣，輸一盤沒關係，有人陪你下完。"),
         L("我","阿伯，你今天講話特別有學問喔。"),
-        L("阿土伯","哈哈哈！阮這把年紀，快樂很簡單，有人鬥嘴，就是福氣。")
+        L("阿土伯","哈哈哈！阮這把年紀，有人鬥嘴，就是福氣。")
       ],
       s5: [
-        L("旁白","好日子沒過幾天，老街的電線桿上，一夜之間貼滿了公告。"),
-        L("旁白","一個穿西裝的經理，笑咪咪地挨家挨戶發名片，話說得比蜜還甜。"),
-        L("經理","阿姨，這是都更搬遷保證金，名額只剩三個。先繳的人，先選新房子喔。"),
-        L("我","新房子？我這間老厝住了四十年，你說拆就拆？"),
-        L("旁白","她接過名片，眯起眼睛。名片上的電話號碼，看起來怪怪的，心裡有個聲音在提醒她。"),
+        L("旁白","好日子沒幾天，電線桿上一夜貼滿公告。"),
+        L("旁白","一個穿西裝的經理，笑咪咪挨家挨戶發名片，話比蜜還甜。"),
+        L("經理","阿姨，這是都更保證金，名額只剩三個。先繳先選新房喔。"),
+        L("我","新房子？我老厝住了四十年，你說拆就拆？"),
+        L("旁白","她接過名片，眯起眼。上面的電話怪怪的，心裡有聲音提醒她。"),
         CH("c4",
           "先打名片上的電話，聽聽他怎麼圓", "假都更名片——先打電話聽他怎麼圓",
-          [ L("我","先生，你連老街有幾戶都講不對，還想收我的保證金？你當我是第一天出來混的？"),
+          [ L("我","先生，你連老街幾戶都講不對，還想收保證金？"),
             L("經理","阿、阿姨，你聽我解釋……"),
             L("旁白","她把名片收好，轉身去找里長。"),
             L("里長","大家先不要簽、不要繳錢，我查清楚再跟全里報告。") ],
           "先去找里長，這種事里長最清楚", "假都更名片——先去找里長查證",
-          [ L("里長","都更？我這個里長怎麼不知道！{name}，你做得對，這張名片，我收起來查。"),
+          [ L("里長","都更？我怎麼不知道！{name}，你做得對，名片我查。"),
             L("里長","大家先不要簽、不要繳錢，我查清楚再跟全里報告。") ]),
-        L("旁白","那天晚上，老街的燈亮得比平常晚。一戶傳一戶，大家決定辦說明會，當面把話講清楚。"),
+        L("旁白","那晚老街燈亮得晚。大家決定辦說明會，當面講清楚。"),
         L("阿土伯","阮老街的人，逗陣幾十年了。想騙阮，先過我這關。"),
-        L("旁白","散會後，{name}慢慢走回家。熱鬧散了，巷子又安靜下來，剩下她一個人的腳步聲。"),
-        L("我","白天有人陪著笑，晚上回家，還是自己一個人開門……不過，今天的我，好像沒那麼怕了。")
+        L("旁白","散會後，{name}走回家。巷子只剩她的腳步聲。"),
+        L("我","白天有人陪笑，晚上自己開門……不過，我沒那麼怕了。")
       ],
       s6: [
-        L("旁白","說明會這天，活動中心擠得水洩不通。經理走進來，西裝筆挺，笑容卻有點僵。"),
+        L("旁白","說明會這天，活動中心擠滿人。經理走進來，笑容有點僵。"),
         L("經理","各位鄉親，這真的是政府的案子，你們要相信……"),
-        L("旁白","全場安靜下來。{name}和里長對看一眼，誰先開口，大家都在等。"),
+        L("旁白","全場安靜。{name}和里長對看一眼，誰先開口？"),
         CH("c5",
           "{name}先講，把電話錄音放給全場聽", "說明會由{name}先講，放出電話錄音",
-          [ L("我","大家聽好，這是他自己在電話裡，前後講不一樣的地方。我錄下來了。"),
-            L("旁白","錄音一放，全場嘩然。經理的臉，一陣青一陣白。") ],
+          [ L("我","大家聽好，這是他電話裡前後不一的地方。我錄下來了。"),
+            L("旁白","錄音一放，全場嘩然。經理的臉一陣青一陣白。") ],
           "里長先講，把公文拍在桌上", "說明會由里長先講，拍出公文",
           [ L("里長","公文在此！縣政府查無此案。這張紙，夠清楚了吧？") ]),
-        L("旁白","話音剛落，門口傳來腳步聲。計程車大哥帶著警察走了進來。"),
-        L("旁白","騙子被帶走的時候，老街的人全站起來鼓掌。阿珠姨哭了，這次是笑著哭。")
+        L("旁白","門口傳來腳步聲。計程車大哥帶著警察進來了。"),
+        L("旁白","騙子被帶走，老街的人全站起來鼓掌。阿珠姨笑著哭了。")
       ],
       s6b: [
-        L("旁白","那張紙條的謎底也揭曉了。原來是阿玲小時候偷看過媽媽的日記，一直記在心裡，拜託里長把紙條放進門縫。"),
-        L("阿玲","媽，我想通了。下週我就搬回老街附近住。錢再賺就有，陪你的時間，過一天少一天。"),
+        L("旁白","紙條謎底揭曉：是阿玲。她小時候偷看過日記，拜託里長放的。"),
+        L("阿玲","媽，我想通了。下週搬回老街住。陪你的時間，過一天少一天。"),
         L("我","你這孩子……回來就好，回來就好。")
       ],
       s7: [
-        L("旁白","傍晚，河濱的夕陽把整條河染成金色。{name}和阿珠姨並肩坐著，腳晃啊晃。"),
-        L("阿珠姨","老街保住了。{name}，你退休前，可沒這麼威風喔。"),
-        L("我","我也沒想到，退休不是結束，是我這輩子最忙、最精采的開始。"),
-        L("旁白","風吹過來，{name}口袋裡那張夢想清單，輕輕動了一下。上面，還有好幾項沒做。"),
+        L("旁白","傍晚，夕陽把河染成金色。{name}和阿珠姨並肩坐著。"),
+        L("阿珠姨","老街保住了。{name}，你退休前可沒這麼威風喔。"),
+        L("我","我也沒想到，退休不是結束，是最忙、最精采的開始。"),
+        L("旁白","{name}口袋裡的夢想清單輕輕動著。上面還有好幾項沒做。"),
         L("我","明天……來去看看還有什麼新鮮事。"),
-        L("旁白","遇到可疑的事，先停下來，問家人、問里長、打165。而你的第二人生，才正要開始。")
+        L("旁白","先停下來，問家人、問里長、打165。第二人生，才正要開始。")
       ]
     };
 
@@ -1177,7 +1713,7 @@
     function npcById(id) { for (var i = 0; i < NPCS.length; i++) if (NPCS[i].id === id) return NPCS[i]; return null; }
     function stageIdx(s) { return STAGES.indexOf(s); }
 
-    var state = { name: "秀英", stage: "0", choices: {}, x: 1400, y: 1000, started: false };
+    var state = { name: "秀英", stage: "0", choices: {}, x: 1820, y: 1300, started: false };
     /* 這次人生的隨機背景（從 500 筆人生池依性別抽 1 筆）：{ role 身分背景, origin 出身地, place 地點, story 一句故事 }
        玩家自取的名字優先，抽到的只是背景／出身／故事，不覆蓋名字 */
     var life = null;
@@ -1197,11 +1733,12 @@
     }
     var saveData = null;
     try { var raw = localStorage.getItem(SAVE_KEY); if (raw) saveData = JSON.parse(raw); } catch (e) { saveData = null; }
-    /* 任務面板收合狀態：跟著存檔走，下次進來維持上次的收合／展開 */
-    var objCollapsed = !!(saveData && saveData.objCollapsed);
+    /* 任務面板收合狀態：v36 起預設就是簡化（收合）檢視——主線一行＋狀態小字一行；
+       支線細節與按鈕點開才展開（objToggle 或點面板）。展開／收合仍會存進存檔供同局切換。 */
+    var objCollapsed = true;
     function save() {
       if (!state.started) return;
-      try { localStorage.setItem(SAVE_KEY, JSON.stringify({ wv: 2, name: state.name, route: state.route, stage: state.stage, choices: state.choices, x: Math.round(player.x), y: Math.round(player.y), scene: scene, daily: daily, aff: aff, codex: codexGot, title: titleEarned, side: side, spec: spec, earn: earn, objCollapsed: objCollapsed, life: life })); } catch (e) {}
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify({ wv: 2, name: state.name, route: state.route, stage: state.stage, choices: state.choices, x: Math.round(player.x), y: Math.round(player.y), scene: scene, daily: daily, aff: aff, codex: codexGot, title: titleEarned, side: side, spec: spec, earn: earn, objCollapsed: objCollapsed, life: life, dayLog: dayLog, guide: guide })); } catch (e) {}
     }
     function applyObjCollapsed() {
       var p = $("objective"); if (!p) return;
@@ -1247,6 +1784,7 @@
       d.className = "char " + cls;
       d.innerHTML = '<div class="tag"></div><div class="body">' + svg + '</div><div class="shadow"></div>';
       d.querySelector(".tag").textContent = tagText;
+      if (typeof desyncChar === "function") desyncChar(d);
       return d;
     }
 
@@ -1274,20 +1812,36 @@
 
     /* ================= build world ================= */
     var stageEl = $("stage"), wrapEl = $("gameWrap");
+    /* v36: 把遊戲舞台與聊天面板包進 #playRoot，進遊戲後（body.playing）直式手機整體旋轉 90 度成橫式；
+       開場／選角／介紹頁不在遊玩狀態，不受影響。rotActive() 供指標座標換算判斷是否處於旋轉狀態。 */
+    (function wrapPlayRoot() {
+      var gw = $("gameWrap"), ch = $("chat");
+      if (!gw || !ch || gw.parentNode.id === "playRoot") return;
+      var root = document.createElement("div");
+      root.id = "playRoot";
+      gw.parentNode.insertBefore(root, gw);
+      root.appendChild(gw);
+      root.appendChild(ch);
+    })();
+    function rotActive() {
+      return document.body.classList.contains("playing") && !!(window.matchMedia && window.matchMedia("(orientation: portrait)").matches);
+    }
     var obstacles = [];
     (function buildWorld() {
       stageEl.innerHTML = "";
       /* v9: 建築名牌浮標全部拿掉，畫面保持乾淨；地點名稱改在走近互動時才顯示 */
       /* v10: 小鎮世界放大 2 倍（2400×1720）容納多人同區聚集——建築障礙同步放大，
          街道、廟埕與廣場的可站立空間相對人物變寬，10–20 人同區也不擠成一團 */
+      /* v38: 小鎮世界再放大 1.3 倍（2400×1720 → 3120×2236）——障礙同步 ×1.3，
+         街道、廟埕與廣場的可站立空間跟著變寬敞 */
       obstacles.push(
-        { x: 0, y: 300, w: 1980, h: 350 },
-        { x: 0, y: 690, w: 624, h: 470 },
-        { x: 660, y: 390, w: 1160, h: 520 },
-        { x: 1440, y: 990, w: 460, h: 360 },
-        { x: 1744, y: 1260, w: 236, h: 190 },
-        { x: 1830, y: 840, w: 340, h: 240 },
-        { x: 1980, y: 940, w: 420, h: 460 }
+        { x: 0, y: 390, w: 2574, h: 455 },
+        { x: 0, y: 897, w: 811, h: 611 },
+        { x: 858, y: 507, w: 1508, h: 676 },
+        { x: 1872, y: 1287, w: 598, h: 468 },
+        { x: 2267, y: 1638, w: 307, h: 247 },
+        { x: 2379, y: 1092, w: 442, h: 312 },
+        { x: 2574, y: 1222, w: 546, h: 598 }
       );
       var marker = document.createElement("div");
       marker.id = "marker"; marker.style.display = "none";
@@ -1307,22 +1861,23 @@
       { id:"tv", name:"電視", label:"看電視", x:480, y:520, chipX:178, chipY:105 },
       { id:"phone", name:"電話", label:"打給阿玲", x:640, y:530, chipX:652, chipY:372 },
       { id:"calendar", name:"日曆", label:"撕日曆", x:560, y:512, chipX:518, chipY:52 },
-      { id:"balcony", name:"陽台", label:"去陽台澆花", x:1060, y:590, chipX:1072, chipY:318 }
+      { id:"balcony", name:"陽台", label:"去陽台澆花", x:1060, y:590, chipX:1072, chipY:318 },
+      { id:"bed", name:"臥室", label:"回房睡覺・結束今天", x:250, y:690, chipX:220, chipY:490 }
     ];
     var OBJ_LINES = {
-      fridge: { F: [L("我","今天冰箱有雞蛋、青菜，還有昨天買的魚。晚餐就清蒸魚配燙青菜，簡單又健康。"), L("旁白","她順手把放太久的醬料清掉，像在整理日子。")],
-                M: [L("我","秀英把冰箱整理得清清楚楚，連日期都標好。晚餐我來煮，讓她休息。")] },
-      tv: { F: [L("旁白","新聞正在報：又有假檢察官詐騙，提醒民眾接獲可疑電話先查證。"), L("我","你看，連新聞都在講。不轉帳、先問家人、打 165。")],
-            M: [L("旁白","電視在播懷舊歌唱節目，廚房那頭，秀英跟著哼了兩句。"), L("我","她唱歌的時候眼睛會笑。這個畫面，我看一輩子都不膩。")] },
-      meds: { F: [L("旁白","藥盒一格一格分好，早上、晚上，寫得清清楚楚。"), L("我","身體是本錢。藥照吃、覺照睡，第二人生才走得遠。")],
-              M: [L("旁白","藥盒是秀英的，格子分得整整齊齊；旁邊那小罐，是他的。"), L("我","她的藥我幫她看著，我的她幫我看著。老夫老妻，就是這樣互相盯。")] },
-      calendar: { F: [L("我","日曆一天撕一張，日子一天過一天。每一天，都要過得像自己。")],
+      fridge: { F: [L("我","今天冰箱有雞蛋、青菜和魚。晚餐清蒸魚配燙青菜，簡單健康。"), L("旁白","她清掉放太久的醬料，像在整理日子。")],
+                M: [L("我","秀英把冰箱整理好，日期都標好。晚餐我來煮，讓她休息。")] },
+      tv: { F: [L("旁白","新聞在報：又有假檢察官詐騙，提醒大家先查證。"), L("我","你看，連新聞都在講。不轉帳、先問家人、打 165。")],
+            M: [L("旁白","電視播懷舊歌唱節目，秀英在廚房跟著哼。"), L("我","她唱歌時眼睛會笑。這畫面，我看一輩子都不膩。")] },
+      meds: { F: [L("旁白","藥盒分好格，早上、晚上，寫得清清楚楚。"), L("我","身體是本錢。藥照吃、覺照睡，才走得遠。")],
+              M: [L("旁白","藥盒是秀英的，分得整齊；旁邊小罐，是他的。"), L("我","她的藥我看著，我的她看著。老夫老妻，互相盯。")] },
+      calendar: { F: [L("我","日曆一天撕一張。每一天，都要過得像自己。")],
                   M: [L("我","撕日曆像在跟昨天道別。明天，又是新的一頁。")] },
-      phone: { F: [L("阿玲","媽？怎麼了？……沒事就好，我也正想打給你。週末我回去陪你。"), L("我","好，好。你忙，路上小心。")],
-               M: [L("阿玲","爸？……嗯，我知道，你跟媽都要保重。下週我搬回去，我們天天見。"), L("我","好。家裡的燈，幫你留著。")] },
-      balcony: { F: [L("旁白","陽台的花是她一手顧的。澆完水，她望著老街的方向。"), L("我","老街就在那邊。我的第二人生，也從那邊開始。")],
-                 M: [L("旁白","他澆了花，望著老街。秀英的豆花攤，應該正冒著熱氣。"), L("我","等她收攤，我去接她。")] },
-      altar: { F: [L("旁白","她點了香，雙手合十，嘴裡念念有詞。"), L("我","保佑全家平安，保佑老街平安。")],
+      phone: { F: [L("阿玲","媽？怎麼了？……沒事就好。週末我回去陪你。"), L("我","好，好。你忙，路上小心。")],
+               M: [L("阿玲","爸？……嗯，我知道，你跟媽都要保重。下週我搬回去。"), L("我","好。家裡的燈，幫你留著。")] },
+      balcony: { F: [L("旁白","陽台的花是她顧的。澆完水，她望著老街。"), L("我","老街就在那邊。我的第二人生，也從那邊開始。")],
+                 M: [L("旁白","他澆了花，望著老街。秀英的豆花攤正冒著熱氣。"), L("我","等她收攤，我去接她。")] },
+      altar: { F: [L("旁白","她點了香，雙手合十，念念有詞。"), L("我","保佑全家平安，保佑老街平安。")],
                M: [L("旁白","他點了香，雙手合十。"), L("我","保佑秀英身體健康，保佑囝仔平安。")] }
     };
     (function buildHome() {
@@ -1351,10 +1906,12 @@
        重開／繼續遊戲也回到這裡（序章未完成的主線步驟除外，仍留在家裡）。
        多人連線時出生點同為此廣場：templeSpawn() 在廣場範圍內小幅隨機散開，
        每位玩家呼叫都會得到不同的落點，不會完全疊在同一格。 */
-    var TEMPLE_PLAZA = { x: 420, y: 1360, rx: 110, ry: 70 };
+    /* v38: 落點改到廟門正對面、廟埕廣場正中央（舊座標 (450,1300) ×1.3）；
+       所有玩家（新玩家出門、老玩家重入、多人進場）都由 templeSpawn() 從這裡小幅散開 */
+    var TEMPLE_PLAZA = { x: 585, y: 1690, rx: 143, ry: 91 };
     var plazaIntroDone = false, pendingPlazaHint = false, spawnHintTimer = null;
     function townPosBlocked(x, y) {
-      var B = { x0: 40, x1: 2360, y0: 300, y1: 1690 };
+      var B = { x0: 52, x1: 3068, y0: 390, y1: 2197 };
       if (x < B.x0 || x > B.x1 || y < B.y0 || y > B.y1) return true;
       for (var i = 0; i < TOWN_OBS.length; i++) { var o = TOWN_OBS[i]; if (x > o.x && x < o.x + o.w && y > o.y && y < o.y + o.h) return true; }
       return false;
@@ -1378,7 +1935,7 @@
       spawnHintTimer = setTimeout(function () { el.classList.remove("show"); }, 4600);
     }
 
-    var player = { x: 1400, y: 1000, tx: null, ty: null, face: 1, el: null };
+    var player = { x: 1820, y: 1300, tx: null, ty: null, face: 1, el: null };
     player.el = makeCharEl("me", state.name, charSVG({ hair: "#cfcfcf", style: "bun", shirt: "#e86a4e", pants: "#7a5c48" }));
     stageEl.appendChild(player.el);
 
@@ -1395,7 +1952,31 @@
       n.el = el;
     });
 
-    function placeChar(el, x, y) { var w = el.offsetWidth || 56, h = el.offsetHeight || 94; el.style.transform = "translate(" + (x - Math.round(w / 2)) + "px," + (y - h + 6) + "px)"; el.style.zIndex = Math.round(y) + 5; }
+    /* v35: 人物圖檔腳底零留邊，基準點直接對齊腳底（舊版 +6 會陷地） */
+    function placeChar(el, x, y) {
+      if (!el._phaseSet) { el._phaseSet = true; desyncChar(el); }
+      var w = el.offsetWidth || 56, h = el.offsetHeight || 94; el.style.transform = "translate(" + (x - Math.round(w / 2)) + "px," + (y - h) + "px)"; el.style.zIndex = Math.round(y) + 5;
+    }
+    /* v35: 移動狀態切換——停步時加 .settling 播一次收勢動畫，不瞬間定格 */
+    function markMoving(holder, el, moving) {
+      var was = !!holder._mv;
+      holder._mv = moving;
+      el.classList.toggle("walking", moving);
+      if (was && !moving) {
+        el.classList.remove("settling"); void el.offsetWidth;
+        el.classList.add("settling");
+        clearTimeout(holder._settleT);
+        holder._settleT = setTimeout(function () { el.classList.remove("settling"); }, 200);
+      } else if (moving) { el.classList.remove("settling"); clearTimeout(holder._settleT); }
+    }
+    /* v35: 每個人物待機／影子動畫錯開相位，避免全鎮同步點頭 */
+    var charPhase = 0;
+    function desyncChar(el) {
+      var d = -(charPhase = (charPhase + 0.37) % 2);
+      var b = el.querySelector(".body"), s = el.querySelector(".shadow");
+      if (b) b.style.animationDelay = d + "s";
+      if (s) s.style.animationDelay = d + "s";
+    }
     NPCS.forEach(function (n) { placeChar(n.el, n.x, n.y); });
 
     /* ================= stage fx by progress ================= */
@@ -1404,21 +1985,30 @@
       var idx = stageIdx(state.stage);
       var jingli = npcById("jingli"), aling = npcById("aling"), azhu = npcById("azhu"), xiaoan = npcById("xiaoan");
       if (state.stage === "5" || state.stage === "6") {
-        if (!jingli.shown) { jingli.shown = true; jingli.x = 1400; jingli.y = 1310; placeChar(jingli.el, jingli.x, jingli.y); }
+        if (!jingli.shown) { jingli.shown = true; jingli.x = 1820; jingli.y = 1703; placeChar(jingli.el, jingli.x, jingli.y); }
         jingli.el.style.display = "";
-        setWalk(jingli, 1160, 1340);
+        setWalk(jingli, 1508, 1742);
       } else jingli.el.style.display = "none";
       /* 小安：阿公路線一開始就在；秀英路線主線第 2 章起她來老街做服務學習（支線「青銀共創採訪」兩條路線都能接） */
       xiaoan.el.style.display = (state.route === "M" || stageIdx(state.stage) >= stageIdx("4")) ? "" : "none";
       if (idx >= stageIdx("6b")) {
-        if (!aling.shown) { aling.shown = true; aling.x = 2160; aling.y = 1600; placeChar(aling.el, aling.x, aling.y); }
+        if (!aling.shown) { aling.shown = true; aling.x = 2808; aling.y = 2080; placeChar(aling.el, aling.x, aling.y); }
         aling.el.style.display = "";
-        if (idx >= stageIdx("7")) setWalk(aling, 1410, 956); else setWalk(aling, 1400, 1590);
+        if (idx >= stageIdx("7")) setWalk(aling, 1833, 1243); else setWalk(aling, 1820, 2067);
       } else aling.el.style.display = "none";
-      if (idx >= stageIdx("7")) setWalk(azhu, 1760, 1550); else setWalk(azhu, 1640, 1540);
+      if (idx >= stageIdx("7")) setWalk(azhu, 2288, 2015); else setWalk(azhu, 2132, 2002);
     }
 
     function updateObjective() {
+      var sb = $("sideBox");
+      if (guide.active) {
+        /* 第一天引導中：任務面板只留這一個小目標，主線／支線先收起來不搶畫面 */
+        $("objChap").textContent = "・第一天";
+        $("objTxt").textContent = "先去早餐店，跟阿珠姨打個招呼（跟著金色箭頭走）";
+        if (sb) sb.style.display = "none";
+        return;
+      }
+      if (sb) sb.style.display = "";
       var OB = state.route === "M" ? OBJECTIVES_M : OBJECTIVES;
       var o = OB[state.stage] || OB.done;
       $("objChap").textContent = o[0] ? "・" + o[0] : "";
@@ -1429,8 +2019,9 @@
     function updateMarker() {
       var marker = $("marker"), tp = null;
       if (state.started && scene === "town") {
-        if (state.stage === "3b") tp = { x: 1400, y: 896 };
-        else if (curTargets()[state.stage]) { var n = npcById(curTargets()[state.stage]); if (n && n.el.style.display !== "none") tp = { x: n.x, y: n.y - 66 }; }
+        if (guide.active) { var gz = npcById("azhu"); if (gz && gz.el.style.display !== "none") tp = { x: gz.x, y: gz.y - 82 }; }
+        else if (state.stage === "3b") tp = { x: 1820, y: 1245 };
+        else if (curTargets()[state.stage]) { var n = npcById(curTargets()[state.stage]); if (n && n.el.style.display !== "none") tp = { x: n.x, y: n.y - 82 }; }
       }
       if (tp) { marker.style.display = ""; marker.style.transform = "translate(" + tp.x + "px," + tp.y + "px)"; }
       else marker.style.display = "none";
@@ -1445,7 +2036,7 @@
         var dp = null;
         if (state.started && scene === "town" && !daily.done && daily.questId) {
           var dq2 = questById(daily.questId);
-          if (dq2) { var dn = npcById(dq2.npc); if (dn && dn.el.style.display !== "none") dp = { x: dn.x + 36, y: dn.y - 60 }; }
+          if (dq2) { var dn = npcById(dq2.npc); if (dn && dn.el.style.display !== "none") dp = { x: dn.x + 45, y: dn.y - 75 }; }
         }
         if (!dp && state.started && scene === "town") dp = sideTargetPos();
         if (dp) { md.style.display = ""; md.style.transform = "translate(" + dp.x + "px," + dp.y + "px)"; }
@@ -1464,7 +2055,7 @@
       obstacles = isHome ? HOME_OBS : TOWN_OBS;
       stageEl.appendChild(player.el);
       player.tx = null; pendingTalk = null; pendingObj = null; pendingEnter = false; pendingExit = false;
-      updateObjective();
+      updateObjective(); updateMusic();
     }
     function enterHome() {
       switchScene("home");
@@ -1480,7 +2071,7 @@
     function exitHome() {
       /* 序章在家完成（stage 已進到 1）後第一次出門：不落在自家門口，
          直接帶到出生點廟口廣場，作為小鎮探索的起點，並顯示提示。
-         之後一般進出家門，仍回到自家門口（1400,976）。 */
+         之後一般進出家門，仍回到自家門口（1820,1269）。 */
       var toPlaza = state.stage === "1" && !plazaIntroDone;
       switchScene("town");
       sfxDoor();
@@ -1492,9 +2083,10 @@
         save();
         showSpawnHint();
         sysMsg("小鎮探索從廟口廣場開始——大家都在廟口集合，先去跟廟公報喜吧！");
+        startGuide();
         return;
       }
-      player.x = 1400; player.y = 976;
+      player.x = 1820; player.y = 1269;
       placeChar(player.el, player.x, player.y);
       save();
     }
@@ -1511,6 +2103,8 @@
       else if (id === "phone") sfxPhone();
       else if (id === "altar") sfxPray();
       if (id === "calendar" && state.stage === "0b") { playSeq(curStory().introB, function () { advanceStage(); }); return; }
+      /* 每日循環：回房睡覺 → 一天的回家結算 */
+      if (id === "bed") { startSleep(); return; }
       /* 特別的路：回家看藥盒，身體的變化從這裡說起（主線第 2 章後觸發一次） */
       if (id === "meds" && specAvailable()) { acceptSpecial(); return; }
       var lines = OBJ_LINES[id];
@@ -1520,7 +2114,7 @@
 
     /* ================= movement ================= */
     var keys = {}, pendingTalk = null, nearNpc = null, dlgOpen = false, homeTriggered = false;
-    var BOUNDS = { town: { x0: 40, x1: 2360, y0: 300, y1: 1690 }, home: { x0: 40, x1: 1160, y0: 285, y1: 812 } };
+    var BOUNDS = { town: { x0: 52, x1: 3068, y0: 390, y1: 2197 }, home: { x0: 40, x1: 1160, y0: 285, y1: 812 } };
     var scene = "town";
     function blocked(x, y) {
       var B = BOUNDS[scene];
@@ -1535,10 +2129,11 @@
     }
     var view = { s: 1, ox: 0, oy: 0 };
     function fitView() {
-      var r = wrapEl.getBoundingClientRect();
+      /* v36: 改用 clientWidth/clientHeight（版面邏輯尺寸）；旋轉狀態下 getBoundingClientRect 是未旋轉的外框，會算錯鏡頭 */
+      var r = { width: wrapEl.clientWidth || 1, height: wrapEl.clientHeight || 1 };
       /* v10: 小鎮是 2400×1720 的大世界——鏡頭只取一部分、跟著主角捲動（到邊界自動停住），
          不再把整張圖硬縮進一屏；室內維持 1200×860 單人場景、原本的 cover 取景不變 */
-      var WW = scene === "town" ? 2400 : 1200, HH = scene === "town" ? 1720 : 860;
+      var WW = scene === "town" ? 3120 : 1200, HH = scene === "town" ? 2236 : 860;
       if (scene === "town") {
         view.s = Math.max(r.width / 1500, r.height / 1150);
         if (view.s > 0.95) view.s = 0.95;
@@ -1568,9 +2163,9 @@
           var dx = n.tx - n.x, dy = n.ty - n.y, d = Math.hypot(dx, dy);
           n.walkT = (n.walkT || 0) + dt;
           if (d < 4 || n.walkT > 5) { n.tx = null; n.walkT = 0; }
-          else { var st = Math.min(d, 240 * dt); stepNpc(n, dx / d * st, dy / d * st); if (dx) n.face = dx >= 0 ? 1 : -1; moving = true; }
+          else { var st = Math.min(d, 312 * dt); stepNpc(n, dx / d * st, dy / d * st); if (dx) n.face = dx >= 0 ? 1 : -1; moving = true; }
         }
-        n.el.classList.toggle("walking", moving);
+        markMoving(n, n.el, moving);
         var svg = n.el.querySelector(".spr,svg");
         if (svg) svg.style.transform = "scaleX(" + (n.face || 1) + ")";
         placeChar(n.el, n.x, n.y);
@@ -1584,7 +2179,7 @@
         var kx = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
         var ky = (keys.ArrowDown || keys.KeyS ? 1 : 0) - (keys.ArrowUp || keys.KeyW ? 1 : 0);
         if (!kx && !ky && (joyVec.x || joyVec.y)) { kx = joyVec.x; ky = joyVec.y; }
-        if (kx || ky) { player.tx = null; pendingTalk = null; var len = Math.hypot(kx, ky); var mag = Math.min(1, len); var spd = scene === "town" ? 300 : 190; moveStep(kx / len * spd * mag * dt, ky / len * spd * mag * dt); if (kx) player.face = kx > 0 ? 1 : -1; moving = true; }
+        if (kx || ky) { player.tx = null; pendingTalk = null; var len = Math.hypot(kx, ky); var mag = Math.min(1, len); var spd = scene === "town" ? 390 : 190; moveStep(kx / len * spd * mag * dt, ky / len * spd * mag * dt); if (kx) player.face = kx > 0 ? 1 : -1; moving = true; }
         else if (player.tx !== null) {
           var dx = player.tx - player.x, dy = player.ty - player.y, d = Math.hypot(dx, dy);
           if (d < 5) { player.tx = null;
@@ -1593,11 +2188,11 @@
             else if (pendingEnter) { pendingEnter = false; enterHome(); }
             else if (pendingExit) { pendingExit = false; exitHome(); }
           }
-          else { var step = Math.min(d, (scene === "town" ? 310 : 195) * dt); moveStep(dx / d * step, dy / d * step); player.face = dx >= 0 ? 1 : -1; moving = true; }
+          else { var step = Math.min(d, (scene === "town" ? 403 : 195) * dt); moveStep(dx / d * step, dy / d * step); player.face = dx >= 0 ? 1 : -1; moving = true; }
         }
       }
       stepSfx(moving, dt);
-      player.el.classList.toggle("walking", moving);
+      markMoving(player, player.el, moving);
       player.el.querySelector(".body").style.transform = "";
       var pimg = player.el.querySelector(".spr,svg");
       if (pimg) {
@@ -1632,10 +2227,10 @@
           var d = Math.hypot(n.x - player.x, n.y - player.y);
           if (d < bd) { bd = d; bn = n; }
         });
-        nearNpc = (bn && bd <= 140) ? bn : null;
-        if (nearNpc) best = { label: "跟" + bn.name + "聊聊", x: bn.x, y: bn.y - 130, run: function () { startTalk(bn.id); } };
-        var dd = Math.hypot(1400 - player.x, 944 - player.y);
-        if (dd <= 150 && (!best || dd < bd)) best = { label: "進家門", x: 1400, y: 790, run: function () { enterHome(); } };
+        nearNpc = (bn && bd <= 180) ? bn : null;
+        if (nearNpc) best = { label: "跟" + bn.name + "聊聊", x: bn.x, y: bn.y - 162, run: function () { startTalk(bn.id); } };
+        var dd = Math.hypot(1820 - player.x, 1227 - player.y);
+        if (dd <= 195 && (!best || dd < bd)) best = { label: "進家門", x: 1820, y: 1027, run: function () { enterHome(); } };
       } else {
         nearNpc = null;
         var bd2 = 1e9, bo = null;
@@ -1667,7 +2262,10 @@
     function stagePointer(ev) {
       if (!state.started || dlgOpen) return;
       var r = wrapEl.getBoundingClientRect();
-      var wx = (ev.clientX - r.left - view.ox) / view.s, wy = (ev.clientY - r.top - view.oy) / view.s;
+      /* v36: 旋轉狀態下先把螢幕座標換回舞台的版面座標（lx=螢幕Y、ly=螢幕右緣-X），再套原本的鏡頭換算 */
+      var lx = ev.clientX - r.left, ly = ev.clientY - r.top;
+      if (rotActive()) { lx = ev.clientY - r.top; ly = (r.left + r.width) - ev.clientX; }
+      var wx = (lx - view.ox) / view.s, wy = (ly - view.oy) / view.s;
       pendingTalk = null; pendingObj = null; pendingEnter = false; pendingExit = false;
       var B = BOUNDS[scene];
       player.tx = Math.max(B.x0, Math.min(B.x1, wx)); player.ty = Math.max(B.y0, Math.min(B.y1, wy));
@@ -1677,8 +2275,8 @@
       if (!state.started || dlgOpen) return;
       var n = npcById(id);
       var d = Math.hypot(n.x - player.x, n.y - player.y);
-      if (d <= 140) startTalk(id);
-      else { pendingTalk = id; player.tx = n.x; player.ty = n.y + 64; }
+      if (d <= 180) startTalk(id);
+      else { pendingTalk = id; player.tx = n.x; player.ty = n.y + 80; }
     }
     $("talkBtn").addEventListener("click", function () { if (currentAction) currentAction.run(); });
     window.addEventListener("keydown", function (ev) {
@@ -1694,15 +2292,15 @@
     /* ================= 阿公 route ================= */
     var STORY_M = {
       intro: [
-        L("旁白","清晨五點半，{name}比鬧鐘還早醒。退休第一天，他站在陽台，做了兩下深呼吸。"),
-        L("我","免穿制服、免打卡。年輕時當兵站衛兵，現在站的，是自己的陽台。"),
-        L("旁白","客廳那頭，秀英留的紙條壓在茶杯下：「我去早餐店幫阿珠，你自己吃。」他看了，笑出來。"),
-        L("我","這個家，我守了大半輩子。接下來，換我多陪陪她、多走出去看看。"),
-        L("旁白","他把茶杯洗好，走到客廳，準備撕下今天的日曆。")
+        L("旁白","清晨五點半，{name}比鬧鐘早醒。今天，他退休了。"),
+        L("我","免制服、免打卡。年輕時站衛兵，現在站自己的陽台。"),
+        L("旁白","秀英留了紙條壓在茶杯下：「我去早餐店幫阿珠，你自己吃。」"),
+        L("我","這個家我守了大半輩子。接下來，多陪她、多走出去。"),
+        L("旁白","他洗好茶杯，去客廳撕今天的日曆。")
       ],
       introB: [
-        L("旁白","他撕下日曆，在空白處寫了兩個字：開始。"),
-        L("我","好，先去廟口找阿土伯，看看老朋友們都在忙什麼。")
+        L("旁白","他撕下日曆，寫了兩個字：開始。"),
+        L("我","好，先去廟口找阿土伯，看老朋友在忙什麼。")
       ],
       s1: [
         L("阿土伯","{name}！退休啦？來來來，先殺一盤再講！"),
@@ -1712,87 +2310,87 @@
           "先陪阿土伯下完這盤棋", "廟口先陪阿土伯下完一盤棋",
           [ L("阿土伯","好棋！輸給你我心甘情願，哈哈哈！"),
             L("我","有老朋友鬥嘴，退休第一天就及格了。"),
-            L("旁白","正笑著，早餐店那頭傳來消息——阿珠姨出事了。") ],
+            L("旁白","正笑著，早餐店傳來消息——阿珠姨出事了。") ],
           "先去早餐店陪秀英吃早餐", "先去早餐店陪秀英吃早餐",
-          [ L("阿珠姨","{name}來啦！秀英剛還在念你，說你退休了會不會無聊。"),
-            L("我","她顧大家，我顧她。先吃飽，等一下還要去廟口找阿土伯。"),
-            L("旁白","話還沒說完，阿珠姨的手機響了，她的臉色，忽然變了……") ])
+          [ L("阿珠姨","{name}來啦！秀英剛還念你，說你退休會不會無聊。"),
+            L("我","她顧大家，我顧她。先吃飽，等一下去找阿土伯。"),
+            L("旁白","話還沒說完，阿珠姨手機響了，她臉色忽然變了……") ])
       ],
       s2: [
-        L("旁白","阿珠姨握著手機，全身發抖。秀英在旁邊扶著她，{name}一進門，先拉了張椅子讓她坐下。"),
-        L("阿珠姨","檢察官打來的……他說我的帳戶被拿去洗錢，要我把錢全部匯過去，不准跟任何人講……"),
-        L("假檢察官","記住，這是偵查不公開。你敢告訴家人，就是共犯。"),
-        L("我","阿珠，看著我。當兵的時候長官教過：愈催你、愈不准你講的，愈有問題。錢還沒匯，對不對？"),
+        L("旁白","阿珠姨握著手機發抖。秀英扶著她，{name}先拉椅子讓她坐。"),
+        L("阿珠姨","檢察官打來的……說我帳戶被洗錢，要匯錢，不准跟人講……"),
+        L("假檢察官","記住，偵查不公開。告訴家人，你就是共犯。"),
+        L("我","阿珠，看著我。愈催、愈不准講，愈有問題。錢還沒匯，對不對？"),
         L("阿珠姨","還、還沒……我正要去郵局……"),
         CH("c2",
           "我來打165查證", "阿珠姨遇上詐騙——{name}打 165 查證",
-          [ L("我","165嗎？我是{name}，我要查一支電話……好，清楚了。阿珠，是詐騙，號碼是假的。"),
+          [ L("我","165嗎？我是{name}，查一支電話……好，是詐騙。"),
             L("阿珠姨","嗚……好佳在有你們先攔著我。") ],
           "先打給阿玲，讓女兒知道", "阿珠姨遇上詐騙——{name}先打給阿玲",
-          [ L("阿玲","爸，我知道了。你先陪阿珠姨坐好，不要出門，那是騙人的，我馬上請假回去。"),
+          [ L("阿玲","爸，我知道了。陪阿珠姨坐好，那是騙人的，我馬上回去。"),
             L("我","好，你慢慢來，路上小心。這裡有我跟你媽在。") ]),
-        L("旁白","阿珠姨擦乾眼淚，親手煎了一份蛋餅，硬塞到{name}手裡。"),
-        L("阿珠姨","這份，加蛋，不收錢。今天要是沒有你們，我這間店就沒了。"),
+        L("旁白","阿珠姨擦乾眼淚，煎了一份蛋餅，硬塞到{name}手裡。"),
+        L("阿珠姨","這份加蛋，不收錢。今天沒你們，我這間店就沒了。"),
         L("旁白","記住——不轉帳、先問家人、打 165。")
       ],
       s3: [
-        L("旁白","傍晚的夜市，燈一盞一盞亮起來。阿明伯壓低聲音湊過來。"),
-        L("阿明伯","{name}，跟你說，那個假檢察官，昨天也打給我，連台詞都一模一樣。"),
-        L("我","所以他不是只找阿珠，是在整條老街撒網。這件事，要讓全里都知道。"),
-        L("旁白","不轉帳、先問家人、打165。這句話，今晚要在老街傳開。")
+        L("旁白","傍晚夜市亮起燈。阿明伯壓低聲音湊過來。"),
+        L("阿明伯","{name}，那假檢察官昨天也打給我，台詞一模一樣。"),
+        L("我","所以他不是只找阿珠，是在整條老街撒網。要讓全里知道。"),
+        L("旁白","不轉帳、先問家人、打165。今晚要在老街傳開。")
       ],
       s3b: [
-        L("旁白","深夜十一點，{name}還沒睡。秀英那頭的房門縫，忽然塞進一張紙條，又聽見腳步聲慢慢走遠。"),
+        L("旁白","十一點了，{name}還沒睡。秀英房門縫塞進一張紙條。"),
         L("我","……是誰？這個時間……"),
-        L("旁白","紙條上只有一行字：「妳劃掉的那一項，還來得及。」沒有署名。是寫給秀英的。"),
-        L("我","劃掉的那一項……是她年輕時的夢想。她放下大半輩子了，這次，我陪她撿回來。"),
-        L("旁白","那一夜，他想了很久。天亮前，他決定先去活動中心探路——聽說那裡來了個大學生，專找阿公阿嬤一起做事。")
+        L("旁白","紙條寫著：「妳劃掉的那一項，還來得及。」是寫給秀英的。"),
+        L("我","劃掉的那一項……是她年輕時的夢想。這次，我陪她撿回來。"),
+        L("旁白","那一夜他想很久。天亮前，他決定去活動中心探路。")
       ],
       s4: [
-        L("小安","阿公！我是小安，來老街做服務學習的，久仰你的大名啦。"),
+        L("小安","阿公！我是小安，來老街做服務學習的，久仰大名啦。"),
         L("我","找我這個退休老兵，有什麼事？"),
-        L("小安","我們在辦青銀共創，想請阿公教年輕人一樣你的絕活。你選一個，我馬上安排！"),
+        L("小安","我們在辦青銀共創，想請阿公教年輕人一項絕活。你選一個！"),
         CH("c3",
           "教年輕人下棋", "青銀共創——教年輕人下棋",
-          [ L("小安","真的嗎！上次跟阿土伯下，我被殺得片甲不留……"),
-            L("我","下棋教的不只是棋，是沉得住氣。年輕人學這個，一生受用。") ],
+          [ L("小安","真的嗎！上次跟阿土伯下棋，我被殺得片甲不留……"),
+            L("我","下棋教的不只是棋，是沉得住氣。學這個，一生受用。") ],
           "幫忙修活動中心的老電扇", "青銀共創——陪小安修老電扇",
           [ L("小安","阿公你連電扇都會修？這顆螺絲我轉了半天……"),
-            L("我","我們這一代，手邊有什麼就修什麼。修的不只是電扇，是不浪費的習慣。") ]),
-        L("旁白","那天下午，活動中心笑聲不斷。{name}忽然覺得，退休不是被時代放下，是換個位置，把經驗交出去。")
+            L("我","我們這一代，什麼都自己修。修的是不浪費的習慣。") ]),
+        L("旁白","笑聲不斷。{name}想：退休，是把經驗交出去。")
       ],
       s4b: [
         L("旁白","回廟口的路上，阿土伯已經把棋盤擺好等他了。"),
-        L("阿土伯","聽說你去教年輕人啦？{name}，你這退休，過得比上班還忙。"),
-        L("我","忙得有伴，就不算累。來，這盤我讓你先下。"),
-        L("阿土伯","哈哈哈！阮這把年紀，快樂很簡單，有人鬥嘴，就是福氣。")
+        L("阿土伯","聽說你去教年輕人啦？{name}，你退休比上班還忙。"),
+        L("我","忙得有伴，就不算累。來，這盤讓你先下。"),
+        L("阿土伯","哈哈哈！阮這把年紀，有人鬥嘴，就是福氣。")
       ],
       s5: [
-        L("旁白","好日子沒過幾天，老街的電線桿上，一夜之間貼滿了公告。"),
-        L("旁白","一個穿西裝的經理，笑咪咪地挨家挨戶發名片，話說得比蜜還甜。"),
-        L("經理","阿伯，這是都更搬遷保證金，名額只剩三個。先繳的人，先選新房子喔。"),
-        L("我","年輕人，我這間老厝住了四十年。公文呢？先拿出來看看。"),
-        L("旁白","經理的笑容一僵。{name}接過名片，眯起眼睛——號碼看起來怪怪的。"),
+        L("旁白","好日子沒幾天，電線桿上一夜貼滿公告。"),
+        L("旁白","一個穿西裝的經理，笑咪咪挨家挨戶發名片，話比蜜還甜。"),
+        L("經理","阿伯，這是都更保證金，名額只剩三個。先繳先選新房喔。"),
+        L("我","年輕人，我老厝住了四十年。公文呢？先拿出來看。"),
+        L("旁白","經理笑容一僵。{name}接過名片——號碼怪怪的。"),
         CH("c4",
           "先打名片上的電話，套他的話", "假都更名片——{name}先打電話套話",
-          [ L("我","先生，你連老街有幾戶都講不對，還想收保證金？我當兵查哨的時候，你這種的最心虛。"),
+          [ L("我","先生，你連幾戶都講不對，還想收保證金？你這種最心虛。"),
             L("經理","阿、阿伯，你聽我解釋……"),
             L("旁白","他把名片收好，轉身去找里長。"),
             L("里長","大家先不要簽、不要繳錢，我查清楚再跟全里報告。") ],
           "先去找里長查證", "假都更名片——{name}先找里長查證",
-          [ L("里長","都更？我這個里長怎麼不知道！{name}，你做得對，這張名片，我收起來查。"),
+          [ L("里長","都更？我怎麼不知道！{name}，你做得對，名片我查。"),
             L("里長","大家先不要簽、不要繳錢，我查清楚再跟全里報告。") ]),
-        L("旁白","那天晚上，老街的燈亮得比平常晚。一戶傳一戶，大家決定辦說明會，當面把話講清楚。"),
+        L("旁白","那晚老街燈亮得晚。大家決定辦說明會，當面講清楚。"),
         L("阿土伯","阮老街的人，逗陣幾十年了。想騙阮，先過我這關。"),
         L("我","白天有大家，晚上回家有秀英。這條老街，我守定了。")
       ],
       s6: [
-        L("旁白","說明會這天，活動中心擠得水洩不通。經理走進來，西裝筆挺，笑容卻有點僵。"),
+        L("旁白","說明會這天，活動中心擠滿人。經理走進來，笑容有點僵。"),
         L("經理","各位鄉親，這真的是政府的案子，你們要相信……"),
-        L("旁白","全場安靜下來。{name}和里長對看一眼，誰先開口，大家都在等。"),
+        L("旁白","全場安靜。{name}和里長對看一眼，誰先開口？"),
         CH("c5",
           "{name}先講，把記下的疑點一條一條唸", "說明會由{name}先講，唸出名片疑點",
-          [ L("我","大家聽好。這張名片，電話是空號、公司沒登記、公文編號也對不上。我一條一條，都記下來了。"),
+          [ L("我","大家聽好：電話是空號、公司沒登記、公文對不上。我都查過了。"),
             L("旁白","全場嘩然。經理的臉，一陣青一陣白。") ],
           "里長先講，把公文拍在桌上", "說明會由里長先講，拍出公文",
           [ L("里長","公文在此！縣政府查無此案。這張紙，夠清楚了吧？") ]),
@@ -1800,17 +2398,17 @@
         L("旁白","騙子被帶走的時候，老街的人全站起來鼓掌。")
       ],
       s6b: [
-        L("旁白","散場後，阿玲拉著{name}到一旁。那張紙條的謎底也揭曉了——是阿玲小時候偷看過媽媽的日記，一直記在心裡，拜託里長把紙條放進門縫。"),
-        L("阿玲","爸，我想通了。下週我就搬回老街附近住。錢再賺就有，陪你跟媽的時間，過一天少一天。"),
-        L("我","回來就好。你媽嘴上不說，心裡比誰都高興。這個家，以後又熱鬧了。")
+        L("旁白","散場後，阿玲告訴{name}：紙條是她拜託里長放的。"),
+        L("阿玲","爸，我想通了。下週搬回老街住。陪你跟媽，過一天少一天。"),
+        L("我","回來就好。你媽心裡比誰都高興。家裡又熱鬧了。")
       ],
       s7: [
-        L("旁白","傍晚，河濱的夕陽把整條河染成金色。{name}和阿珠姨、老街的鄰居並肩坐著，腳晃啊晃。"),
+        L("旁白","傍晚，河濱夕陽把河染成金色。{name}和鄰居並肩坐著。"),
         L("阿珠姨","{name}，你退休前，可沒這麼威風喔。"),
-        L("我","我也沒想到。退休不是結束，是換我把時間，還給家人跟這條老街。"),
+        L("我","我也沒想到。退休不是結束，是把時間還給家人和老街。"),
         L("旁白","風吹過來，他口袋裡那張寫著「開始」的日曆紙，輕輕動了一下。"),
-        L("我","明天……陪秀英去看看她的豆花攤，還有什麼新鮮事。"),
-        L("旁白","遇到可疑的事，先停下來，問家人、問里長、打165。而你的第二人生，才正要開始。")
+        L("我","明天……陪秀英看看她的豆花攤，有什麼新鮮事。"),
+        L("旁白","先停下來，問家人、問里長、打165。第二人生，才正要開始。")
       ]
     };
     var OBJECTIVES_M = {
@@ -1834,8 +2432,106 @@
 
     /* ================= dialogue ================= */
     var dlgQueue = [], dlgCb = null;
+    /* v39: 手遊式劇情模式——打字機逐字出字、說話者大圖、選項中央大按鈕 */
+    var typeTimer = null, typeFull = "", typeDone = true;
+    function stopType() { if (typeTimer) { clearInterval(typeTimer); typeTimer = null; } }
+    /* v41: 長句分段——依對話框實際寬度量測，在標點處把一句台詞切成每段最多 2 行，
+       一段一段呈現（打字機行為不變：逐字出、點一下出整段、再點進下一段／下一句） */
+    var typePages = [], typePageIdx = 0;
+    function dlgMeasureEl() {
+      var m = document.getElementById("dlgMeasure");
+      if (!m) {
+        m = document.createElement("div");
+        m.id = "dlgMeasure";
+        m.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;white-space:normal;";
+        document.body.appendChild(m);
+      }
+      return m;
+    }
+    function splitDlgPages(full) {
+      var txt = $("dlgText"), cs = getComputedStyle(txt);
+      var w = txt.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      if (!w || !full) return [full];
+      var m = dlgMeasureEl();
+      m.style.width = w + "px";
+      m.style.font = cs.font;
+      m.style.letterSpacing = cs.letterSpacing;
+      m.style.wordBreak = cs.wordBreak;
+      m.style.overflowWrap = cs.overflowWrap;
+      var lineH = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
+      var maxH = lineH * 2 + 2;
+      function fits(s) { m.textContent = s; return m.scrollHeight <= maxH; }
+      if (fits(full)) return [full];
+      var chunks = [], cur = "";
+      for (var i = 0; i < full.length; i++) {
+        cur += full[i];
+        if ("，。！？；、…—」』）".indexOf(full[i]) >= 0) { chunks.push(cur); cur = ""; }
+      }
+      if (cur) chunks.push(cur);
+      function hardSplit(s) {
+        var out = [];
+        while (s && !fits(s)) {
+          var lo = 1, hi = s.length;
+          while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (fits(s.slice(0, mid))) lo = mid; else hi = mid - 1; }
+          out.push(s.slice(0, lo)); s = s.slice(lo);
+        }
+        if (s) out.push(s);
+        return out;
+      }
+      var pages = [], page = "";
+      chunks.forEach(function (c) {
+        if (fits(page + c)) { page += c; return; }
+        if (page) { pages.push(page); page = ""; }
+        if (fits(c)) { page = c; return; }
+        var parts = hardSplit(c);
+        for (var k = 0; k < parts.length - 1; k++) pages.push(parts[k]);
+        page = parts[parts.length - 1];
+      });
+      if (page) pages.push(page);
+      return pages.length ? pages : [full];
+    }
+    function finishType() {
+      stopType(); typeDone = true;
+      $("dlgText").textContent = typePages.length ? typePages[typePageIdx] : typeFull;
+      $("dlgHint").textContent = "▼ 點一下繼續";
+    }
+    function typePage() {
+      stopType(); typeDone = false;
+      var page = typePages[typePageIdx], txt = $("dlgText"), i = 0;
+      txt.textContent = "";
+      $("dlgHint").textContent = "點一下出整句 ▸▸";
+      typeTimer = setInterval(function () {
+        i++;
+        txt.textContent = page.slice(0, i);
+        if (i >= page.length) finishType();
+      }, 24);
+    }
+    function startType(full) {
+      stopType(); typeFull = full;
+      typePages = splitDlgPages(full); typePageIdx = 0;
+      typePage();
+    }
+    function dlgAdvance() {
+      if (!dlgOpen) return;
+      if (!typeDone) { finishType(); return; }
+      if (typePageIdx < typePages.length - 1) { typePageIdx++; typePage(); return; }
+      nextNode();
+    }
+    function setStoryMode(on) {
+      document.body.classList.toggle("inStory", !!on);
+      if (!on) document.body.classList.remove("choosing");
+    }
+    function speakerFace(node) {
+      var dlg = $("dlg"), img = $("dlgFaceImg"), src = "";
+      if (node.s === "我") src = state.route === "M" ? SPRITES.wenxiong : SPRITES.xiuying;
+      else if (node.s !== "旁白") { var hid = NAME2ID[node.s]; if (hid && SPRITES[hid]) src = SPRITES[hid]; }
+      if (src) { if (img.getAttribute("src") !== src) img.src = src; dlg.classList.add("hasFace"); }
+      else { img.removeAttribute("src"); dlg.classList.remove("hasFace"); }
+    }
     function playSeq(nodes, cb) {
       dlgQueue = nodes.slice(); dlgCb = cb || null; dlgOpen = true;
+      /* v39: 進入劇情模式——遊玩 UI 全部淡出，只剩場景、人物與對話框 */
+      setStoryMode(true);
       /* 對話開始時自動收合聊天面板，讓下方中央的對話框不被擋住 */
       var chatEl0 = $("chat");
       if (chatEl0 && !chatEl0.classList.contains("collapsed")) {
@@ -1848,46 +2544,63 @@
     }
     function nextNode() {
       var dlg = $("dlg");
+      stopType(); typeDone = true;
       if (!dlgQueue.length) {
         dlg.style.display = "none"; dlgOpen = false;
+        var cc0 = $("choiceCenter"); cc0.classList.remove("show"); cc0.innerHTML = "";
+        /* v39: 劇情結束，恢復遊玩 UI */
+        setStoryMode(false);
         document.querySelectorAll(".char.talking").forEach(function (e) { e.classList.remove("talking"); });
         var cb = dlgCb; dlgCb = null; if (cb) cb();
         return;
       }
       var node = dlgQueue.shift();
-      dlg.style.display = "block";
       var who = $("dlgWho"), txt = $("dlgText"), acts = $("dlgActs");
       if (node.choice) {
-        who.textContent = state.name; who.className = "who"; who.style.background = "#d98a1f";
-        $("dlgHearts").textContent = "";
-        txt.textContent = "（選一個回應）";
-        acts.innerHTML = "";
+        /* v39: 有選項時對話框收起，選項變成畫面中央大按鈕 */
+        dlg.style.display = "none";
+        document.body.classList.add("choosing");
+        var cc = $("choiceCenter");
+        cc.innerHTML = "";
+        var lab = document.createElement("div");
+        lab.className = "ccLabel"; lab.textContent = "（選一個回應）";
+        cc.appendChild(lab);
         node.options.forEach(function (op) {
           var b = document.createElement("button");
-          b.type = "button"; b.className = "choice"; b.textContent = fillName(op.label);
+          b.type = "button"; b.textContent = fillName(op.label);
           b.addEventListener("click", function () {
+            cc.classList.remove("show"); cc.innerHTML = "";
+            document.body.classList.remove("choosing");
             state.choices[node.key] = fillName(op.record); save();
             dlgQueue = op.lines.concat(dlgQueue); nextNode();
           });
-          acts.appendChild(b);
+          cc.appendChild(b);
         });
+        cc.classList.add("show");
         return;
       }
+      document.body.classList.remove("choosing");
+      dlg.style.display = "block";
       who.textContent = node.s === "我" ? state.name : node.s;
       who.className = "who" + (node.s === "旁白" ? " narr" : "");
       who.style.background = node.s === "旁白" ? "" : (NAME_COLORS[node.s] || (node.s === "我" ? "#d98a1f" : "#b3762a"));
+      speakerFace(node);
       var hid = NAME2ID[node.s];
       document.querySelectorAll(".char.talking").forEach(function (e) { e.classList.remove("talking"); });
       var talkEl = node.s === "我" ? player.el : (hid && npcById(hid) ? npcById(hid).el : null);
       if (talkEl) talkEl.classList.add("talking");
       $("dlgHearts").textContent = hid && AFFINITY[hid] ? heartsStr(affOf(hid).pts) : "";
-      txt.textContent = fillName(node.t);
       sfxBlipFor(node.s);
       acts.innerHTML = '<div class="nextRow"><button type="button" id="dlgNext">下一步</button></div>';
-      $("dlgNext").addEventListener("click", nextNode);
+      $("dlgNext").addEventListener("click", function (ev) { ev.stopPropagation(); dlgAdvance(); });
+      startType(fillName(node.t));
     }
+    /* v39: 點對話框任意處——打字中先出整句、出完再點進下一句 */
+    $("dlg").addEventListener("click", function () { dlgAdvance(); });
     function startTalk(id) {
       var n = npcById(id);
+      /* 第一天引導：第一個打招呼的對象就是阿珠姨，完成引導才展開主線任務面板 */
+      if (guide.active && id === "azhu") { completeGuide(); return; }
       if (id === "miaogong") sfxJiaobei();
       if (state.started && curTargets()[state.stage] === id && SEQ_OF_STAGE[state.stage]) {
         if (state.stage === "2") sfxPhone();
@@ -1912,7 +2625,7 @@
       /* 支線任務：這位 NPC 有新任務可接 */
       var avDef = availableSideFor(id);
       if (avDef) {
-        if (sideActiveCount() >= 3) { playSeq([L("旁白", "你手邊的支線任務已經滿了（3 件）。先完成一件，再來接新的吧。")], null); return; }
+        if (sideActiveCount() >= 3) { playSeq([L("旁白", "支線滿了（3 件）。先完成一件，再來接新的吧。")], null); return; }
         acceptSideQuest(avDef); return;
       }
       var a = affOf(id), info = AFFINITY[id];
@@ -1937,7 +2650,7 @@
       state.stage = ns;
       applyStageFx(); updateObjective(); updateMusic();
       /* 事件音效：詐騙章節（第 1 章電話、第 3 章假都更）先壓一記緊張音；入夜章節換夜晚轉場音；豆花攤開張補金幣營收聲 */
-      if (ns === "2" || ns === "5") sfxTension();
+      if (ns === "2" || ns === "5") { sfxTension(); sfxWarn(); }
       if (ns === "3" || ns === "3b") sfxNightFall();
       if (ns === "4b" && state.route !== "M") sfxCoin();
       if (CHAP_DONE_MSG[ns]) { sysMsg(CHAP_DONE_MSG[ns]); sfxSuccess(); }
@@ -2113,7 +2826,7 @@
       /* v7: start the town BGM the moment the player taps 開始新人生 —
          it keeps playing through character select (pickRoute switches theme)
          and into the game (updateMusic), so there is never a silent stretch. */
-      ac(); setMusic("day"); startAmbient();
+      ac(); setMusic("title"); startAmbient();
       $("startOverlay").classList.add("hidden");
       $("selectOverlay").classList.remove("hidden");
     });
@@ -2127,30 +2840,59 @@
     var pendingStart = null;
     /* v25: 提示版面小卡輪播高亮 — 進場逐張淡入跑完後，每 2 秒亮一張（七張小卡輪完接「特別的路」大卡，再循環），
        面板關閉即停止並清除高亮；裝置開了「減少動態效果」時不輪播 */
-    var briefFxTimers = [];
-    function briefLitStep(items, idx) {
-      for (var i = 0; i < items.length; i++) items[i].classList.toggle("lit", i === idx);
+    /* v29: 提示版面改 8 張大卡自動輪播 — 每 2.5 秒滑動換下一張，圓點可點、左右滑可切，
+       手指按住／拖曳中暫停自動輪播、放開恢復；面板關閉即停止（startBriefFx／stopBriefFx 介面不變） */
+    var briefIdx = 0, briefAuto = null, briefCount = 8;
+    function briefRender() {
+      var tr = $("briefTrack");
+      if (tr) tr.style.transform = "translateX(" + (-briefIdx * 100) + "%)";
+      var dots = $("briefDots");
+      if (dots) for (var k = 0; k < dots.children.length; k++) dots.children[k].classList.toggle("on", k === briefIdx);
     }
-    function startBriefFx() {
-      stopBriefFx();
+    function briefAutoStart() {
+      briefAutoStop();
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var items = document.querySelectorAll("#briefOverlay .briefItem, #briefOverlay .briefSpecialCard");
-      if (!items.length) return;
-      var idx = 0;
-      briefFxTimers.push(setTimeout(function () {
-        briefLitStep(items, 0);
-        briefFxTimers.push(setInterval(function () {
-          idx = (idx + 1) % items.length;
-          briefLitStep(items, idx);
-        }, 2000));
-      }, 1700));
+      briefAuto = setInterval(function () { briefIdx = (briefIdx + 1) % briefCount; briefRender(); }, 2500);
     }
-    function stopBriefFx() {
-      for (var i = 0; i < briefFxTimers.length; i++) { clearTimeout(briefFxTimers[i]); clearInterval(briefFxTimers[i]); }
-      briefFxTimers = [];
-      var lit = document.querySelectorAll("#briefOverlay .lit");
-      for (var j = 0; j < lit.length; j++) lit[j].classList.remove("lit");
-    }
+    function briefAutoStop() { if (briefAuto) { clearInterval(briefAuto); briefAuto = null; } }
+    function startBriefFx() { briefIdx = 0; briefRender(); briefAutoStart(); }
+    function stopBriefFx() { briefAutoStop(); }
+    (function initBriefCarousel() {
+      var dots = $("briefDots"), stage = $("briefStage"), tr = $("briefTrack");
+      if (!dots || !stage || !tr) return;
+      for (var i = 0; i < briefCount; i++) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "第 " + (i + 1) + " 張");
+        (function (n) { b.addEventListener("click", function () { briefIdx = n; briefRender(); briefAutoStart(); }); })(i);
+        dots.appendChild(b);
+      }
+      briefRender();
+      var dragX = null, dragPid = null;
+      stage.addEventListener("pointerdown", function (e) {
+        dragX = e.clientX; dragPid = e.pointerId;
+        briefAutoStop();
+        try { stage.setPointerCapture(dragPid); } catch (err) {}
+      });
+      stage.addEventListener("pointermove", function (e) {
+        if (dragX === null || e.pointerId !== dragPid) return;
+        var dx = e.clientX - dragX, w = stage.clientWidth || 1;
+        tr.style.transition = "none";
+        tr.style.transform = "translateX(calc(" + (-briefIdx * 100) + "% + " + dx + "px))";
+      });
+      function dragEnd(e) {
+        if (dragX === null || (e && e.pointerId !== dragPid)) return;
+        var dx = (e ? e.clientX : dragX) - dragX;
+        dragX = null; dragPid = null;
+        tr.style.transition = "";
+        if (dx <= -42) briefIdx = (briefIdx + 1) % briefCount;
+        else if (dx >= 42) briefIdx = (briefIdx - 1 + briefCount) % briefCount;
+        briefRender();
+        briefAutoStart();
+      }
+      stage.addEventListener("pointerup", dragEnd);
+      stage.addEventListener("pointercancel", function () { dragEnd(null); });
+    })();
     $("enterTownBtn").addEventListener("click", function () {
       if (!selRoute) { pickRoute("F"); return; }
       var nm = $("selNameInput").value.trim() || (selRoute === "F" ? "秀英" : "阿公");
@@ -2192,18 +2934,22 @@
           player.x = saveData.x * csc; player.y = saveData.y * csc;
         }
       } else {
-        state.stage = "0"; state.choices = {}; player.x = 1400; player.y = 1000;
+        state.stage = "0"; state.choices = {}; player.x = 1820; player.y = 1300;
       }
       if (isResume && saveData) {
+        if (saveData.dayLog) dayLog = saveData.dayLog;
+        /* 舊存檔沒有 guide 欄位 → 視為引導已完成，老玩家不受影響 */
+        guide = saveData.guide ? saveData.guide : { active: false, done: true };
         if (saveData.daily) daily = saveData.daily;
         if (saveData.aff) aff = saveData.aff;
         if (saveData.codex) codexGot = saveData.codex;
         if (saveData.side && saveData.side.act) side = saveData.side;
         if (saveData.spec) { spec = saveData.spec; normalizeSpec(); }
-        if (saveData.earn) earn = saveData.earn;
+        if (saveData.earn) { earn = saveData.earn; if (typeof earn.wallet !== "number" || !isFinite(earn.wallet)) earn.wallet = 0; if (!earn.used) earn.used = {}; if (typeof earn.date !== "string") earn.date = ""; }
         titleEarned = !!saveData.title;
       } else if (!isResume) {
         daily = freshDaily(); aff = {}; codexGot = {}; titleEarned = false;
+        dayLog = freshDayLog(); guide = { active: false, done: false };
         side = { act: {}, done: {}, affAct: {} };
         spec = { started: false, ch: 1, step: 0, doneCh: {}, done: false };
         earn = { wallet: 0, date: "", used: {} };
@@ -2245,7 +2991,7 @@
           NPCS.forEach(function (n) { if (n.el.style.display !== "none" && !n.tx && n.id !== curTargets()[state.stage]) cands.push(n); });
           if (cands.length) {
             var n = cands[Math.floor(Math.random() * cands.length)];
-            var nx = (n.hx || n.x) + (Math.random() * 168 - 84), ny = (n.hy || n.y) + (Math.random() * 96 - 48);
+            var nx = (n.hx || n.x) + (Math.random() * 218 - 109), ny = (n.hy || n.y) + (Math.random() * 124 - 62);
             if (!blocked(nx, ny)) { n.tx = nx; n.ty = ny; n.walkT = 0; }
           }
         }
@@ -2258,25 +3004,25 @@
 
     var DAILY_QUESTS = [
       { id:"q-meds", npc:"atubo", text:"幫阿土伯把藥送到廟口給他", codex:"fz-meds",
-        lines:[ L("阿土伯","唉唷，你怎麼知道我藥快吃完了？人老了記性差，常常忘記去拿。"), L("我","藥不能等，我順路幫你跑一趟，你安心下棋。"), L("阿土伯","跟你說，昨天有陌生電話要賣我「神奇藥丸」，我一聽就掛掉——藥，只跟藥局買。") ],
+        lines:[ L("阿土伯","唉唷，你怎麼知道我藥快吃完了？記性差，常忘記去拿。"), L("我","藥不能等，我順路幫你跑一趟，你安心下棋。"), L("阿土伯","有電話要賣我「神奇藥丸」，我一聽就掛掉——藥只跟藥局買。") ],
         cardTitle:"送到手上的安心", cardText:"陪伴有時候很簡單：記得他需要什麼，在他開口之前，先送到他手上。" },
       { id:"q-notice", npc:"lizhang", text:"幫里長把防詐公告貼上老街布告欄", codex:"fz-notice",
-        lines:[ L("里長","這張公告你幫我貼正一點，讓大家經過都看得到。"), L("里長","上面寫的，就是我們老街的保命符：不轉帳、先問家人、打 165。") ],
+        lines:[ L("里長","這張公告你幫我貼正一點，讓大家經過都看得到。"), L("里長","這就是老街的保命符：不轉帳、先問家人、打 165。") ],
         cardTitle:"一張公告，守一條街", cardText:"提醒的話說一百次，不如貼在大家每天經過的地方。防詐，是全里一起做的事。" },
       { id:"q-shop", npc:"azhu", text:"陪阿珠姨顧早餐店，幫忙招呼客人", codex:null,
-        lines:[ L("阿珠姨","你來幫忙，我煎台都覺得輕鬆一半。客人還說今天的蛋餅特別香。"), L("我","顧店才知道，你每天四點起床，有多辛苦。") ],
+        lines:[ L("阿珠姨","你來幫忙，煎台都輕鬆一半。客人說今天蛋餅特別香。"), L("我","顧店才知道，你每天四點起床，有多辛苦。") ],
         cardTitle:"站在煎台後面", cardText:"走進別人的日常站一站，才懂那份日復一日的堅持，有多不簡單。" },
       { id:"q-temple", npc:"miaogong", text:"幫廟公整理廟口，換香灰、擦供桌", codex:"e-temple",
         lines:[ L("廟公","供桌擦得亮晶晶，神明看了也歡喜。"), L("廟公","廟口是老街的心臟，有人整理，它就一直跳。") ],
         cardTitle:"廟口的日常", cardText:"一炷香、一張供桌，顧好老街的心臟，日子就安安穩穩。" },
       { id:"q-market", npc:"azhu", text:"陪阿珠姨去市場買菜，幫她提菜籃", codex:"e-market",
-        lines:[ L("阿珠姨","老闆，我天天來，這把菜算我便宜一點啦！"), L("旁白","菜籃滿了，人情也滿了。市場的價格，有一半是喊出來的交情。") ],
+        lines:[ L("阿珠姨","老闆，我天天來，這把菜算我便宜一點啦！"), L("旁白","菜籃滿了，人情也滿了。市場的價，一半是喊出來的交情。") ],
         cardTitle:"市場的人情價", cardText:"殺價殺的不是錢，是幾十年攤子跟攤子之間的熟。提得動菜籃，就提得動日子。" },
       { id:"q-chess", npc:"atubo", text:"陪阿土伯下一盤棋，聽他講少年時", codex:null,
-        lines:[ L("阿土伯","少年時我可是老街棋王，追你阿嬤的人，還要先過我這關咧！"), L("我","阿伯，你這盤棋，下的都是回憶。") ],
+        lines:[ L("阿土伯","少年時我可是老街棋王！追你阿嬤的人，先過我這關咧！"), L("我","阿伯，你這盤棋，下的都是回憶。") ],
         cardTitle:"一盤棋的時間", cardText:"陪長輩下一盤棋，輸贏不重要。他要的，是有人坐在對面，聽他慢慢說。" },
       { id:"q-news", npc:"aming", text:"幫阿明伯去夜市打聽新鮮事", codex:null,
-        lines:[ L("阿明伯","打聽到了？夜市尾那攤烤玉米，下週要換賣糖炒栗子。"), L("阿明伯","老街的消息，就是這樣一攤傳一攤，比廣播還快。") ],
+        lines:[ L("阿明伯","打聽到了？夜市尾那攤烤玉米，下週要換賣糖炒栗子。"), L("阿明伯","老街的消息一攤傳一攤，比廣播還快。") ],
         cardTitle:"老街的情報網", cardText:"沒有群組的年代，消息靠的是一雙腳和一張嘴。走動，就是連線。" },
       { id:"q-taste", npc:"shuijian", text:"幫水煎包大哥試吃新口味，說真心話", codex:null,
         lines:[ L("水煎包大哥","新口味，韭菜加一點薑，你吃看，愛說實話喔！"), L("我","皮脆、薑香剛好，不嗆。這味，會賣。") ],
@@ -2285,16 +3031,16 @@
         lines:[ L("下棋阿伯","昨天那步，我想了一夜。原來退一步，整盤就活了。"), L("我","人生也是，退一步，路就寬了。") ],
         cardTitle:"退一步的棋", cardText:"想通一盤棋，有時候就想通了一件事。慢慢想，不急，日子還長。" },
       { id:"q-lamp", npc:"miaogong", text:"幫廟公把廟口的燈籠一顆顆擦亮", codex:null,
-        lines:[ L("廟公","燈籠擦亮，晚上廟口就亮。光，是給晚歸的人留的。"), L("我","原來一顆燈籠，掛的是惦記。") ],
+        lines:[ L("廟公","燈籠擦亮，廟口就亮。光，是留給晚歸的人的。"), L("我","原來一顆燈籠，掛的是惦記。") ],
         cardTitle:"留一盞燈", cardText:"老街的燈從不為自己亮。是給晚歸的人、夜行的人，一個安心的方向。" },
       { id:"q-patrol", npc:"lizhang", text:"陪里長巡一圈老街，跟鄰居打招呼", codex:null,
-        lines:[ L("里長","巡這一圈，誰家燈沒亮、誰今天沒出門，我都記在心裡。"), L("我","里長的腳步，就是老街的平安線。") ],
+        lines:[ L("里長","巡這一圈，誰家燈沒亮、誰沒出門，我都記在心裡。"), L("我","里長的腳步，就是老街的平安線。") ],
         cardTitle:"一圈老街", cardText:"平安不是等來的，是一步一步走出來、看過每一戶人家的燈，才放心的。" },
       { id:"q-stall", npc:"aming", text:"幫阿明伯顧一下夜市的攤位", codex:null,
-        lines:[ L("阿明伯","你幫我顧攤，我去買個涼的。回來請你喝！"), L("旁白","顧攤十分鐘，賣出三份。老街的人做生意，靠的是一張笑臉。") ],
+        lines:[ L("阿明伯","你幫我顧攤，我去買個涼的。回來請你喝！"), L("旁白","顧攤十分鐘，賣出三份。做生意，靠一張笑臉。") ],
         cardTitle:"顧攤十分鐘", cardText:"信任就是：攤子交給你，我放心去買涼的。這是老街最貴的東西。" },
       { id:"q-douhua", npc:"shuijian", text:"請水煎包大哥教你煎包不破皮的秘訣", codex:null,
-        lines:[ L("水煎包大哥","水要下得準，火要顧得勤。跟顧豆花攤一樣，都是功夫。"), L("我","老街的功夫，都是一代教一代，藏在手裡的。") ],
+        lines:[ L("水煎包大哥","水要下得準，火要顧得勤。跟顧豆花攤一樣，都是功夫。"), L("我","老街的功夫，一代教一代，藏在手裡。") ],
         cardTitle:"手上的功夫", cardText:"秘訣從來不是秘密，是人家願不願意教你。願意教，就是把你當自己人。" }
     ];
     function questById(id) { for (var i = 0; i < DAILY_QUESTS.length; i++) if (DAILY_QUESTS[i].id === id) return DAILY_QUESTS[i]; return null; }
@@ -2321,35 +3067,41 @@
     var COMPLETE_CODEX = { "1":"e-sign", "2":"fz-prosecutor", "3":"fz-night", "4":"e-proof", "4b":"e-chess", "5":"fz-card", "6":"fz-meeting", "6b":"e-aling" };
 
     var AFFINITY = {
-      miaogong: { secret:[ L("廟公","跟你說一個秘密。年輕時我也想離開老街去闖，是這間廟把我留了下來。"), L("廟公","現在想想，留下來顧著大家的平安，是我這輩子做得最對的一件事。") ],
+      miaogong: { secret:[ L("廟公","跟你說個秘密。年輕時我也想離開老街，是這間廟留住我。"), L("廟公","現在想想，留下來顧大家平安，是我做得最對的事。") ],
                   ending:"廟公說：你來，老街的香火就旺。往後，廟口永遠有你的位子。" },
-      atubo: { secret:[ L("阿土伯","我跟你說，我那副棋盤，是我阿公留下來的，超過一百年了。"), L("阿土伯","我輸棋從不生氣。因為下棋的人會老，陪你下棋的人，才是寶。") ],
+      atubo: { secret:[ L("阿土伯","我那副棋盤，是阿公留下來的，超過一百年了。"), L("阿土伯","我輸棋從不生氣。下棋的人會老，陪你下棋的人才是寶。") ],
                ending:"阿土伯說：以後我的棋盤，就擺在廟口等你。輸的人請喝茶，贏的人，也請。" },
-      chess: { secret:[ L("下棋阿伯","我每天想棋，其實是想我太太。她以前都坐我旁邊看，嫌我下太慢。"), L("下棋阿伯","她不在了，我還是下得很慢。這樣，她好像還在旁邊看。") ],
+      chess: { secret:[ L("下棋阿伯","我每天想棋，其實是想太太。她以前坐我旁邊看，嫌我下太慢。"), L("下棋阿伯","她不在了，我還是下得很慢。這樣，她好像還在旁邊看。") ],
                ending:"下棋阿伯說：下次你坐我對面，我教你我太太最愛的那一招。" },
-      azhu: { secret:[ L("阿珠姨","跟你說，我早餐店的蛋餅皮配方，是我婆婆教我的，她只教我一個人。"), L("阿珠姨","等我做不動了，這配方，我想交給你。你是我最放心的人。") ],
+      azhu: { secret:[ L("阿珠姨","我蛋餅皮的配方，是婆婆教我的，只教我一個人。"), L("阿珠姨","等我做不動了，配方想交給你。你是我最放心的人。") ],
               ending:"阿珠姨說：明天的第一份蛋餅，永遠先煎給你，加蛋，不加錢。" },
-      lizhang: { secret:[ L("里長","其實我這個里長，第一次選的時候只贏三票。"), L("里長","所以我常說，里民的每一票、每一句話，我都要聽進去。因為差三票，我就不是里長了。") ],
+      lizhang: { secret:[ L("里長","其實我這個里長，第一次選的時候只贏三票。"), L("里長","里民每一票、每一句話，我都聽進去。差三票，我就不是里長了。") ],
                  ending:"里長說：老街有你這樣的人，我這個里長，做得安心多了。" },
-      aming: { secret:[ L("阿明伯","年輕時我在外地跑業務，全台灣都跑遍了。最後還是回到老街。"), L("阿明伯","外面再熱鬧，都沒有夜市這盞燈，讓我覺得是回家。") ],
+      aming: { secret:[ L("阿明伯","年輕時我跑業務，全台灣跑遍了。最後還是回老街。"), L("阿明伯","外面再熱鬧，也沒有夜市這盞燈，讓我覺得回家。") ],
                ending:"阿明伯說：夜市有什麼新鮮事，你永遠是第一個知道的，我保證。" },
-      shuijian: { secret:[ L("水煎包大哥","我這攤，其實是我爸留下來的。他煎包煎了四十年，手都變形了。"), L("水煎包大哥","我每一顆包，都當是煎給他吃的。實在，就是我們家的招牌。") ],
+      shuijian: { secret:[ L("水煎包大哥","我這攤是我爸留下的。他煎包四十年，手都變形了。"), L("水煎包大哥","我每顆包都當煎給他吃。實在，是我們家的招牌。") ],
                   ending:"水煎包大哥說：你的那兩顆，我每天都先煎好等你。高麗菜餡，你的最愛。" },
-      aling: { secret:[ L("阿玲","媽，其實我小時候偷看你日記，被你發現那次，我嚇得三天不敢跟你說話。"), L("阿玲","那張夢想清單，我背得比課文還熟。因為那是我第一次知道，媽媽也是有夢想的人。") ],
+      aling: { secret:[ L("阿玲","媽，我小時候偷看你日記那次，嚇得三天不敢跟你說話。"), L("阿玲","夢想清單我背得比課文熟。那時我才知道，媽媽也有夢想。") ],
                ending:"阿玲說：媽，以後你的夢想清單，我們一起把它做完。" },
-      xiaoan: { secret:[ L("小安","其實我阿嬤在我小學就過世了，我對阿嬤的記憶很少。"), L("小安","來老街之後，你們每個人，都讓我想起她一點點。這是我修到最珍貴的一課。") ],
+      xiaoan: { secret:[ L("小安","其實我阿嬤在我小學就過世了，我對阿嬤的記憶很少。"), L("小安","來老街後，你們每個人都讓我想起她一點。這課最珍貴。") ],
                 ending:"小安說：畢業以後我還會回來。老街，是我第二個家。" }
     };
 
     var SPECIAL_STORY = [
-      L("旁白","連續三天，你都把老街的小事放在心上。這天傍晚，廟口的人不約而同聚了過來。"),
-      L("廟公","你這幾天做的事，神明沒說話，可是大家都看在眼裡。"),
+      L("旁白","這三天，你把老街小事都放心上。傍晚，廟口的人聚了過來。"),
+      L("廟公","你這幾天做的事，神明沒說話，大家都看在眼裡。"),
       L("阿土伯","老街就是這樣，你對它好，它就把你當自己人。"),
       L("阿珠姨","明天早餐，我請你。這次，不准說不要。"),
-      L("我","原來第二人生不是一個人的事。是一整條老街，陪我一起開始。")
+      L("我","原來第二人生不是一個人的事，是一整條老街陪我開始。")
     ];
 
     var daily = { date: "", questId: null, done: false, streak: 0, lastDone: "", specialShown: false };
+    /* v33 今日帳本：只記錄「今天」真實發生的入帳／好感／圖鑑，回家結算直接讀這本帳，不另造數據。
+       guide：第一天新手引導狀態（新玩家 active→完成 done；舊存檔沒有這欄位時視為 done，不打擾老玩家） */
+    var dayLog = freshDayLog();
+    var guide = { active: false, done: false };
+    function freshDayLog() { return { date: "", earned: {}, earnedTotal: 0, aff: [], codex: [], settled: false }; }
+    function ensureDayLog() { var t = todayStr(); if (dayLog.date !== t) dayLog = freshDayLog(), dayLog.date = t; }
     var aff = {}, codexGot = {}, titleEarned = false, pendingSpecial = false;
     function freshDaily() { return { date: "", questId: null, done: false, streak: 0, lastDone: "", specialShown: false }; }
     function todayStr(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -2370,12 +3122,16 @@
       if (!dt || !ds) return;
       var q = questById(daily.questId);
       dt.textContent = !state.started ? "進小鎮後，每天一件小事" : (daily.done ? "今天的小事完成了，明天再來一件！" : (q ? q.text : "—"));
+      /* v36: 合併面板的狀態小字行同步顯示今天一件事（簡短版） */
+      var md = $("metaDaily");
+      if (md) md.textContent = !state.started ? "進小鎮後開始" : (daily.done ? "完成了，明天再來一件" : (q ? q.text : "—"));
       ds.textContent = daily.streak > 0 ? "連續完成 " + daily.streak + " 天" : "";
     }
     function gainAff(id) {
       var a = affOf(id), t = todayStr();
       if (a.last === t || a.pts >= 5) return;
       a.last = t; a.pts += 1;
+      ensureDayLog(); if (dayLog.aff.indexOf(id) < 0) dayLog.aff.push(id);
       sfxFavor();
       sysMsg(npcById(id).name + " 好感度 +1：" + heartsStr(a.pts));
     }
@@ -2384,6 +3140,7 @@
     function unlockCodex(id) {
       if (!id || codexGot[id]) return;
       codexGot[id] = true;
+      ensureDayLog(); if (dayLog.codex.indexOf(id) < 0) dayLog.codex.push(id);
       var e = codexById(id);
       if (e) sysMsg("老街圖鑑解鎖：「" + e.title + "」");
       sfxCelebrate();
@@ -2395,6 +3152,8 @@
       $("cardText").textContent = text;
       $("cardStreak").textContent = sub || ("連續完成 " + daily.streak + " 天" + (pendingSpecial ? "——有一段特別的小故事，要說給你聽" : ""));
       $("cardOverlay").classList.remove("hidden");
+      var cdEl = document.querySelector("#cardOverlay .card");
+      if (cdEl) { cdEl.classList.remove("play"); void cdEl.offsetWidth; cdEl.classList.add("play"); }
       sfxCard();
     }
     $("cardOkBtn").addEventListener("click", function () {
@@ -2464,65 +3223,65 @@
     var SIDE_QUESTS = [
       { id:"sq-video", giver:"atubo", title:"阿土伯學視訊電話", minStage:"1", codex:"e-video",
         desc:"阿土伯想跟在台北的孫子視訊，卻怎麼都弄不會。找阿土伯接任務。",
-        accept:[ L("阿土伯","你來得正好！我孫子在台北，說要跟我「視訊」，我這支手機摸了三天，畫面還是黑的。"),
+        accept:[ L("阿土伯","你來得正好！孫子要「視訊」，我摸了三天，畫面還是黑的。"),
                  L("我","阿伯，我幫你想辦法。先去問里長，他最會弄這些。"),
-                 L("阿土伯","好好好！學會了，我第一個要給我孫子看我的百年棋盤！") ],
+                 L("阿土伯","好好好！學會了，第一個給孫子看我的百年棋盤！") ],
         steps:[
           { npc:"lizhang", text:"去找里長，請他教阿土伯開視訊電話",
-            lines:[ L("里長","視訊喔？簡單。阿土伯，你看，綠色這顆按下去，臉就出來了。"),
-                    L("旁白","里長一邊教，一邊把字體調到最大，還寫了一張小抄，貼在阿土伯的手機殼後面。"),
-                    L("里長","記得，視訊不用錢。有人在電話裡跟你要錢的，都是假的。") ] },
+            lines:[ L("里長","視訊喔？簡單。綠色這顆按下去，臉就出來了。"),
+                    L("旁白","里長邊教邊把字調到最大，還寫了小抄貼在手機殼後面。"),
+                    L("里長","記得，視訊不用錢。電話裡跟你要錢的，都是假的。") ] },
           { npc:"atubo", text:"回去找阿土伯，陪他打第一通視訊電話",
             lines:[ L("阿土伯","通了通了！你看，是我孫子！他說我變少年了，哈哈哈！"),
-                    L("阿土伯","原來想念一個人，按一顆鈕就看得到。這支手機，不輸我那副百年棋盤。") ] } ],
+                    L("阿土伯","想念一個人，按一顆鈕就看得到。這手機，不輸百年棋盤。") ] } ],
         cardTitle:"一顆鈕的距離", cardText:"想念不用等過年。學會視訊電話，阿土伯跟孫子之間，只剩一顆綠色按鈕的距離。" },
       { id:"sq-shop", giver:"azhu", title:"幫阿珠姨顧店半天", minStage:"1", codex:"e-counter", coin:true,
         desc:"阿珠姨下午要去市場補貨，早餐店沒人顧。找阿珠姨接任務。",
-        accept:[ L("阿珠姨","你來得正好！我下午要去市場補貨，店裡沒人顧，我這心七上八下的。"),
+        accept:[ L("阿珠姨","你來得正好！下午我要去市場補貨，店裡沒人顧，我心七上八下。"),
                  L("我","你放心去，煎台交給我。客人來，我先招呼著。"),
-                 L("阿珠姨","蛋餅先煎、豆漿先溫。慢慢來，客人等一下沒關係，別燙到手就好。先去跟水煎包大哥學兩招，他顧店最有一套。") ],
+                 L("阿珠姨","蛋餅先煎、豆漿先溫，別燙到手。先跟水煎包大哥學兩招。") ],
         steps:[
           { npc:"shuijian", text:"去找水煎包大哥，學顧店的招呼功夫",
-            lines:[ L("水煎包大哥","顧店喔？第一課：客人還沒開口，笑容先到。這招，比我的煎包秘訣還重要。"),
+            lines:[ L("水煎包大哥","顧店第一課：客人還沒開口，笑容先到。這比煎包秘訣還重要。"),
                     L("我","笑容先到，記住了。"),
-                    L("水煎包大哥","還有，找錢要唱出來，客人聽了安心，你也不會算錯。回去上工吧！") ] },
+                    L("水煎包大哥","找錢要唱出來，客人安心，你也不會算錯。回去上工吧！") ] },
           { npc:"azhu", text:"回早餐店找阿珠姨，交班報告",
             lines:[ L("阿珠姨","我回來啦！……哇，煎台擦得亮晶晶，錢盒也整整齊齊。"),
-                    L("阿珠姨","你這半天，比我自己顧還好。老街有你，我出門都放心。") ] } ],
+                    L("阿珠姨","你這半天顧得比我好。老街有你，我出門都放心。") ] } ],
         cardTitle:"煎台後面的半天", cardText:"顧店半天才知道，阿珠姨的笑容背後，是四點起床的日常。信任，就是把煎台交給你。" },
       { id:"sq-lost", giver:"aming", title:"幫阿明伯找失物", minStage:"1", codex:"e-glasses",
         desc:"阿明伯的老花眼鏡不見了，好像落在廟口一帶。找阿明伯接任務。",
-        accept:[ L("阿明伯","糟了，我的老花眼鏡不見了！沒有它，夜市的價目表我都看不清楚。"),
+        accept:[ L("阿明伯","糟了，我老花眼鏡不見了！沒它，價目表都看不清楚。"),
                  L("我","阿伯別急，最後一次戴，是什麼時候？"),
-                 L("阿明伯","昨天在廟口看阿土伯下棋，我還拿它看棋盤……應該就落在那一帶。你先去問下棋阿伯。") ],
+                 L("阿明伯","昨天在廟口看棋，我還戴著它……應該落在那邊。先問下棋阿伯。") ],
         steps:[
           { npc:"chess", text:"去廟口問下棋阿伯，有沒有看到眼鏡",
-            lines:[ L("下棋阿伯","眼鏡？我昨天收棋盤的時候，好像看到一副掛在棋盤邊的袋子上。"),
-                    L("下棋阿伯","我怕被踩到，順手交給廟公保管了。你去問他。") ] },
+            lines:[ L("下棋阿伯","眼鏡？我收棋盤時，好像看到一副掛在袋子上。"),
+                    L("下棋阿伯","我怕被踩到，交給廟公保管了。你去問他。") ] },
           { npc:"miaogong", text:"去找廟公，領回阿明伯的老花眼鏡",
-            lines:[ L("廟公","有喔，一副老花眼鏡，我收在供桌抽屜。想說失主一定會來找。"),
-                    L("廟公","老街的東西，掉了都有人幫你收好。這就是老街。快拿去還阿明伯吧。") ] },
+            lines:[ L("廟公","有喔，老花眼鏡我收在供桌抽屜。想說失主會來找。"),
+                    L("廟公","老街的東西掉了，都有人收好。快拿去還阿明伯吧。") ] },
           { npc:"aming", text:"把眼鏡送回給阿明伯",
             lines:[ L("阿明伯","就是這副！回來了回來了！"),
-                    L("阿明伯","今晚夜市，我又能大聲吆喝了。謝謝你，跑這一趟。") ] } ],
+                    L("阿明伯","今晚夜市，我又能大聲吆喝了。謝謝你跑這一趟。") ] } ],
         cardTitle:"掉了都有人收好", cardText:"一副老花眼鏡，經過三個人的手，回到主人手上。老街的失物招領，是人情。" },
       { id:"sq-interview", giver:"xiaoan", title:"小安的青銀共創採訪", minStage:"4", codex:"e-interview",
         desc:"小安想採訪老街的長輩，把他們的故事寫下來，需要你陪她去。找小安接任務。",
-        accept:[ L("小安","不好意思，我是小安，在做青銀共創的採訪，想把老街長輩的故事寫下來。"),
+        accept:[ L("小安","我是小安，在做青銀共創採訪，想把老街長輩的故事寫下來。"),
                  L("我","好啊，要訪問誰？我陪你去，他們比較敢講。"),
                  L("小安","阿土伯跟廟公！先去廟口找阿土伯，好不好？") ],
         steps:[
           { npc:"atubo", text:"陪小安去廟口採訪阿土伯",
             lines:[ L("阿土伯","採訪我？哈哈，我的故事講三天三夜都講不完！"),
-                    L("阿土伯","你記好：老街的人，輸棋不輸陣，日子再苦，也要笑著過。"),
-                    L("小安","（寫筆記）輸棋不輸陣……阿伯，這句我一定寫進去！接著去採訪廟公。") ] },
+                    L("阿土伯","你記好：老街的人輸棋不輸陣，日子再苦，也笑著過。"),
+                    L("小安","（寫筆記）輸棋不輸陣……一定寫進去！接著採訪廟公。") ] },
           { npc:"miaogong", text:"陪小安去採訪廟公",
-            lines:[ L("廟公","我的故事很平常啦。就是每天開廟門、點香，看大家平安來、平安回去。"),
-                    L("廟公","平常，就是福氣。年輕人，你把這句寫下來，比什麼大道理都重要。"),
+            lines:[ L("廟公","我的故事很平常。每天開廟門、點香，看大家平安來去。"),
+                    L("廟公","平常就是福氣。年輕人，把這句寫下來，比大道理重要。"),
                     L("小安","平常就是福氣……我記下了。回去找我交稿吧！") ] },
           { npc:"xiaoan", text:"回去找小安，完成採訪",
             lines:[ L("小安","採訪完成了！謝謝你陪我跑這一趟。"),
-                    L("小安","老師說，故事要有人聽，才不會消失。我會把老街的故事，好好寫下來。") ] } ],
+                    L("小安","故事要有人聽，才不會消失。我會把老街的故事寫好。") ] } ],
         cardTitle:"被寫下來的故事", cardText:"長輩的故事，需要年輕人的筆，也需要有人牽線。青銀共創，就是讓故事繼續被聽見。" }
     ];
     function sideQuestById(id) { for (var i = 0; i < SIDE_QUESTS.length; i++) if (SIDE_QUESTS[i].id === id) return SIDE_QUESTS[i]; return null; }
@@ -2561,17 +3320,17 @@
         if (!d) continue;
         var st = d.steps[side.act[ids[i]]];
         var n = st && npcById(st.npc);
-        if (n && n.el.style.display !== "none") return { x: n.x + 36, y: n.y - 60 };
+        if (n && n.el.style.display !== "none") return { x: n.x + 45, y: n.y - 75 };
       }
       var aids = Object.keys(side.affAct);
       for (var j = 0; j < aids.length; j++) {
         var an = npcById(aids[j]);
-        if (an && an.el.style.display !== "none") return { x: an.x + 36, y: an.y - 60 };
+        if (an && an.el.style.display !== "none") return { x: an.x + 45, y: an.y - 75 };
       }
       if (spec.started && !spec.done) {
         var sst3 = specStepDef();
         var sn = sst3 && npcById(sst3.npc);
-        if (sn && sn.el.style.display !== "none") return { x: sn.x + 36, y: sn.y - 60 };
+        if (sn && sn.el.style.display !== "none") return { x: sn.x + 45, y: sn.y - 75 };
       }
       return null;
     }
@@ -2631,15 +3390,15 @@
               lines: [
                 L("里長", "你先坐，慢慢說。……膝蓋跟腰都出問題，還硬撐著上工？"),
                 L("我", "不做就沒收入。我這年紀，還能怎麼辦？"),
-                L("里長", "聽我說：這不叫沒用，這叫身體需要幫忙。政府有長照服務，打 1966，就有人來家裡評估，該有的幫忙，一樣都不會少。"),
-                L("里長", "申請的事，後面我陪你一步一步來。今天先答應我一件事：不要再硬撐了。")
+                L("里長", "這不叫沒用，是身體要幫忙。打 1966，就有人來評估。"),
+                L("里長", "申請的事我陪你。今天先答應我：不要再硬撐了。")
               ] },
             { npc: "azhu", text: "去早餐店找阿珠姨，告訴她你可能要休息一陣子",
               lines: [
-                L("阿珠姨", "我聽里長說了。你喔，就是太會撐！店裡的事你別操心，我跟水煎包大哥輪流顧。"),
+                L("阿珠姨", "我聽里長說了。你就是太會撐！店裡我跟水煎包大哥輪流顧。"),
                 L("我", "可是我這一停，手停、口就停……"),
-                L("阿珠姨", "停的是工，不是你這個人。午餐我給你送過去，你給我乖乖休息——這是命令！"),
-                L("旁白", "原來停下來，不等於被世界停下來。老街的手，一雙一雙，都伸了過來。")
+                L("阿珠姨", "停的是工，不是你。午餐我送去，你乖乖休息——這是命令！"),
+                L("旁白", "原來停下來，不等於被世界停下。老街的手，一雙雙伸了過來。")
               ] }
           ] },
         { n: 2, title: "醫院與復健的日子", desc: "看病、復健，一步一步慢慢來。",
@@ -2648,17 +3407,17 @@
           steps: [
             { npc: "aling", text: "阿玲請假陪你回診——去找阿玲聊聊",
               lines: [
-                L("阿玲", "媽，醫生說了，膝蓋是退化，不能再硬撐著做工，要乖乖復健。"),
-                L("我", "復健……聽起來就很花時間。我怕拖累你，你還要上班……"),
-                L("阿玲", "我小時候發燒，你請了多少假陪我？現在換我陪你，一次回診而已，不叫拖累。"),
-                L("旁白", "候診室裡，阿玲握著我的手。原來被孩子照顧，是這種感覺——有點不好意思，又有點暖。")
+                L("阿玲", "媽，醫生說膝蓋是退化，不能再硬撐，要乖乖復健。"),
+                L("我", "復健……很花時間。我怕拖累你，你還要上班……"),
+                L("阿玲", "我小時候發燒，你請多少假陪我？現在換我陪你，不叫拖累。"),
+                L("旁白", "候診室裡，阿玲握著我的手。被照顧，有點不好意思，又暖。")
               ] },
             { npc: "atubo", text: "去廟口找阿土伯，他說要陪你做復健散步",
               lines: [
-                L("阿土伯", "來！醫生說要走路復健，我陪你。廟口繞三圈，慢慢走，走到就好。"),
+                L("阿土伯", "來！醫生說要走路復健，我陪你。廟口繞三圈，慢慢走。"),
                 L("我", "阿伯，你自己腳也不好，還陪我走？"),
-                L("阿土伯", "我也在復健啊！兩個人一起走，講講話，三圈一下子就到了。一個人走，才叫苦。"),
-                L("旁白", "復健很慢，慢到會懷疑自己。但身邊有人陪著慢慢走，就不覺得孤單了。")
+                L("阿土伯", "我也在復健啊！兩個人一起走，三圈一下就到了。一個人走才苦。"),
+                L("旁白", "復健很慢，慢到會懷疑自己。但有人陪著走，就不孤單。")
               ] }
           ] },
         { n: 3, title: "把幫忙申請下來", desc: "長照評估、補助申請，原來有這麼多幫手。",
@@ -2667,22 +3426,22 @@
           steps: [
             { npc: "lizhang", text: "去活動中心找里長，他陪你打 1966 申請長照評估",
               lines: [
-                L("里長", "來，1966 長照專線，我陪你打。評估員會來家裡看你的狀況，再決定能申請哪些服務。"),
+                L("里長", "1966 長照專線，我陪你打。評估員會來家裡看狀況。"),
                 CH("sp3",
                   "我自己打，自己把狀況講清楚", "長照申請——自己打 1966",
                   [ L("我", "喂，1966 嗎？我的膝蓋跟腰……對，我想申請評估。"),
                     L("里長", "講得很好！你看，自己來也沒那麼難。") ],
                   "請里長陪我一起講，我怕講漏了", "長照申請——里長陪著打 1966",
-                  [ L("里長", "我幫你補充：他還要照顧自己一個人住，洗澡、煮飯都吃力。"),
+                  [ L("里長", "我補充：他自己住，洗澡、煮飯都吃力。"),
                     L("我", "有你在旁邊，我就安心多了。") ]),
-                L("旁白", "評估員約好下週來家裡。原來申請幫忙的第一步，只是拿起電話。")
+                L("旁白", "評估員約好下週來。原來申請幫忙，第一步只是拿起電話。")
               ] },
             { npc: "aling", text: "評估結果出來了——去找阿玲，聽她說補助的事",
               lines: [
-                L("阿玲", "補助核准了！居家服務、復健接送，還有輔具補助，都有你的份。"),
+                L("阿玲", "補助核准了！居家服務、復健接送、輔具補助，都有你的份。"),
                 L("我", "這麼多？我還以為，申請了也沒什麼用……"),
-                L("阿玲", "這些本來就是準備給你用的。接下來，居服員每週會來兩次，你就安心養身體。"),
-                L("旁白", "原來這個社會，早就伸好手在等了。肯伸手去接，也是一種勇敢。")
+                L("阿玲", "這些本來就是給你用的。居服員每週來兩次，你安心養身體。"),
+                L("旁白", "原來社會早就伸好手在等。肯伸手去接，也是勇敢。")
               ] }
           ] },
         { n: 4, title: "一家人坐下來談", desc: "子女討論照顧分工，把心結說開。",
@@ -2691,22 +3450,22 @@
           steps: [
             { npc: "aling", text: "阿玲約了全家談照顧分工——去找阿玲，把話說開",
               lines: [
-                L("阿玲", "今天把大家找來，就是想把照顧你的事，好好談清楚。不要再一個人硬撐了。"),
+                L("阿玲", "今天找大家來，是想把照顧你的事談清楚。不要再一個人撐了。"),
                 CH("sp4",
                   "先聽阿玲說，聽聽孩子怎麼想", "家庭會議——先聽阿玲說",
-                  [ L("阿玲", "平日有居服員跟鄰居幫忙，週末我回來陪你。錢的部分，我們兄妹一起分。"),
+                  [ L("阿玲", "平日有居服員跟鄰居，週末我回來陪你。錢，我們兄妹一起分。"),
                     L("我", "你們都有自己的日子……我聽你們安排。") ],
                   "先說出自己的需要，不再客氣", "家庭會議——先說出自己的需要",
-                  [ L("我", "我先說。我不要去住機構，我想留在老街這個家。其他的，你們幫我。"),
+                  [ L("我", "我先說。我不要住機構，我想留在老街這個家。其他你們幫我。"),
                     L("阿玲", "好，這句話最重要。留在家裡，我們就照這個方向安排。") ]),
-                L("旁白", "原來把話說開，天不會塌下來。心結，原來是等一句真心話。")
+                L("旁白", "原來把話說開，天不會塌。心結，是等一句真心話。")
               ] },
             { npc: "lizhang", text: "去活動中心找里長，請他把全家的分工約定寫下來",
               lines: [
-                L("里長", "來，我幫你們把今天談的，一條一條寫下來：平日居服員、週末阿玲回來、緊急聯絡人是誰。"),
+                L("里長", "我把今天談的寫下來：平日居服員、週末阿玲、緊急聯絡人。"),
                 L("里長", "寫下來，貼在冰箱上。不是不信任，是讓每個人都安心。"),
                 L("我", "里長，謝謝你。這個家，好像又穩下來了。"),
-                L("旁白", "一張紙，貼在冰箱門上。從今天起，照顧不再是一個人咬牙的事。")
+                L("旁白", "一張紙貼在冰箱上。照顧，不再是一個人咬牙的事。")
               ] }
           ] },
         { n: 5, title: "老街的送餐隊", desc: "鄰里與志工輪流送餐、陪伴，不讓你一個人。",
@@ -2715,15 +3474,15 @@
           steps: [
             { npc: "azhu", text: "去早餐店找阿珠姨，她發起了老街送餐隊",
               lines: [
-                L("阿珠姨", "跟你說喔，我跟幾個鄰居講好了，成立「老街送餐隊」！每天多煮一份，輪流送給需要的厝邊。"),
+                L("阿珠姨", "我跟鄰居講好了，成立「老街送餐隊」！每天多煮一份，輪流送。"),
                 L("我", "我現在這樣……只能等你們送來，什麼都幫不上……"),
-                L("阿珠姨", "誰說的！名單跟電話在你這裡，你每天打電話提醒大家送餐、確認誰在家——這個總指揮，非你莫屬啦！"),
-                L("旁白", "原來坐在家裡，也能是團隊的中心。我的電話，成了送餐隊的總機。")
+                L("阿珠姨", "誰說的！你每天打電話提醒大家送餐——總指揮非你莫屬！"),
+                L("旁白", "原來坐在家裡，也能是團隊中心。我的電話，成了送餐隊總機。")
               ] },
             { npc: "shuijian", text: "去找水煎包大哥，今天輪到他送餐",
               lines: [
-                L("水煎包大哥", "你打電話提醒我送餐，還順便提醒隔壁阿婆吃藥，時間算得比我還準！"),
-                L("水煎包大哥", "送餐送久了我才懂，送的不只是飯，是「有人惦記你」。你打的那通電話，就是惦記。"),
+                L("水煎包大哥", "你提醒我送餐，還提醒隔壁阿婆吃藥，時間算得比我準！"),
+                L("水煎包大哥", "送餐久了我才懂，送的不只是飯，是「有人惦記你」。"),
                 L("我", "嘿嘿，那我這個總指揮，可不能隨便退休。"),
                 L("旁白", "付出，不一定要用腳。用心，也算數。")
               ] }
@@ -2736,23 +3495,23 @@
               lines: [
                 L("廟公", "來啦！下午廟口有歌仔戲，我幫你留了第一排的位置。"),
                 L("我", "廟公，我最近心情……總覺得自己是個負擔。"),
-                L("廟公", "你看這齣戲，老生有老生的戲路。你這輩子的戲，還精采著呢，急什麼？"),
-                L("旁白", "鑼鼓聲裡，我慢慢笑了。原來日子慢下來，也能聽見鑼鼓的熱鬧。")
+                L("廟公", "你看這齣戲，老生有老生的戲路。你的戲還精采著，急什麼？"),
+                L("旁白", "鑼鼓聲裡，我慢慢笑了。日子慢下來，也能聽見熱鬧。")
               ] },
             { npc: "azhu", text: "去早餐店找阿珠姨，你陽台的花開了，請她來賞花",
               lines: [
-                L("阿珠姨", "哇！你陽台這盆花，開得比我店裡的還漂亮！阿玲帶孫子回來，看到一定很開心。"),
-                L("我", "這陣子我想通了。不能賺錢，我還能種花、聽戲、陪孫子講古。日子，一樣有光。"),
+                L("阿珠姨", "哇！你這盆花開得比我店裡還漂亮！阿玲帶孫子回來一定開心。"),
+                L("我", "不能賺錢，我還能種花、聽戲、陪孫子講古。日子一樣有光。"),
                 L("阿珠姨", "這就對了！你啊，就是我們老街的寶。"),
-                L("旁白", "夕陽照在花上，也照在我心裡。這條路走完了——而我的日子，正要重新開始。")
+                L("旁白", "夕陽照在花上，也照進我心裡。這條路走完，日子正要重新開始。")
               ] }
           ] }
       ],
       accept: [
         L("旁白", "這陣子，身體悄悄變了。"),
-        L("我", "早上才站一會兒，膝蓋就痛得要坐下來；夜裡翻個身，腰也跟著抗議。"),
-        L("我", "活還是要做、錢還是要賺。可是這一次，身體第一次不聽我的話。"),
-        L("旁白", "接下來的日子，你要替所有「不能再工作」的長輩，走一遍這條路。")
+        L("我", "早上站一會兒，膝蓋就痛得坐下；夜裡翻身，腰也抗議。"),
+        L("我", "活要做、錢要賺。可是這次，身體第一次不聽我的話。"),
+        L("旁白", "接下來，你要替「不能再工作」的長輩，走一遍這條路。")
       ]
     };
     var spec = { started: false, ch: 1, step: 0, doneCh: {}, done: false };
@@ -2977,7 +3736,9 @@
         masterGain = AC.createGain(); masterGain.gain.value = muted ? 0 : 1; masterGain.connect(AC.destination);
         musGain = AC.createGain(); musGain.gain.value = musicOn ? 1 : 0; musGain.connect(masterGain);
         sfxGain = AC.createGain(); sfxGain.gain.value = sfxOn ? 1 : 0; sfxGain.connect(masterGain);
-        if (curMus && !musTimer) { musStep = 0; musNext = AC.currentTime + 0.1; musTimer = setInterval(scheduleMusic, 90); }
+        musBusA = AC.createGain(); musBusA.gain.value = 1; musBusA.connect(musGain);
+        musBusB = AC.createGain(); musBusB.gain.value = 0; musBusB.connect(musGain);
+        if (curMus && !musTimer) musTimer = setInterval(scheduleMusic, 90);
       }
       if (AC.state === "suspended") AC.resume();
       return AC;
@@ -3012,25 +3773,54 @@
     /* v14 配樂編曲：每首 4 段（A 主題／B 變化／C 對句／D 推進）輪替循環；
        每段有自己的和弦（pads）與低音線，主旋律雙波形疊加＋微 detune 做厚度，
        正拍再疊一條由當段和弦取音的和聲聲部；perc: 2=大鼓＋拍手＋沙鈴、1=只有沙鈴、0=無鼓 */
+    /* v29 配樂編曲（手遊規格）：全曲共用一條主題動機（白天主題的 Verse 旋律），
+       title 是開場主題曲（前奏→主歌 A/B→副歌 A/B→橋段，6 段循環、副歌帶裝飾音與切分鼓），
+       day 是同主題的輕快版（主歌→副歌 4 段）、night 是同旋律的慢版變奏、home 是柔和室內版；
+       routeF／routeM 為選角畫面曲。每段 32 步（八分音符），sec 可自帶 perc（節奏組等級：
+       2=大鼓＋拍手＋沙鈴、1=輕鼓＋沙鈴、3=夜晚輕刷鼓、4=室內柔和 shaker）／
+       mvm（旋律音量倍率）／orn（副歌裝飾音）；聲部＝主旋律（雙波形疊加）＋和聲＋貝斯＋撥奏和弦墊＋節奏組；
+       home 另有 sus 長音和弦墊（padTone 慢進慢出鋪滿整段）。night／home 每段皆有節奏組，音量壓低合氛圍 */
     var MUS = {
-      day:    { bpm: 100, mv: 0.15, perc: 2, pads: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], secs: [
-        { mel:  [72,0,76,0,79,0,76,0, 81,0,79,0,76,0,0,0, 74,0,76,0,79,0,84,0, 79,0,76,0,74,0,0,0],
-          bass: [48,0,0,0,55,0,0,0, 53,0,0,0,50,0,0,0, 48,0,0,0,55,0,0,0, 53,0,55,0,50,0,0,0] },
-        { mel:  [79,0,81,0,84,0,81,0, 79,0,76,0,74,0,0,0, 76,0,79,0,81,0,79,0, 76,0,74,0,72,0,0,0],
-          bass: [48,0,0,0,55,0,0,0, 45,0,0,0,52,0,0,0, 53,0,0,0,50,0,0,0, 55,0,0,0,48,0,0,0] },
-        { mel:  [72,0,74,0,77,0,74,0, 76,0,74,0,72,0,0,0, 69,0,72,0,74,0,77,0, 76,0,74,0,72,0,0,0],
-          bass: [41,0,0,0,48,0,0,0, 41,0,0,0,48,0,0,0, 41,0,0,0,48,0,0,0, 45,0,48,0,41,0,0,0] },
-        { mel:  [79,0,81,0,84,0,81,0, 79,0,76,0,74,0,0,0, 76,0,79,0,81,0,79,0, 76,0,74,0,72,0,0,0],
-          bass: [43,0,0,0,50,0,0,0, 43,0,0,0,50,0,0,0, 48,0,0,0,50,0,0,0, 43,0,50,0,55,0,0,0] } ] },
-      night:  { bpm: 60, mv: 0.12, perc: 0, pads: [[57, 60, 64], [53, 57, 60], [55, 59, 62], [57, 60, 64]], secs: [
-        { mel:  [69,0,0,0,72,0,0,0, 0,0,71,0,0,0,0,0, 69,0,0,0,67,0,0,0, 0,0,0,0,0,0,0,0],
-          bass: [45,0,0,0,0,0,0,0, 41,0,0,0,0,0,0,0, 43,0,0,0,0,0,0,0, 45,0,0,0,0,0,0,0] },
-        { mel:  [72,0,0,0,76,0,0,0, 74,0,0,0,72,0,0,0, 69,0,0,0,71,0,0,0, 69,0,0,0,0,0,0,0],
-          bass: [45,0,0,0,0,0,0,0, 48,0,0,0,0,0,0,0, 41,0,0,0,0,0,0,0, 43,0,0,0,45,0,0,0] },
-        { mel:  [67,0,0,0,71,0,0,0, 0,0,69,0,0,0,0,0, 67,0,0,0,64,0,0,0, 0,0,0,0,0,0,0,0],
-          bass: [43,0,0,0,0,0,0,0, 43,0,0,0,0,0,0,0, 40,0,0,0,0,0,0,0, 43,0,0,0,0,0,0,0] },
-        { mel:  [72,0,0,0,69,0,0,0, 71,0,0,0,72,0,0,0, 76,0,0,0,72,0,0,0, 69,0,0,0,0,0,0,0],
-          bass: [45,0,0,0,0,0,0,0, 41,0,0,0,0,0,0,0, 43,0,0,0,0,0,0,0, 45,0,0,0,0,0,0,0] } ] },
+      title:  { bpm: 112, mv: 0.16, perc: 2, pads: [[60, 64, 67], [60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62], [60, 64, 67]], secs: [
+        { perc: 0, mvm: 0.75, mel:  [72,0,76,0,79,0,0,0, 76,0,79,0,84,0,0,0, 79,0,76,0,72,0,0,0, 76,0,0,0,0,0,0,0],
+          bass: [48,0,0,0,0,0,0,0, 55,0,0,0,0,0,0,0, 48,0,0,0,0,0,0,0, 55,0,0,0,0,0,0,0] },
+        { perc: 1, mel:  [76,0,79,0,84,0,79,0, 81,0,79,0,76,0,74,0, 76,0,79,0,81,0,79,0, 76,0,74,0,72,0,0,0],
+          bass: [48,0,0,48,0,0,55,0, 53,0,0,53,0,0,50,0, 48,0,0,48,0,0,55,0, 53,0,55,0,48,0,0,0] },
+        { perc: 1, mel:  [81,0,84,0,81,0,79,0, 76,0,79,0,76,0,74,0, 72,0,74,0,76,0,79,0, 81,0,79,0,76,0,0,0],
+          bass: [45,0,0,45,0,0,52,0, 48,0,0,48,0,0,55,0, 45,0,0,45,0,0,52,0, 48,0,52,0,45,0,0,0] },
+        { perc: 2, orn: 1, mvm: 1.1, mel:  [84,0,84,0,86,0,84,0, 81,0,84,0,79,0,0,0, 84,0,88,0,84,0,81,0, 79,0,76,0,74,0,0,0],
+          bass: [41,0,41,0,48,0,0,0, 43,0,43,0,50,0,0,0, 41,0,41,0,48,0,0,0, 43,0,50,0,41,0,0,0] },
+        { perc: 2, orn: 1, mvm: 1.1, mel:  [86,0,84,0,81,0,84,0, 88,0,84,0,81,0,79,0, 81,0,79,0,76,0,79,0, 84,0,0,0,0,0,0,0],
+          bass: [43,0,43,0,50,0,0,0, 48,0,48,0,55,0,0,0, 43,0,43,0,50,0,0,0, 48,0,50,0,55,0,0,0] },
+        { perc: 1, mvm: 0.9, mel:  [79,0,0,0,76,0,0,0, 74,0,0,0,72,0,0,0, 74,0,76,0,79,0,0,0, 72,0,0,0,0,0,0,0],
+          bass: [48,0,0,0,55,0,0,0, 50,0,0,0,48,0,0,0, 53,0,0,0,55,0,0,0, 48,0,0,0,0,0,0,0] } ] },
+      day:    { bpm: 102, mv: 0.15, perc: 2, pads: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], secs: [
+        { perc: 1, mel:  [76,0,79,0,84,0,79,0, 81,0,79,0,76,0,74,0, 76,0,79,0,81,0,79,0, 76,0,74,0,72,0,0,0],
+          bass: [48,0,0,48,0,0,55,0, 53,0,0,53,0,0,50,0, 48,0,0,48,0,0,55,0, 53,0,55,0,48,0,0,0] },
+        { perc: 1, mel:  [81,0,84,0,81,0,79,0, 76,0,79,0,76,0,74,0, 72,0,74,0,76,0,79,0, 81,0,79,0,76,0,0,0],
+          bass: [45,0,0,45,0,0,52,0, 48,0,0,48,0,0,55,0, 45,0,0,45,0,0,52,0, 48,0,52,0,45,0,0,0] },
+        { perc: 2, orn: 1, mvm: 1.08, mel:  [84,0,84,0,86,0,84,0, 81,0,84,0,79,0,0,0, 84,0,88,0,84,0,81,0, 79,0,76,0,74,0,0,0],
+          bass: [41,0,41,0,48,0,0,0, 43,0,43,0,50,0,0,0, 41,0,41,0,48,0,0,0, 43,0,50,0,41,0,0,0] },
+        { perc: 2, orn: 1, mvm: 1.08, mel:  [86,0,84,0,81,0,84,0, 88,0,84,0,81,0,79,0, 81,0,79,0,76,0,79,0, 84,0,0,0,0,0,0,0],
+          bass: [43,0,43,0,50,0,0,0, 48,0,48,0,55,0,0,0, 43,0,43,0,50,0,0,0, 48,0,50,0,55,0,0,0] } ] },
+      night:  { bpm: 62, mv: 0.11, perc: 3, pads: [[57, 60, 64], [53, 57, 60], [55, 59, 62], [60, 64, 67]], secs: [
+        { perc: 3, mel:  [76,0,0,0,79,0,0,0, 84,0,0,0,79,0,0,0, 81,0,0,0,79,0,0,0, 76,0,0,0,0,0,0,0],
+          bass: [48,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 45,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0] },
+        { perc: 3, mel:  [81,0,0,0,84,0,0,0, 81,0,0,0,79,0,0,0, 76,0,0,0,79,0,0,0, 81,0,0,0,0,0,0,0],
+          bass: [45,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 41,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0] },
+        { perc: 3, mel:  [84,0,0,0,86,0,0,0, 84,0,0,0,81,0,0,0, 79,0,0,0,76,0,0,0, 74,0,0,0,0,0,0,0],
+          bass: [41,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 43,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0] },
+        { perc: 3, mel:  [79,0,0,0,76,0,0,0, 74,0,0,0,72,0,0,0, 76,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0],
+          bass: [43,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0, 48,0,0,0,0,0,0,0, 0,0,0,0,0,0,0,0] } ] },
+      home:   { bpm: 76, mv: 0.1, perc: 4, sus: 1, pads: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], secs: [
+        { perc: 4, mel:  [72,0,0,76,0,0,79,0, 0,0,76,0,0,0,0,0, 74,0,0,76,0,0,79,0, 0,0,81,0,79,0,0,0],
+          bass: [48, 0, 0, 0, 0, 0, 55, 0, 53, 0, 0, 0, 0, 0, 50, 0, 48, 0, 0, 0, 0, 0, 55, 0, 53, 0, 0, 55, 0, 48, 0, 0] },
+        { perc: 4, mel:  [81,0,0,79,0,0,76,0, 0,0,74,0,0,0,0,0, 76,0,0,79,0,0,84,0, 0,0,79,0,76,0,0,0],
+          bass: [45, 0, 0, 0, 0, 0, 52, 0, 41, 0, 0, 0, 0, 0, 48, 0, 45, 0, 0, 0, 0, 0, 52, 0, 41, 0, 0, 48, 0, 45, 0, 0] },
+        { perc: 4, mel:  [79,0,0,81,0,0,84,0, 0,0,81,0,79,0,0,0, 76,0,0,74,0,0,72,0, 0,0,74,0,0,0,0,0],
+          bass: [41, 0, 0, 0, 0, 0, 48, 0, 43, 0, 0, 0, 0, 0, 50, 0, 41, 0, 0, 0, 0, 0, 48, 0, 43, 0, 0, 50, 0, 41, 0, 0] },
+        { perc: 4, mel:  [76,0,0,0,79,0,0,0, 81,0,0,0,79,0,0,0, 76,0,0,74,0,0,72,0, 0,0,0,0,0,0,0,0],
+          bass: [43, 0, 0, 0, 0, 0, 50, 0, 48, 0, 0, 0, 0, 0, 55, 0, 43, 0, 0, 0, 0, 0, 50, 0, 48, 0, 0, 0, 0, 0, 0, 0] } ] },
       routeF: { bpm: 92, mv: 0.15, perc: 2, pads: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], secs: [
         { mel:  [76,0,79,0,84,0,79,0, 81,0,79,76, 74,0,0,0, 76,0,79,0,84,0,88,0, 84,0,79,0,76,0,0,0],
           bass: [48,0,0,0,55,0,0,0, 53,0,0,0,50,0,0,0, 48,0,0,0,55,0,0,0, 53,0,55,0,50,0,0,0] },
@@ -3050,9 +3840,9 @@
         { mel:  [77,0,79,0,81,0,84,0, 81,0,79,0,77,0,0,0, 79,0,81,0,79,0,76,0, 77,0,74,0,72,0,0,0],
           bass: [48,0,0,0,55,0,0,0, 48,0,0,0,55,0,0,0, 41,0,0,0,48,0,0,0, 48,0,55,0,48,0,0,0] } ] }
     };
-    var musTimer = null, musStep = 0, musNext = 0, curMus = null;
+    var musTimer = null, musStep = 0, musNext = 0, curMus = null, musBusA = null, musBusB = null;
     /* 主旋律：三角波（+6 cents）＋正弦波（−8 cents）同音疊加，微 detune 做出合唱般的厚度，不再是單一嗶聲 */
-    function melTone(midi, t, dur, vol) {
+    function melTone(midi, t, dur, vol, dest) {
       if (!AC || muted) return;
       var f = 440 * Math.pow(2, (midi - 69) / 12);
       var o1 = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain();
@@ -3062,7 +3852,7 @@
       g.gain.setValueAtTime(0, t);
       g.gain.linearRampToValueAtTime(vol, t + 0.03);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(musGain);
+      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest || musGain);
       o1.start(t); o1.stop(t + dur + 0.05);
       o2.start(t); o2.stop(t + dur + 0.05);
     }
@@ -3076,7 +3866,7 @@
       return best;
     }
     /* 輕鼓：大鼓用正弦波音高下墜合成；拍手／沙鈴用濾波噪聲 */
-    function kickDrum(t, vol) {
+    function kickDrum(t, vol, dest) {
       if (!AC || muted) return;
       var o = AC.createOscillator(), g = AC.createGain();
       o.type = "sine";
@@ -3084,57 +3874,113 @@
       o.frequency.exponentialRampToValueAtTime(46, t + 0.1);
       g.gain.setValueAtTime(vol, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-      o.connect(g); g.connect(musGain);
+      o.connect(g); g.connect(dest || musGain);
       o.start(t); o.stop(t + 0.2);
+    }
+    /* 長音和弦墊（pads）：正弦＋微 detune 三角波疊加，慢進慢出鋪滿一整段，音量壓低當底色 */
+    function padTone(midi, t, dur, vol, dest) {
+      if (!AC || muted) return;
+      var f = 440 * Math.pow(2, (midi - 69) / 12);
+      var o1 = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain();
+      o1.type = "sine"; o1.frequency.value = f;
+      o2.type = "triangle"; o2.frequency.value = f; o2.detune.value = 5;
+      g2.gain.value = 0.35;
+      var atk = Math.min(1.4, dur * 0.3);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t + atk);
+      g.gain.setValueAtTime(vol, t + dur * 0.7);
+      g.gain.linearRampToValueAtTime(0.0001, t + dur);
+      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest || musGain);
+      o1.start(t); o1.stop(t + dur + 0.05);
+      o2.start(t); o2.stop(t + dur + 0.05);
+    }
+    /* v29: 雙 deck 交叉淡入淡出排程 — 切歌時舊 deck 1.1 秒淡出、新 deck 同步淡入，兩 deck 短暫重疊混音，不再硬切。
+       每個 deck 有自己的 step／next／bus（musBusA／musBusB 交替使用）。 */
+    var deckCur = null, deckPrev = null;
+    function scheduleDeck(d) {
+      if (!d || !d.name) return;
+      var th = MUS[d.name]; if (!th) return;
+      var spb = 60 / th.bpm / 2;
+      while (d.next < AC.currentTime + 0.25) {
+        var secIdx = Math.floor(d.step / 32) % th.secs.length;
+        var sec = th.secs[secIdx], s = d.step % 32, chord = th.pads[secIdx % th.pads.length];
+        if (musicOn) {
+          var mvm = sec.mvm || 1;
+          if (sec.mel[s]) {
+            melTone(sec.mel[s], d.next, spb * 1.8, th.mv * mvm, d.bus);
+            if (s % 2 === 0) { var hn = harmNote(sec.mel[s], chord); if (hn) tone(hn, d.next, spb * 1.7, "sine", th.mv * 0.42 * mvm, d.bus); }
+            /* 副歌裝飾音：反拍挑一個和弦高音灑下去，手遊主題曲的閃亮感 */
+            if (sec.orn && s % 4 === 2) tone(chord[(s >> 2) % chord.length] + 24, d.next, spb * 0.8, "sine", th.mv * 0.16, d.bus);
+          }
+          if (sec.bass[s]) {
+            tone(sec.bass[s], d.next, spb * 1.6, "sine", 0.13, d.bus);
+            tone(sec.bass[s] + 12, d.next, spb * 0.9, "triangle", 0.035, d.bus);
+          }
+          if (s % 8 === 0) chord.forEach(function (p, i) { tone(p, d.next + i * 0.04, spb * 7, "sine", 0.042, d.bus); });
+          /* sus 曲目（室內 home）：段落開頭再鋪一層長音和弦墊，整段持續、慢進慢出 */
+          if (th.sus && s === 0) chord.forEach(function (p) { padTone(p, d.next, spb * 32, 0.016, d.bus); });
+          var percLv = (sec.perc != null ? sec.perc : th.perc);
+          if (percLv === 2) {
+            if (s % 8 === 0) kickDrum(d.next, 0.16, d.bus);
+            if (sec.orn && s % 8 === 7) kickDrum(d.next, 0.07, d.bus);
+            if (s % 8 === 4) noiseHit(d.next, 0.09, 0.05, "bandpass", 1600, 900, d.bus);
+            noiseHit(d.next, 0.04, s % 2 === 0 ? 0.016 : 0.008, "highpass", 6500, 0, d.bus);
+          } else if (percLv === 1) {
+            if (s % 16 === 0) kickDrum(d.next, 0.07, d.bus);
+            noiseHit(d.next, 0.04, s % 2 === 0 ? 0.011 : 0.005, "highpass", 6500, 0, d.bus);
+          } else if (percLv === 3) {
+            /* 夜晚輕刷鼓：正拍 bandpass 噪聲刷掃（頻率下滑像刷子掃過鼓皮）＋反拍細沙點綴，
+               每兩小節一顆極輕低音脈衝定拍；音量壓低合夜色，但刷掃的節奏走向聽得出來 */
+            if (s % 16 === 0) kickDrum(d.next, 0.05, d.bus);
+            if (s % 8 === 0) noiseHit(d.next, 0.22, 0.026, "bandpass", 950, 480, d.bus);
+            else if (s % 8 === 4) noiseHit(d.next, 0.16, 0.018, "bandpass", 1250, 700, d.bus);
+            if (s % 2 === 1) noiseHit(d.next, 0.03, 0.004, "highpass", 7000, 0, d.bus);
+          } else if (percLv === 4) {
+            /* 室內柔和 shaker：每步細沙鈴（強弱交替、拍頭加重）＋每兩小節一顆極輕低音脈衝，
+               像在家裡輕輕打拍子，音量低但節奏一直在走 */
+            if (s % 16 === 0) kickDrum(d.next, 0.05, d.bus);
+            noiseHit(d.next, 0.05, s % 8 === 0 ? 0.015 : (s % 2 === 0 ? 0.010 : 0.005), "highpass", 6800, 0, d.bus);
+          }
+        }
+        d.next += spb; d.step++;
+      }
     }
     function scheduleMusic() {
       if (!AC || muted || !curMus) return;
-      var th = MUS[curMus]; if (!th) return;
-      var spb = 60 / th.bpm / 2;
-      while (musNext < AC.currentTime + 0.25) {
-        var secIdx = Math.floor(musStep / 32) % th.secs.length;
-        var sec = th.secs[secIdx], s = musStep % 32, chord = th.pads[secIdx];
-        if (musicOn) {
-          if (sec.mel[s]) {
-            melTone(sec.mel[s], musNext, spb * 1.8, th.mv);
-            if (s % 2 === 0) { var hn = harmNote(sec.mel[s], chord); if (hn) tone(hn, musNext, spb * 1.7, "sine", th.mv * 0.42, musGain); }
-          }
-          if (sec.bass[s]) {
-            tone(sec.bass[s], musNext, spb * 1.6, "sine", 0.13, musGain);
-            tone(sec.bass[s] + 12, musNext, spb * 0.9, "triangle", 0.035, musGain);
-          }
-          /* 和弦墊改成每小節重撥一次、三個音錯開 0.04 秒的撥奏感，不再整段只響一次 */
-          if (s % 8 === 0) chord.forEach(function (p, i) { tone(p, musNext + i * 0.04, spb * 7, "sine", 0.042, musGain); });
-          if (th.perc === 2) {
-            if (s % 8 === 0) kickDrum(musNext, 0.16);
-            if (s % 8 === 4) noiseHit(musNext, 0.09, 0.05, "bandpass", 1600, 900, musGain);
-            noiseHit(musNext, 0.04, s % 2 === 0 ? 0.016 : 0.008, "highpass", 6500, 0, musGain);
-          } else if (th.perc === 1) {
-            noiseHit(musNext, 0.04, s % 2 === 0 ? 0.011 : 0.005, "highpass", 6500, 0, musGain);
-          }
-        }
-        musNext += spb; musStep++;
-      }
+      if (deckPrev) { if (AC.currentTime > deckPrev.until) deckPrev = null; else scheduleDeck(deckPrev); }
+      if (deckCur) scheduleDeck(deckCur);
     }
     function setMusic(name) {
       startAmbient();
       if (curMus === name) return;
       curMus = name;
-      if (musTimer) { clearInterval(musTimer); musTimer = null; }
       if (!name || !ac()) return;
-      musStep = 0; musNext = AC.currentTime + 0.1;
-      musTimer = setInterval(scheduleMusic, 90);
+      var now = AC.currentTime;
+      if (deckCur) {
+        deckPrev = deckCur;
+        var pg = deckPrev.bus.gain;
+        pg.cancelScheduledValues(now);
+        pg.setValueAtTime(pg.value, now);
+        pg.linearRampToValueAtTime(0, now + 1.1);
+        deckPrev.until = now + 1.2;
+      }
+      var bus = (deckPrev && deckPrev.bus === musBusA) ? musBusB : musBusA;
+      bus.gain.cancelScheduledValues(now);
+      bus.gain.setValueAtTime(0, now);
+      bus.gain.linearRampToValueAtTime(1, now + 1.1);
+      deckCur = { name: name, step: 0, next: now + 0.08, bus: bus };
+      if (!musTimer) musTimer = setInterval(scheduleMusic, 90);
     }
     function isNight() { return state.stage === "3" || state.stage === "3b"; }
-    function updateMusic() { if (state.started) setMusic(isNight() ? "night" : "day"); }
+    function updateMusic() { if (!state.started) return; if (scene === "home") setMusic("home"); else setMusic(isNight() ? "night" : "day"); }
     /* ---------- 環境音：依所在區域與晝夜切換，全部壓低音量當背景 ---------- */
     function playerZone() {
       if (scene !== "town") return "home";
       var x = player.x, y = player.y;
-      if (x > 760 && x < 1640 && y > 300 && y < 960) return "temple";
-      if (x > 60 && x < 680 && y > 1260) return "douhua";
-      if (x > 1640 && y > 840 && y < 1520) return "food";
-      if (x < 760 && y > 840 && y < 1560) return "market";
+      if (x > 988 && x < 2132 && y > 390 && y < 1248) return "temple";
+      if (x > 78 && x < 884 && y > 1638) return "douhua";
+      if (x > 2132 && y > 1092 && y < 1976) return "food";
+      if (x < 988 && y > 1092 && y < 2028) return "market";
       return "town";
     }
     var ambGain = null, ambTimer = null, ambSrc = null, bellCd = 6, murNodes = null;
@@ -3248,7 +4094,25 @@
       } else { birdCd--; if (birdCd <= 0) { chirp(t, 0.011); birdCd = 6 + Math.floor(Math.random() * 8); } }
     }
     /* ---------- 互動音效（各自分開合成） ---------- */
-    function sfxClick() { if (!ac() || muted || !sfxOn) return; tone(76, AC.currentTime, 0.07, "triangle", 0.12); }
+    /* v29: 按鈕點擊改手遊式 pop — 正弦波音高快速下滑的圓潤啵聲，全站 UI 點擊統一用這個 */
+    function sfxClick() {
+      if (!ac() || muted || !sfxOn) return;
+      var t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(640, t);
+      o.frequency.exponentialRampToValueAtTime(185, t + 0.07);
+      g.gain.setValueAtTime(0.15, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+      o.connect(g); g.connect(sfxGain);
+      o.start(t); o.stop(t + 0.1);
+    }
+    /* v29: 詐騙／錯誤警告音 — 三下交替雙音警示＋低音底，詐騙章節與 sfxTension 一起壓上去 */
+    function sfxWarn() {
+      if (!ac() || muted || !sfxOn) return;
+      var t = AC.currentTime;
+      [0, 0.16, 0.32].forEach(function (off, i) { tone(i % 2 ? 70 : 76, t + off, 0.13, "square", 0.04); });
+      tone(45, t, 0.52, "sawtooth", 0.028);
+    }
     /* 對話語音感嘟嘟聲：依角色年紀分高低（長輩低、年輕人高），不是真人配音；
        旁白用極輕的低音，玩家依路線分阿嬤／阿公音高 */
     var VOICE_PITCH = { "廟公": 54, "阿土伯": 56, "下棋阿伯": 58, "假檢察官": 59, "阿明伯": 61, "水煎包大哥": 62, "里長": 64, "經理": 65, "阿珠姨": 73, "阿玲": 79, "小安": 87 };
@@ -3370,8 +4234,8 @@
     function stepSurface() {
       if (scene === "home") return "wood";
       var x = player.x, y = player.y;
-      /* v11: 石板路判定範圍同步新街道座標（.pathH y 1192–1324／.pathV x 1096–1304、自 y 392 起，含舊版同比例的邊界寬容） */
-      if ((y >= 1180 && y <= 1336) || (x >= 1084 && x <= 1316 && y >= 380)) return "stone";
+      /* v38: 石板路判定範圍同步 ×1.3 街道座標（橫街 y 1550–1721／縱街 x 1425–1695、自 y 510 起，含同比例的邊界寬容） */
+      if ((y >= 1534 && y <= 1737) || (x >= 1409 && x <= 1711 && y >= 494)) return "stone";
       return "grass";
     }
     function playStep(surf) {
@@ -3440,7 +4304,10 @@
       function setKnob(dx, dy) { knob.style.transform = "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px))"; }
       function handle(e) {
         var r = base.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        var sx = e.clientX - (r.left + r.width / 2), sy = e.clientY - (r.top + r.height / 2);
+        /* v36: 旋轉狀態下把螢幕方向換回舞台版面方向（版面X=螢幕Y、版面Y=-螢幕X），搖桿推向才跟畫面一致 */
+        var dx = sx, dy = sy;
+        if (rotActive()) { dx = sy; dy = -sx; }
         var max = r.width / 2 - 6, d = Math.hypot(dx, dy);
         if (d > max) { dx = dx / d * max; dy = dy / d * max; d = max; }
         if (d < 7) { joyVec.x = 0; joyVec.y = 0; } else { joyVec.x = dx / max; joyVec.y = dy / max; }
@@ -3453,24 +4320,29 @@
       base.addEventListener("pointercancel", end);
     })();
     var scCache = "";
+    /* v36: 錢包金額統一入口——舊存檔的 earn 物件可能缺 wallet 欄位（曾顯示 undefined），一律正規化成數字 */
+    function walletNow() {
+      return (typeof earn !== "undefined" && earn && typeof earn.wallet === "number" && isFinite(earn.wallet)) ? earn.wallet : 0;
+    }
     function updateStatusChip() {
-      var el = $("statusChip"), joyEl = $("joy");
+      var joyEl = $("joy");
       if (joyEl) joyEl.style.display = (state.started && !dlgOpen) ? "block" : "none";
-      if (!el) return;
-      el.style.display = state.started ? "" : "none";
+      /* v36: 進遊戲→body.playing（橫式版面／直式自動旋轉）；回開場→移除恢復直式 */
+      var playing = !!state.started;
+      if (document.body.classList.contains("playing") !== playing) {
+        document.body.classList.toggle("playing", playing);
+        fitView();
+      }
       if (!state.started) return;
-      var OB = state.route === "M" ? OBJECTIVES_M : OBJECTIVES;
-      var o = OB[state.stage] || OB.done;
       var hearts = 0;
       Object.keys(aff).forEach(function (k) { hearts += (aff[k] && aff[k].pts) || 0; });
-      var key = state.name + "|" + state.route + "|" + state.stage + "|" + hearts + "|" + codexCount() + "|" + earn.wallet;
+      var key = hearts + "|" + codexCount() + "|" + walletNow();
       if (key === scCache) return;
       scCache = key;
-      $("scName").textContent = state.name;
-      $("scSub").textContent = (state.route === "M" ? "阿公" : "阿嬤") + (o[0] ? "・" + o[0] : "・自由探索");
-      $("scHearts").textContent = "♥ 好感 " + hearts;
-      $("scCodex").textContent = "圖鑑 " + codexCount() + "/" + CODEX.length;
-      var wEl = $("scWallet"); if (wEl) wEl.textContent = "💰 " + earn.wallet;
+      /* v36: 狀態數據改寫進任務面板的 #metaRow（舊下方狀態列已移除） */
+      var hEl = $("metaHearts"); if (hEl) hEl.textContent = "♥ 好感 " + hearts;
+      var cEl = $("metaCodex"); if (cEl) cEl.textContent = "📖 圖鑑 " + codexCount() + "/" + CODEX.length;
+      var wEl = $("metaWallet"); if (wEl) wEl.textContent = "💰 " + walletNow();
     }
 
 
@@ -3639,33 +4511,95 @@ var EARN_COOP = [
       var tot = earnRnd(e.pay[0], e.pay[1]), sh = Math.round((e.share[0] + Math.random() * (e.share[1] - e.share[0])) * 100) / 100, h2 = earnRndH(e.hours[0], e.hours[1]);
       return { amt: tot, share: sh, hours: h2, pay: Math.round(tot * sh / 10) * 10, detail: "總金額 NT$" + tot + " × 你的分潤 " + Math.round(sh * 100) + "%，一起做了 " + h2 + " 小時" };
     }
+    var EARN_SHORT = { startup: ["創業", "🏪"], job: ["就業", "💼"], multi: ["多元化收入", "🧰"], coop: ["青銀共創", "🤝"] };
     function renderEarn() {
       earnEnsureDay();
-      $("earnWalletLine").textContent = "我的錢包：💰 NT$" + earn.wallet;
-      var html = "";
+      $("earnWalletLine").textContent = "我的錢包：💰 NT$" + walletNow();
+      var html = '<div class="earnBigGrid">';
       EARN_ROUTES.forEach(function (r) {
         var used = !!earn.used[r.id];
-        html += '<div class="earnRow"><div class="t">' + r.name + '</div><div class="d">' + r.blurb + "（機會池 " + r.pool.length + " 種，隨機抽）</div>" +
-          (used ? '<button type="button" disabled>今天做過了，明天再來</button>' : '<button type="button" data-earn="' + r.id + '">看看今天的機會</button>') + "</div>";
+        var s = EARN_SHORT[r.id];
+        html += '<button type="button" class="earnBigBtn" data-earn="' + r.id + '"' + (used ? " disabled" : "") + '>' +
+          '<span class="ic">' + s[1] + '</span><span class="nm">' + s[0] + '</span>' +
+          '<span class="st">' + (used ? "今天做過了，明天再來" : "看看今天的機會") + '</span></button>';
       });
+      html += "</div>";
       $("earnList").innerHTML = html;
       $("earnList").querySelectorAll("[data-earn]").forEach(function (b) {
-        b.addEventListener("click", function () { sfxClick(); $("earnOverlay").classList.add("hidden"); startEarn(earnRouteById(b.dataset.earn)); });
+        b.addEventListener("click", function () { sfxClick(); drawEarnCard(earnRouteById(b.dataset.earn), null); });
       });
     }
-    function startEarn(route) {
+    /* 機會卡：一次只出現一個機會。接下來＝接下並開始做；換一個＝同路線重抽一張。 */
+    var earnCardNow = null;
+    function earnTimeText(route, c) {
+      if (route.id === "startup") return "擺攤大半天";
+      return "約 " + c.hours + " 小時";
+    }
+    function drawEarnCard(route, avoid) {
       if (!route) return;
       earnEnsureDay();
       if (earn.used[route.id]) { sysMsg(route.name + "今天的機會做過了，明天再來。"); return; }
-      var e = route.pool[Math.floor(Math.random() * route.pool.length)];
+      var pool = route.pool, e = null, guard = 0;
+      do { e = pool[Math.floor(Math.random() * pool.length)]; guard++; } while (avoid && pool.length > 1 && e === avoid && guard < 12);
       var c = earnCalc(route, e);
+      earnCardNow = { route: route, e: e, c: c };
+      $("oppRouteName").textContent = route.name + "・今天的機會";
+      $("oppTitle").textContent = "「" + e.t + "」";
+      $("oppNpc").textContent = e.npc + " 帶來的好機會";
+      $("oppWhat").textContent = e.desc;
+      $("oppPay").innerHTML = '<span class="payBig">NT$' + c.pay + '</span><span class="sub">' + c.detail + '</span>';
+      $("oppTime").textContent = earnTimeText(route, c);
+      $("earnOverlay").classList.add("hidden");
+      $("earnCardOverlay").classList.remove("hidden");
+    }
+    $("oppSwapBtn").addEventListener("click", function () { if (!earnCardNow) return; sfxClick(); drawEarnCard(earnCardNow.route, earnCardNow.e); });
+    $("oppBackBtn").addEventListener("click", function () { sfxClose(); earnCardNow = null; $("earnCardOverlay").classList.add("hidden"); renderEarn(); $("earnOverlay").classList.remove("hidden"); });
+    $("oppAcceptBtn").addEventListener("click", function () {
+      if (!earnCardNow) return;
+      sfxQuestAccept();
+      var now = earnCardNow; earnCardNow = null;
+      $("earnCardOverlay").classList.add("hidden");
+      startEarn(now.route, now.e, now.c);
+    });
+    /* 結算畫面：fanfare＋金幣飛進錢包＋金額跳字，按繼續回小鎮 */
+    function showEarnDone(route, e, c, pay) {
+      sfxQuestDone(); sfxCoin();
+      $("doneOppName").textContent = route.name + "・" + e.t;
+      $("doneDetail").textContent = c.detail + "，賺到的錢已經放進錢包。";
+      $("doneWalletLine").textContent = "💰 錢包 NT$" + walletNow();
+      $("earnDoneOverlay").classList.remove("hidden");
+      var card = $("earnDoneCard");
+      card.querySelectorAll(".coinFly").forEach(function (n) { n.remove(); });
+      var wr = $("doneWalletLine").getBoundingClientRect(), cr = card.getBoundingClientRect();
+      for (var i = 0; i < 8; i++) {
+        var coin = document.createElement("div");
+        coin.className = "coinFly"; coin.textContent = "$";
+        coin.style.left = (wr.left - cr.left + wr.width / 2 - 13 + (Math.random() * 110 - 55)) + "px";
+        coin.style.top = (wr.top - cr.top - 122) + "px";
+        coin.style.animationDelay = (i * 0.09) + "s";
+        card.appendChild(coin);
+      }
+      var el = $("doneAmtNum"), t0 = Date.now(), dur = 900;
+      el.textContent = "0";
+      (function tick() {
+        var p = Math.min(1, (Date.now() - t0) / dur);
+        el.textContent = Math.round(pay * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      })();
+    }
+    $("earnDoneBtn").addEventListener("click", function () { sfxClose(); $("earnDoneOverlay").classList.add("hidden"); });
+    function startEarn(route, e, c) {
+      if (!route || !e || !c) return;
+      earnEnsureDay();
+      if (earn.used[route.id]) { sysMsg(route.name + "今天的機會做過了，明天再來。"); return; }
       var gambleWin = Math.random() < 0.7;
       var boldPay = gambleWin ? Math.round(c.pay * 1.3 / 10) * 10 : Math.round(c.pay * 0.8 / 10) * 10;
       function finish(pay, extraLine) {
-        earn.used[route.id] = true; earn.wallet += pay;
-        sfxCoin();
-        sysMsg(route.name + "完成：「" + e.t + "」" + c.detail + "，賺到 NT$" + pay + "（錢包 💰 NT$" + earn.wallet + "）");
+        earn.used[route.id] = true; earn.wallet = walletNow() + pay;
+        ensureDayLog(); dayLog.earned[route.id] = (dayLog.earned[route.id] || 0) + pay; dayLog.earnedTotal += pay;
         save();
+        sysMsg(route.name + "完成：「" + e.t + "」" + c.detail + "，賺到 NT$" + pay + "（錢包 💰 NT$" + walletNow() + "）");
+        showEarnDone(route, e, c, pay);
       }
       var lines = [
         L("旁白", "今天的" + route.name + "機會來了：「" + e.t + "」。"),
@@ -3681,7 +4615,7 @@ var EARN_COOP = [
                 L(e.npc, "哇，你今天特別拚，客人／大家都很滿意，多給你一點！"),
                 L("旁白", c.detail + "，加上拚勁的獎勵，這一筆賺了 NT$" + boldPay + "，已經放進你的錢包。") ]
             : [ L("我", "今天精神好，我多拚一點！"),
-                L("旁白", "有點拚過頭了，中間出了點小狀況，被扣了一點。沒關係，經驗也是賺到。"),
+                L("旁白", "拚過頭了，出點小狀況，被扣一點。沒關係，經驗也是賺到。"),
                 L("旁白", c.detail + "，這一筆賺了 NT$" + boldPay + "，已經放進你的錢包。") ])
       ];
       /* 用一個包裝：選完分支後，依玩家選擇結算（從 state.choices 讀這次的紀錄） */
@@ -3699,21 +4633,14 @@ var EARN_COOP = [
 
     /* ================= 多人連線（前端接線） =================
        規格見 ~/workspace/ama-second-life/multiplayer-server/部署說明.md。
-       連線位址：常數 MP_SERVER_URL（部署後填正式 wss 網址）；也可用網址參數 ?mp=ws://... 或
-       localStorage["amah_mp_url"] 覆寫（本機測試用）。位址為空＝不連線，完全走單機 NPC 模擬。
+       連線位址：只認常數 MP_SERVER_URL（部署後填正式 wss 網址），不接受網址參數或
+       localStorage 覆寫，避免玩家名稱／位置／聊天被導向未授權的主機。位址為空＝不連線，完全走單機 NPC 模擬。
        連不上／斷線會自動退回單機（NPC 模擬照常），不影響單機遊玩。 */
-    var MP_SERVER_URL = ""; /* TODO 部署後改成 wss://amah-town-multiplayer.<子網域>.workers.dev */
+    var MP_SERVER_URL = "wss://amah-town-multiplayer.hagumi-vivian.workers.dev"; /* 2026-12-16 多人伺服器已部署上線 */
     var MP_ROOM = "town-main";
     var mpWs = null, mpOnline = false, mpSelfId = null, mpRemotes = {}, mpOnlineNames = {}, mpPrivStore = {}, mpToastSeen = {}, mpLastSent = { x: -1, y: -1 }, mpReconnectT = null;
     function mpUrl() {
-      var u = MP_SERVER_URL;
-      try {
-        var q = new URLSearchParams(location.search).get("mp");
-        if (q) u = q;
-        var ls = localStorage.getItem("amah_mp_url");
-        if (ls) u = ls;
-      } catch (e) {}
-      return u;
+      return MP_SERVER_URL;
     }
     function mpFriends() { try { return JSON.parse(localStorage.getItem("amah_friends") || "[]"); } catch (e) { return []; } }
     function mpSaveFriends(a) { try { localStorage.setItem("amah_friends", JSON.stringify(a)); } catch (e) {} }
@@ -3786,14 +4713,15 @@ var EARN_COOP = [
         el.className = "char mpRemote";
         el.innerHTML = '<div class="tag"></div><div class="body"></div><div class="shadow"></div>';
         el.querySelector(".body").innerHTML = charSVG(p.role === "grandpa" ? LOOK_M : LOOK_F);
+        if (typeof desyncChar === "function") desyncChar(el);
         el.querySelector(".tag").textContent = p.name;
         el.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); mpTapRemote(p.id); });
         player.el.parentNode.appendChild(el);
-        r = mpRemotes[p.id] = { el: el, name: p.name, role: p.role, x: 1200, y: 1200, tx: 1200, ty: 1200 };
+        r = mpRemotes[p.id] = { el: el, name: p.name, role: p.role, x: 585, y: 1690, tx: 585, ty: 1690 };
       }
       r.name = p.name; r.role = p.role;
-      r.tx = (p.x / 100) * 2400; r.ty = (p.y / 100) * 1720;
-      if (Math.abs(r.x - r.tx) > 400 || Math.abs(r.y - r.ty) > 400) { r.x = r.tx; r.y = r.ty; }
+      r.tx = (p.x / 100) * 3120; r.ty = (p.y / 100) * 2236;
+      if (Math.abs(r.x - r.tx) > 520 || Math.abs(r.y - r.ty) > 520) { r.x = r.tx; r.y = r.ty; }
       r.el.querySelector(".tag").textContent = p.name;
       r.el.style.display = scene === "town" ? "" : "none";
     }
@@ -3854,7 +4782,7 @@ var EARN_COOP = [
       if (!state.started) return;
       if (!mpWs && mpUrl()) mpConnect();
       if (mpOnline && scene === "town") {
-        var px = Math.round(player.x / 2400 * 1000) / 10, py = Math.round(player.y / 1720 * 1000) / 10;
+        var px = Math.round(player.x / 3120 * 1000) / 10, py = Math.round(player.y / 2236 * 1000) / 10;
         if (Math.abs(px - mpLastSent.x) > 0.2 || Math.abs(py - mpLastSent.y) > 0.2) {
           mpLastSent = { x: px, y: py };
           mpSend({ type: "move", x: px, y: py, dir: player.face > 0 ? "right" : "left" });
@@ -3862,17 +4790,188 @@ var EARN_COOP = [
       }
       Object.keys(mpRemotes).forEach(function (id) {
         var r = mpRemotes[id];
-        r.x += (r.tx - r.x) * 0.18; r.y += (r.ty - r.y) * 0.18;
+        var rdx = r.tx - r.x, rdy = r.ty - r.y;
+        r.x += rdx * 0.18; r.y += rdy * 0.18;
+        /* v35: 遠端小人比照 NPC——移動有走路彈跳、面向跟著左右、停下有收勢 */
+        var rMoving = Math.hypot(rdx, rdy) > 1.2;
+        if (Math.abs(rdx) > 0.6) r.face = rdx >= 0 ? 1 : -1;
+        markMoving(r, r.el, rMoving && scene === "town");
+        var rimg = r.el.querySelector(".spr,svg");
+        if (rimg) rimg.style.transform = "scaleX(" + (r.face || 1) + ")";
         r.el.style.display = scene === "town" ? "" : "none";
         if (scene === "town") placeChar(r.el, r.x, r.y);
       });
     }, 120);
+
+    /* ================= v27: 開場按鈕組接線 — 訪客登入比照原本開始流程、LINE 登入只提示、
+       底部四鈕（設定面板沿用既有 musicOn／sfxOn 狀態與 applyGains、客服卡、公告／信件小提示） ================= */
+    function openToast(msg, ms) {
+      var t = $("openToast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(openToast._h);
+      openToast._h = setTimeout(function () { t.classList.add("hidden"); }, ms || 2400);
+    }
+    function showOpenPop(title, body, withLink) {
+      $("openPopTitle").textContent = title;
+      $("openPopBody").textContent = body;
+      $("openPopLink").classList.toggle("hidden", !withLink);
+      $("openPop").classList.remove("hidden");
+    }
+    function hideOpenPop() { $("openPop").classList.add("hidden"); }
+    $("openPopClose").addEventListener("click", function () { sfxClick(); hideOpenPop(); });
+    $("openPop").addEventListener("click", function (e) { if (e.target === this) hideOpenPop(); });
+    $("guestLoginBtn").addEventListener("click", function () {
+      openToast("已用訪客身分進入，祝遊玩愉快！");
+      ac(); setMusic("title"); startAmbient();
+      $("startOverlay").classList.add("hidden");
+      $("selectOverlay").classList.remove("hidden");
+    });
+    $("lineLoginBtn").addEventListener("click", function () {
+      sfxClick();
+      showOpenPop("用 LINE 登入", "登入功能即將開放，先用訪客玩就可以囉！", false);
+    });
+    $("dockSupport").addEventListener("click", function () {
+      sfxClick();
+      showOpenPop("客服", "有問題請到 LINE 官方帳號 @silvercare.tw 留言，我們會盡快回覆你。", true);
+    });
+    $("dockNotice").addEventListener("click", function () { sfxClick(); showOpenPop("公告", "尚無新公告", false); });
+    $("dockMail").addEventListener("click", function () { sfxClick(); showOpenPop("信件", "尚無新信件", false); });
+    function syncSetSwitches() {
+      $("setMusicBtn").classList.toggle("on", musicOn);
+      $("setMusicBtn").setAttribute("aria-checked", musicOn ? "true" : "false");
+      $("setSfxBtn").classList.toggle("on", sfxOn);
+      $("setSfxBtn").setAttribute("aria-checked", sfxOn ? "true" : "false");
+    }
+    $("dockSettings").addEventListener("click", function () { sfxClick(); syncSetSwitches(); $("openSettings").classList.remove("hidden"); });
+    $("setClose").addEventListener("click", function () { sfxClick(); $("openSettings").classList.add("hidden"); });
+    $("openSettings").addEventListener("click", function (e) { if (e.target === this) this.classList.add("hidden"); });
+    $("setMusicBtn").addEventListener("click", function () {
+      musicOn = !musicOn;
+      try { localStorage.setItem("ama-cute-town-music", musicOn ? "1" : "0"); } catch (e) {}
+      if (musicOn) ac();
+      applyGains(); refreshMuteBtn(); syncSetSwitches();
+    });
+    $("setSfxBtn").addEventListener("click", function () {
+      sfxOn = !sfxOn;
+      try { localStorage.setItem("ama-cute-town-sfx", sfxOn ? "1" : "0"); } catch (e) {}
+      if (sfxOn) ac();
+      applyGains(); refreshMuteBtn(); syncSetSwitches();
+      if (sfxOn) sfxClick();
+    });
+    /* 開場主題曲：瀏覽器要等第一次互動才准出聲 — 在開場畫面任意點一下就啟動 title 主題曲，
+       之後按「開始新人生」／選角／進遊戲會由既有流程交叉淡入淡出切歌 */
+    $("startOverlay").addEventListener("pointerdown", function () {
+      if (!state.started && !$("startOverlay").classList.contains("hidden")) setMusic("title");
+    });
 
     /* ================= go ================= */
     updateObjective();
     requestAnimationFrame(loop);
     ambientLoop();
     wanderLoop();
-    </script>
+    
+    /* ================= v33 每日循環包裝 ================= */
+    /* ---- 1) 回家結算 ---- */
+    function tomorrowQuest() {
+      var dayIdx = Math.floor(Date.now() / 86400000) + 1;
+      var qi = ((dayIdx % DAILY_QUESTS.length) + DAILY_QUESTS.length) % DAILY_QUESTS.length;
+      var q = DAILY_QUESTS[qi];
+      if (daily.questId && q.id === daily.questId && DAILY_QUESTS.length > 1) q = DAILY_QUESTS[(qi + 1) % DAILY_QUESTS.length];
+      return q;
+    }
+    function startSleep() {
+      playSeq([
+        L("旁白", "夜深了。你吃完藥、洗好澡，躺回房間。"),
+        L("我", "今天這一天，過得怎麼樣呢？讓我想一想……")
+      ], function () { showDaySettle(); });
+    }
+    function showDaySettle() {
+      ensureDayLog();
+      var d = new Date();
+      $("dsDate").textContent = (d.getMonth() + 1) + " 月 " + d.getDate() + " 日" + (daily.streak > 0 ? "・每日一件事連續完成 " + daily.streak + " 天" : "") + (dayLog.settled ? "・今天已結算過，這是今天的回顧" : "");
+      if (dayLog.earnedTotal > 0) {
+        var parts = [];
+        EARN_ROUTES.forEach(function (r) { if (dayLog.earned[r.id]) parts.push(r.name + " NT$" + dayLog.earned[r.id]); });
+        $("dsEarn").innerHTML = "今天共賺到 <b>NT$" + dayLog.earnedTotal + "</b><span class=\"sub\">" + parts.join("・") + "（錢包現在 💰 NT$" + walletNow() + "）</span>";
+      } else {
+        $("dsEarn").innerHTML = "今天沒有出門賺錢。<span class=\"sub\">休息也是好好過日子，明天想賺再去賺。</span>";
+      }
+      if (dayLog.aff.length) {
+        $("dsAff").innerHTML = dayLog.aff.map(function (id) { var nn = npcById(id); return (nn ? nn.name : id) + " " + heartsStr(affOf(id).pts); }).join("、") + "<span class=\"sub\">跟他們又更熟了一點。</span>";
+      } else {
+        $("dsAff").innerHTML = "今天沒有跟誰變得更熟。<span class=\"sub\">慢慢來，老街的人情是一天一天累積的。</span>";
+      }
+      if (dayLog.codex.length) {
+        $("dsCodex").innerHTML = dayLog.codex.map(function (id) { var e = codexById(id); return "「" + (e ? e.title : id) + "」"; }).join("、") + "<span class=\"sub\">圖鑑收集 " + codexCount() + " / " + CODEX.length + "</span>";
+      } else {
+        $("dsCodex").innerHTML = "今天沒有新的收集。<span class=\"sub\">圖鑑收集 " + codexCount() + " / " + CODEX.length + "，明天繼續探索。</span>";
+      }
+      $("dsDaily").innerHTML = daily.done ? "完成了！做的是「" + (questById(daily.questId) ? questById(daily.questId).text : "") + "」" : "還沒完成，也沒關係，明天繼續。";
+      var tq = tomorrowQuest();
+      $("dsTomorrow").innerHTML = "明天的一件事：「" + tq.text + "」" + (state.stage !== "done" ? "<span class=\"sub\">主線下一步：" + (($("objTxt") && !guide.active) ? $("objTxt").textContent : "繼續老街的故事") + "</span>" : "");
+      $("daySettleOverlay").classList.remove("hidden");
+      var stEl = document.querySelector("#daySettleOverlay .settleCard");
+      if (stEl) { stEl.classList.remove("play"); void stEl.offsetWidth; stEl.classList.add("play"); }
+      if (typeof sfxCard === "function") sfxCard();
+    }
+    $("settleOkBtn").addEventListener("click", function () {
+      sfxClose();
+      dayLog.settled = true;
+      save();
+      $("daySettleOverlay").classList.add("hidden");
+      sysMsg("晚安，" + state.name + "。睡個好覺，明天又是新的一天。");
+    });
+    /* ---- 2) 500 人生分享卡 ---- */
+    function shareData() {
+      var lf = life || pendingLife;
+      if (!lf) return null;
+      var rt = state.started ? state.route : (pendingStart ? pendingStart.route : "F");
+      var nm = state.started ? state.name : (pendingStart ? pendingStart.name : state.name);
+      return { lf: lf, route: rt, name: nm };
+    }
+    function renderShareCard() {
+      var d = shareData();
+      if (!d) { sysMsg("還沒有抽到這次的人生。"); return; }
+      $("scAvatar").src = d.route === "M" ? "assets/spr-wenxiong.webp" : "assets/spr-xiuying.webp";
+      $("scCardName").textContent = displayName(d.route, d.name);
+      $("scRole").textContent = d.lf.role;
+      $("scRoleF").textContent = d.lf.role;
+      $("scOrigin").textContent = d.lf.origin;
+      $("scPlace").textContent = d.lf.place || "台灣的老街小鎮";
+      $("scStoryF").textContent = d.lf.story;
+      $("scStory").textContent = "「" + d.lf.story + "」";
+      $("shareCardOverlay").classList.remove("hidden");
+      var scEl = $("shareCard");
+      if (scEl) { scEl.classList.remove("play"); void scEl.offsetWidth; scEl.classList.add("play"); }
+      if (typeof sfxCard === "function") sfxCard();
+    }
+    $("shareCardBtn").addEventListener("click", function () { renderShareCard(); });
+    var bsb = $("briefShareBtn");
+    if (bsb) bsb.addEventListener("click", function () { renderShareCard(); });
+    $("shareCloseBtn").addEventListener("click", function () { sfxClose(); $("shareCardOverlay").classList.add("hidden"); });
+    /* ---- 3) 第一天新手引導 ---- */
+    function startGuide() {
+      if (guide.done || guide.active) return;
+      guide.active = true;
+      updateObjective(); updateMarker();
+      sysMsg("第一天：先去早餐店跟阿珠姨打個招呼吧（跟著金色箭頭走）");
+      save();
+    }
+    function completeGuide() {
+      guide.active = false; guide.done = true;
+      gainAff("azhu");
+      playSeq([
+        L("阿珠姨", "哎唷，你來啦！退休第一天就來，先吃塊蛋餅，我請的。"),
+        L("我", "謝謝阿珠姨。第一天就有人招呼，這條老街，我喜歡。"),
+        L("旁白", "阿珠姨的蛋餅還冒著熱氣。老街的故事，從這一口開始。")
+      ], function () {
+        showCard("第一天的好開始", "你完成了第一天的第一件事：跟阿珠姨打招呼。小獎勵是阿珠姨請的蛋餅，還有她的好感 +1。接下來，老街的故事正式開始——照著任務面板，一件一件慢慢來。");
+        updateObjective(); updateMarker(); save();
+        sysMsg("新手引導完成！主線任務面板展開了。");
+      });
+      updateObjective(); save();
+    }
+  </script>
   </body>
 </html>
